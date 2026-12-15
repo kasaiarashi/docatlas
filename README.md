@@ -22,6 +22,7 @@ docatlas [--root DIR] get <id> --full      whole body
 docatlas [--root DIR] links <id>
 docatlas [--root DIR] check                exit 1 on a dangling link; warns on a missing `when`
 docatlas [--root DIR] serve                MCP server on stdio
+docatlas init [--client C] [--dry-run]     scaffold docs/agents and register the MCP server
 docatlas update [--check] [--version V]    update this binary from GitHub releases
 ```
 
@@ -65,9 +66,27 @@ If you installed with `cargo install`, update with `cargo install docatlas --for
 ## Use in a project
 
 1. Install `docatlas` (above).
-2. Put linked markdown files in a folder, for example `docs/agents/`.
-3. Keep the root `AGENTS.md` short: the always-on rules and one line that says how to run `docatlas search`.
-4. Register the MCP server (tools: `graph_map`, `graph_search`, `graph_get`, `graph_links`). Example `.mcp.json`:
+2. In the project folder, run `docatlas init`. It does two things:
+   - creates `docs/agents/README.md` (a starter index) when the folder has no markdown yet,
+   - registers the MCP server in `.mcp.json` (Claude Code), keeping your other servers.
+3. Add one markdown file per topic and link each from the index. Run `docatlas --root docs/agents check`.
+4. Restart your agent client so that it loads the server.
+
+```text
+docatlas init                         Claude Code: .mcp.json
+docatlas init --client cursor         .cursor/mcp.json
+docatlas init --client vscode         .vscode/mcp.json
+docatlas init --client all            all three
+docatlas --root knowledge init        use the folder `knowledge` instead of `docs/agents`
+docatlas init --dry-run               show the changes, write nothing
+docatlas init --absolute              store the full path of this binary, not `docatlas`
+docatlas init --force                 replace a different existing `docatlas` entry
+```
+
+`init` is safe to run again. It never overwrites a different `docatlas` entry without `--force`. If a config file has comments
+(for example `.vscode/mcp.json`) it stops and asks you to add the entry by hand, so that no comment is lost.
+
+Manual setup (any MCP client). The tools are `graph_map`, `graph_search`, `graph_get`, `graph_links`:
 
 ```json
 { "mcpServers": { "docatlas": { "command": "docatlas", "args": ["--root", "docs/agents", "serve"] } } }

@@ -89,4 +89,6 @@ case ":$PATH:" in
     say "  export PATH=\"$INSTALL_DIR:\$PATH\""
     ;;
 esac
+say ""
+say "Next: run '$BIN init' in a project to register the MCP server."
 say "Update later with: $BIN update"

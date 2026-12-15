@@ -66,7 +66,9 @@ function Install-Docatlas {
         } elseif (-not $onPath) {
             Write-Host "$InstallDir is not on your PATH."
         }
-        Write-Host "Update later with: docatlas update"
+        Write-Host ''
+        Write-Host "Next: run 'docatlas init' in a project to register the MCP server."
+        Write-Host 'Update later with: docatlas update'
     } finally {
         Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
