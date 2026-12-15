@@ -57,7 +57,7 @@ Check the install with `docatlas --version`.
 ```text
 docatlas update            install the latest release (checksum verified)
 docatlas update --check    report whether a newer release exists
-docatlas update --version 0.1.0   install a specific version
+docatlas update --version 1.0.0   install a specific version
 ```
 
 If you installed with `cargo install`, update with `cargo install docatlas --force` instead.

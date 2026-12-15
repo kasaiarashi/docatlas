@@ -1,7 +1,7 @@
 # docatlas installer for Windows (PowerShell 5.1 or newer).
 #   irm https://raw.githubusercontent.com/kasaiarashi/docatlas/main/install.ps1 | iex
 # Options (environment variables):
-#   DOCATLAS_VERSION      version to install, for example 0.1.0 (default: latest)
+#   DOCATLAS_VERSION      version to install, for example 1.0.0 (default: latest)
 #   DOCATLAS_INSTALL_DIR  install directory (default: %LOCALAPPDATA%\docatlas\bin)
 #   DOCATLAS_NO_PATH      set to 1 to leave the user PATH unchanged
 

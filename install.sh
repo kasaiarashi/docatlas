@@ -2,7 +2,7 @@
 # docatlas installer for macOS and Linux.
 #   curl -fsSL https://raw.githubusercontent.com/kasaiarashi/docatlas/main/install.sh | sh
 # Options (environment variables):
-#   DOCATLAS_VERSION      version to install, for example 0.1.0 (default: latest)
+#   DOCATLAS_VERSION      version to install, for example 1.0.0 (default: latest)
 #   DOCATLAS_INSTALL_DIR  install directory (default: $HOME/.local/bin)
 #   DOCATLAS_TARGET       release target override (default: detected)
 set -eu
