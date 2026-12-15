@@ -51,7 +51,10 @@ impl Graph {
         let mut files = Vec::new();
         scan(root, &mut files).map_err(|e| format!("scan failed: {e}"))?;
         files.sort();
-        let mut g = Graph { root: root.canonicalize().unwrap_or(root.to_path_buf()), ..Graph::default() };
+        let mut g = Graph {
+            root: root.canonicalize().unwrap_or(root.to_path_buf()),
+            ..Graph::default()
+        };
         for f in files {
             let text = fs::read_to_string(&f).map_err(|e| format!("read {}: {e}", f.display()))?;
             let node = parse_node(root, &f, &text);
@@ -197,7 +200,10 @@ pub fn parse_node(root: &Path, path: &Path, text: &str) -> Node {
     let mut heads: Vec<(usize, usize, String)> = Vec::new();
     let mut links: Vec<LinkRef> = fm_links
         .into_iter()
-        .map(|t| LinkRef { rel_id: t.trim_end_matches(".md").to_string(), raw: t })
+        .map(|t| LinkRef {
+            rel_id: t.trim_end_matches(".md").to_string(),
+            raw: t,
+        })
         .collect();
     let mut fence = false;
     for (i, line) in lines.iter().enumerate() {
@@ -240,10 +246,24 @@ pub fn parse_node(root: &Path, path: &Path, text: &str) -> Node {
         let n = used.entry(base.clone()).or_insert(0);
         *n += 1;
         let slug = if *n == 1 { base } else { format!("{base}-{n}") };
-        sections.push(Section { heading: heading.clone(), slug, level: *level, start: *start, end });
+        sections.push(Section {
+            heading: heading.clone(),
+            slug,
+            level: *level,
+            start: *start,
+            end,
+        });
     }
 
-    Node { id, title, when, tags, links, lines, sections }
+    Node {
+        id,
+        title,
+        when,
+        tags,
+        links,
+        lines,
+        sections,
+    }
 }
 
 fn extract_links(from_id: &str, line: &str, out: &mut Vec<LinkRef>) {
@@ -254,7 +274,10 @@ fn extract_links(from_id: &str, line: &str, out: &mut Vec<LinkRef>) {
         if let Some(e) = after.find(')') {
             let target = after[..e].split('#').next().unwrap_or("").trim();
             if target.ends_with(".md") && !target.contains("://") {
-                out.push(LinkRef { rel_id: resolve_rel(from_id, target), raw: target.to_string() });
+                out.push(LinkRef {
+                    rel_id: resolve_rel(from_id, target),
+                    raw: target.to_string(),
+                });
             }
             rest = &after[e..];
         } else {
@@ -269,7 +292,10 @@ fn extract_links(from_id: &str, line: &str, out: &mut Vec<LinkRef>) {
             let target = after[..e].split('|').next().unwrap_or("").trim();
             if !target.is_empty() {
                 let t = target.trim_end_matches(".md").to_string();
-                out.push(LinkRef { rel_id: t.clone(), raw: t });
+                out.push(LinkRef {
+                    rel_id: t.clone(),
+                    raw: t,
+                });
             }
             rest = &after[e + 2..];
         } else {
@@ -283,7 +309,11 @@ mod tests {
     use super::*;
 
     fn node(id: &str, text: &str) -> Node {
-        parse_node(Path::new("/r"), &Path::new("/r").join(format!("{id}.md")), text)
+        parse_node(
+            Path::new("/r"),
+            &Path::new("/r").join(format!("{id}.md")),
+            text,
+        )
     }
 
     #[test]
@@ -305,7 +335,10 @@ mod tests {
 
     #[test]
     fn links_resolve_relative() {
-        let n = node("a/b", "see [c](../c/d.md#sec) and [[e]] and [w](http://x/y.md)");
+        let n = node(
+            "a/b",
+            "see [c](../c/d.md#sec) and [[e]] and [w](http://x/y.md)",
+        );
         let ids: Vec<_> = n.links.iter().map(|l| l.rel_id.as_str()).collect();
         assert_eq!(ids, vec!["c/d", "e"]);
     }

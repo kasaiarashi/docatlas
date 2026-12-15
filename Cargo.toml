@@ -1,14 +1,31 @@
 [package]
-name = "agentgraph"
+name = "docatlas"
 version = "0.1.0"
 edition = "2021"
-description = "A markdown knowledge graph that AI agents query on demand (CLI and MCP server)."
+description = "Markdown knowledge graph that AI agents query on demand (CLI and MCP server)."
 license = "MIT"
+repository = "https://github.com/kasaiarashi/docatlas"
+readme = "README.md"
+keywords = ["ai", "agents", "mcp", "markdown", "knowledge-graph"]
+categories = ["command-line-utilities", "development-tools"]
 
 [[bin]]
-name = "ag"
+name = "docatlas"
 path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4", features = ["derive", "env"] }
 serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/docatlas-v{ version }-{ target }{ archive-suffix }"
+bin-dir = "docatlas-v{ version }-{ target }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"

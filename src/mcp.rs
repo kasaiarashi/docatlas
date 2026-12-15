@@ -22,14 +22,22 @@ fn tools() -> Value {
 
 fn call(root: &Path, name: &str, a: &Value) -> Result<String, String> {
     let g = Graph::load(root)?;
-    let s = |k: &str| a.get(k).and_then(|v| v.as_str()).ok_or(format!("missing argument: {k}"));
+    let s = |k: &str| {
+        a.get(k)
+            .and_then(|v| v.as_str())
+            .ok_or(format!("missing argument: {k}"))
+    };
     match name {
         "graph_map" => Ok(render::map(&g)),
         "graph_search" => {
             let n = a.get("limit").and_then(|v| v.as_u64()).unwrap_or(5) as usize;
             Ok(render::search_text(&g, s("query")?, n))
         }
-        "graph_get" => render::get(&g, s("target")?, a.get("full").and_then(|v| v.as_bool()).unwrap_or(false)),
+        "graph_get" => render::get(
+            &g,
+            s("target")?,
+            a.get("full").and_then(|v| v.as_bool()).unwrap_or(false),
+        ),
         "graph_links" => render::links(&g, s("id")?),
         _ => Err(format!("unknown tool: {name}")),
     }
@@ -42,14 +50,18 @@ pub fn serve(root: &Path) {
         if line.trim().is_empty() {
             continue;
         }
-        let Ok(req) = serde_json::from_str::<Value>(&line) else { continue };
-        let Some(id) = req.get("id").cloned() else { continue }; // notification: no reply
+        let Ok(req) = serde_json::from_str::<Value>(&line) else {
+            continue;
+        };
+        let Some(id) = req.get("id").cloned() else {
+            continue;
+        }; // notification: no reply
         let method = req.get("method").and_then(|m| m.as_str()).unwrap_or("");
         let result = match method {
             "initialize" => json!({
                 "protocolVersion": req["params"]["protocolVersion"].as_str().unwrap_or("2024-11-05"),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "agentgraph", "version": env!("CARGO_PKG_VERSION")}
+                "serverInfo": {"name": "docatlas", "version": env!("CARGO_PKG_VERSION")}
             }),
             "ping" => json!({}),
             "tools/list" => json!({"tools": tools()}),
@@ -68,7 +80,11 @@ pub fn serve(root: &Path) {
                 continue;
             }
         };
-        let _ = writeln!(out, "{}", json!({"jsonrpc": "2.0", "id": id, "result": result}));
+        let _ = writeln!(
+            out,
+            "{}",
+            json!({"jsonrpc": "2.0", "id": id, "result": result})
+        );
         let _ = out.flush();
     }
 }

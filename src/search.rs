@@ -92,15 +92,25 @@ pub fn search(g: &Graph, query: &str, limit: usize) -> Vec<Hit> {
             let body = tokens(&n.lines[s.start..s.end].join("\n"));
             let sc: f64 = q
                 .iter()
-                .map(|t| idf[t.as_str()] * (3.0 * tf(&head, t).min(2.0) + (1.0 + tf(&body, t)).ln()))
+                .map(|t| {
+                    idf[t.as_str()] * (3.0 * tf(&head, t).min(2.0) + (1.0 + tf(&body, t)).ln())
+                })
                 .sum();
             if sc > 0.0 {
                 secs.push((sc, &s.slug, &s.heading));
             }
         }
         secs.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
-        let sections = secs.iter().take(3).map(|s| (s.1.to_string(), s.2.to_string())).collect();
-        hits.push(Hit { id: id.clone(), score, sections });
+        let sections = secs
+            .iter()
+            .take(3)
+            .map(|s| (s.1.to_string(), s.2.to_string()))
+            .collect();
+        hits.push(Hit {
+            id: id.clone(),
+            score,
+            sections,
+        });
     }
     hits.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap().then(a.id.cmp(&b.id)));
     hits.truncate(limit);
@@ -126,8 +136,14 @@ mod tests {
     #[test]
     fn ranks_by_when_and_title() {
         let g = graph(&[
-            ("perforce", "---\nwhen: you submit a changelist\n---\n# Perforce\nsync -s\n"),
-            ("build", "---\nwhen: you build a target\n---\n# Build\ncbt build\n"),
+            (
+                "perforce",
+                "---\nwhen: you submit a changelist\n---\n# Perforce\nsync -s\n",
+            ),
+            (
+                "build",
+                "---\nwhen: you build a target\n---\n# Build\ncbt build\n",
+            ),
         ]);
         let h = search(&g, "submit changelist", 5);
         assert_eq!(h[0].id, "perforce");

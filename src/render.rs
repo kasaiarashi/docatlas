@@ -15,7 +15,12 @@ fn clip(s: &str, n: usize) -> String {
 pub fn map(g: &Graph) -> String {
     let mut o = String::new();
     for n in g.nodes.values() {
-        o.push_str(&format!("{} | {} | {}\n", n.id, n.title, clip(&n.when, 140)));
+        o.push_str(&format!(
+            "{} | {} | {}\n",
+            n.id,
+            n.title,
+            clip(&n.when, 140)
+        ));
     }
     o
 }
@@ -28,7 +33,13 @@ pub fn search_text(g: &Graph, query: &str, limit: usize) -> String {
     let mut o = String::new();
     for (i, h) in hits.iter().enumerate() {
         let n = &g.nodes[&h.id];
-        o.push_str(&format!("{}. {}  ({:.1})  {}\n", i + 1, n.id, h.score, n.title));
+        o.push_str(&format!(
+            "{}. {}  ({:.1})  {}\n",
+            i + 1,
+            n.id,
+            h.score,
+            n.title
+        ));
         if !n.when.is_empty() {
             o.push_str(&format!("   when: {}\n", clip(&n.when, 160)));
         }
@@ -46,11 +57,25 @@ pub fn get(g: &Graph, target: &str, full: bool) -> Result<String, String> {
         None => (target, None),
     };
     let id = id.trim_end_matches(".md");
-    let key = g.nodes.keys().find(|k| k.eq_ignore_ascii_case(id)).cloned().unwrap_or_else(|| id.to_string());
+    let key = g
+        .nodes
+        .keys()
+        .find(|k| k.eq_ignore_ascii_case(id))
+        .cloned()
+        .unwrap_or_else(|| id.to_string());
     let id = key.as_str();
     let n = g.nodes.get(id).ok_or_else(|| {
-        let near: Vec<&str> = g.nodes.keys().filter(|k| k.contains(id)).map(|k| k.as_str()).take(5).collect();
-        format!("unknown node \"{id}\". Similar: [{}]. Use `map`.", near.join(", "))
+        let near: Vec<&str> = g
+            .nodes
+            .keys()
+            .filter(|k| k.contains(id))
+            .map(|k| k.as_str())
+            .take(5)
+            .collect();
+        format!(
+            "unknown node \"{id}\". Similar: [{}]. Use `map`.",
+            near.join(", ")
+        )
     })?;
     if let Some(sec) = sec {
         let s = n
@@ -60,9 +85,17 @@ pub fn get(g: &Graph, target: &str, full: bool) -> Result<String, String> {
             .or_else(|| n.sections.iter().find(|s| s.slug.contains(sec)))
             .ok_or_else(|| {
                 let all: Vec<&str> = n.sections.iter().map(|s| s.slug.as_str()).collect();
-                format!("unknown section \"{sec}\" in {id}. Sections: [{}]", all.join(", "))
+                format!(
+                    "unknown section \"{sec}\" in {id}. Sections: [{}]",
+                    all.join(", ")
+                )
             })?;
-        return Ok(format!("[{}#{}]\n{}\n", n.id, s.slug, n.lines[s.start..s.end].join("\n")));
+        return Ok(format!(
+            "[{}#{}]\n{}\n",
+            n.id,
+            s.slug,
+            n.lines[s.start..s.end].join("\n")
+        ));
     }
     if full {
         return Ok(format!("[{}]\n{}\n", n.id, n.lines.join("\n")));
@@ -87,9 +120,14 @@ pub fn get(g: &Graph, target: &str, full: bool) -> Result<String, String> {
         ));
     }
     let join = |s: Option<&std::collections::BTreeSet<String>>| {
-        s.map(|s| s.iter().cloned().collect::<Vec<_>>().join(", ")).unwrap_or_default()
+        s.map(|s| s.iter().cloned().collect::<Vec<_>>().join(", "))
+            .unwrap_or_default()
     };
-    o.push_str(&format!("links to: {}\nlinked from: {}\n", join(g.out.get(id)), join(g.back.get(id))));
+    o.push_str(&format!(
+        "links to: {}\nlinked from: {}\n",
+        join(g.out.get(id)),
+        join(g.back.get(id))
+    ));
     o.push_str("fetch: get <id>#<section>, or get <id> --full\n");
     Ok(o)
 }
@@ -116,15 +154,24 @@ pub fn check(g: &Graph) -> (String, bool) {
     }
     for n in g.nodes.values() {
         if n.when.is_empty() {
-            o.push_str(&format!("WARN  no `when` (agents cannot route to it): {}\n", n.id));
+            o.push_str(&format!(
+                "WARN  no `when` (agents cannot route to it): {}\n",
+                n.id
+            ));
         }
     }
     let linked: std::collections::BTreeSet<&String> = g.back.keys().collect();
     for id in g.nodes.keys() {
         if !linked.contains(id) {
-            o.push_str(&format!("INFO  no inbound link (reachable only by search or map): {id}\n"));
+            o.push_str(&format!(
+                "INFO  no inbound link (reachable only by search or map): {id}\n"
+            ));
         }
     }
-    o.push_str(&format!("{} nodes, {} dangling links\n", g.nodes.len(), g.dangling.len()));
+    o.push_str(&format!(
+        "{} nodes, {} dangling links\n",
+        g.nodes.len(),
+        g.dangling.len()
+    ));
     (o, g.dangling.is_empty())
 }

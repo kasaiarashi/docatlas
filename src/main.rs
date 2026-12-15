@@ -8,10 +8,14 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 #[derive(Parser)]
-#[command(name = "ag", version, about = "Query a markdown knowledge graph on demand.")]
+#[command(
+    name = "docatlas",
+    version,
+    about = "Query a markdown knowledge graph on demand."
+)]
 struct Cli {
     /// Directory that holds the markdown nodes.
-    #[arg(long, global = true, env = "AGENTGRAPH_ROOT", default_value = ".")]
+    #[arg(long, global = true, env = "DOCATLAS_ROOT", default_value = ".")]
     root: PathBuf,
     #[command(subcommand)]
     cmd: Cmd,
@@ -63,7 +67,11 @@ fn main() -> ExitCode {
         Cmd::Check => {
             let (report, ok) = render::check(&g);
             print!("{report}");
-            return if ok { ExitCode::SUCCESS } else { ExitCode::from(1) };
+            return if ok {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(1)
+            };
         }
         Cmd::Serve => unreachable!(),
     };
