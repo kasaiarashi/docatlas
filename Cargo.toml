@@ -1,6 +1,6 @@
 [package]
 name = "docatlas"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Markdown knowledge graph that AI agents query on demand (CLI and MCP server)."
 license = "MIT"
@@ -16,6 +16,12 @@ path = "src/main.rs"
 [dependencies]
 clap = { version = "4", features = ["derive", "env"] }
 serde_json = "1"
+ureq = { version = "2", default-features = false, features = ["tls"] }
+sha2 = "0.10"
+flate2 = "1"
+tar = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+self-replace = "1"
 
 [profile.release]
 lto = true

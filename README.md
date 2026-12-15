@@ -22,17 +22,45 @@ docatlas [--root DIR] get <id> --full      whole body
 docatlas [--root DIR] links <id>
 docatlas [--root DIR] check                exit 1 on a dangling link; warns on a missing `when`
 docatlas [--root DIR] serve                MCP server on stdio
+docatlas update [--check] [--version V]    update this binary from GitHub releases
 ```
 
 `--root` defaults to `.` and reads `DOCATLAS_ROOT`.
 
 ## Install
 
-- Prebuilt binary (Windows, macOS, Linux): download from the [releases page](https://github.com/kasaiarashi/docatlas/releases), unpack, and put `docatlas` on your PATH.
-- With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall): `cargo binstall docatlas --git https://github.com/kasaiarashi/docatlas`
-- From source (recent stable Rust): `cargo install --git https://github.com/kasaiarashi/docatlas docatlas`
+macOS and Linux:
 
-The binary is named `docatlas`. Check it with `docatlas --version`.
+```sh
+curl -fsSL https://raw.githubusercontent.com/kasaiarashi/docatlas/main/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/kasaiarashi/docatlas/main/install.ps1 | iex
+```
+
+The scripts download the release for your platform, verify its SHA-256 checksum, and install `docatlas` to `~/.local/bin` (Windows: `%LOCALAPPDATA%\docatlas\bin`, added to the user PATH).
+Options are environment variables: `DOCATLAS_VERSION`, `DOCATLAS_INSTALL_DIR`, and on Windows `DOCATLAS_NO_PATH=1`.
+
+Other ways:
+
+- Download an archive from the [releases page](https://github.com/kasaiarashi/docatlas/releases).
+- `cargo install docatlas` (from crates.io).
+- `cargo binstall docatlas` (prebuilt binary through [cargo-binstall](https://github.com/cargo-bins/cargo-binstall)).
+
+Check the install with `docatlas --version`.
+
+## Update
+
+```text
+docatlas update            install the latest release (checksum verified)
+docatlas update --check    report whether a newer release exists
+docatlas update --version 0.1.0   install a specific version
+```
+
+If you installed with `cargo install`, update with `cargo install docatlas --force` instead.
 
 ## Use in a project
 
