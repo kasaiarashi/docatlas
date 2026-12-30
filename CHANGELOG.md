@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0
+
+- `docatlas init`: fix MCP config generation for non-Claude agents:
+  - Use `${workspaceFolder}` (and `cwd` where supported) for Cursor (`.cursor/mcp.json`), VS Code (`.vscode/mcp.json`), and Roo Code (`.roo/mcp.json`) so relative `--root` paths resolve regardless of launch working directory.
+  - Add support for Codex (`.codex/config.toml`), Gemini CLI (`.gemini/settings.json`), OpenCode (`opencode.json`), Roo Code (`.roo/mcp.json`), Zed (`.zed/settings.json`), Kiro (`.kiro/settings/mcp.json`), and Antigravity (`.agents/mcp_config.json`).
+  - Default `docatlas init` to auto-detect existing agent configs in the project (falling back to `.mcp.json`), and accept comma-separated or repeatable `--client` flags.
+  - Make `--absolute` write absolute paths for both the binary and the docs folder (without Windows verbatim `\\?\` prefixes).
+- `docatlas serve`: improve MCP stdio compatibility across clients:
+  - Ignore notifications with `"id": null` or `notifications/*` methods.
+  - Answer startup probes (`resources/list`, `resources/templates/list`, `prompts/list`, `logging/setLevel`) with empty valid results.
+  - Include `instructions` in `initialize`, parameter descriptions and `additionalProperties: false` in `tools/list`, float `limit` / omitted `arguments` handling, UTF-8 BOM stripping, and `cwd` context on missing relative root errors.
+
 ## 1.0.0
 
 First release.

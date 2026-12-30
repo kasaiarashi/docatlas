@@ -46,10 +46,10 @@ enum Cmd {
     Check,
     /// Set up a project: scaffold the docs folder and register the MCP server.
     Init {
-        /// Agent client to configure.
-        #[arg(long, value_enum, default_value = "claude")]
-        client: init::ClientArg,
-        /// Store the full path of this binary in the config, not `docatlas`.
+        /// Agent client(s) to configure (comma-separated or repeatable; defaults to auto-detect).
+        #[arg(long, value_enum, value_delimiter = ',')]
+        client: Vec<init::ClientArg>,
+        /// Store full paths for the binary and docs folder in the config.
         #[arg(long)]
         absolute: bool,
         /// Replace a different existing `docatlas` entry.
@@ -92,7 +92,7 @@ fn main() -> ExitCode {
         let opts = init::Options {
             dir: PathBuf::from("."),
             docs,
-            client,
+            clients: client,
             absolute,
             force,
             dry_run,
