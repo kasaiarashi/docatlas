@@ -26,7 +26,7 @@ pub enum ClientArg {
     Zed,
     /// `.kiro/settings/mcp.json` (Kiro).
     Kiro,
-    /// `.agents/mcp_config.json` (Antigravity).
+    /// `.agents/plugins/docatlas/mcp_config.json` (Antigravity plugin).
     Antigravity,
     /// All supported project-level clients.
     All,
@@ -57,7 +57,7 @@ impl ClientArg {
             ClientArg::Roo => ".roo/mcp.json",
             ClientArg::Zed => ".zed/settings.json",
             ClientArg::Kiro => ".kiro/settings/mcp.json",
-            ClientArg::Antigravity => ".agents/mcp_config.json",
+            ClientArg::Antigravity => ".agents/plugins/docatlas/mcp_config.json",
         }
     }
 
@@ -67,6 +67,17 @@ impl ClientArg {
 
     fn uses_workspace_folder(self) -> bool {
         matches!(self, ClientArg::Cursor | ClientArg::Vscode | ClientArg::Roo)
+    }
+
+    fn uses_plugin_root(self) -> bool {
+        matches!(self, ClientArg::Antigravity)
+    }
+
+    fn plugin_manifest(self) -> Option<&'static str> {
+        match self {
+            ClientArg::Antigravity => Some(".agents/plugins/docatlas/plugin.json"),
+            _ => None,
+        }
     }
 
     /// JSON object path that holds the server table.
@@ -92,6 +103,40 @@ impl ClientArg {
             ClientArg::Kiro => &[".kiro"],
             ClientArg::Antigravity => &[".agents", ".agent"],
             ClientArg::Auto | ClientArg::All => &[],
+        }
+    }
+
+    fn home_markers(self) -> &'static [&'static str] {
+        match self {
+            ClientArg::Claude => &[".claude"],
+            ClientArg::Cursor => &[".cursor"],
+            ClientArg::Vscode => &[".vscode"],
+            ClientArg::Codex => &[".codex"],
+            ClientArg::Gemini => &[".gemini/settings.json"],
+            ClientArg::Opencode => &[".config/opencode"],
+            ClientArg::Zed => &[".config/zed"],
+            ClientArg::Kiro => &[".kiro"],
+            ClientArg::Antigravity => &[
+                ".gemini/config",
+                ".gemini/antigravity-cli",
+                ".gemini/antigravity",
+            ],
+            ClientArg::Roo | ClientArg::Auto | ClientArg::All => &[],
+        }
+    }
+
+    fn cli_names(self) -> &'static [&'static str] {
+        match self {
+            ClientArg::Claude => &["claude"],
+            ClientArg::Cursor => &["cursor"],
+            ClientArg::Vscode => &["code"],
+            ClientArg::Codex => &["codex"],
+            ClientArg::Gemini => &["gemini"],
+            ClientArg::Opencode => &["opencode"],
+            ClientArg::Zed => &["zed"],
+            ClientArg::Kiro => &["kiro"],
+            ClientArg::Antigravity => &["agy"],
+            ClientArg::Roo | ClientArg::Auto | ClientArg::All => &[],
         }
     }
 
@@ -125,17 +170,70 @@ impl ClientArg {
     }
 }
 
-/// Detect which clients already have markers in `dir`.
-pub fn detect_clients(dir: &Path) -> Vec<ClientArg> {
+fn home_dir() -> Option<PathBuf> {
+    #[cfg(windows)]
+    {
+        std::env::var_os("USERPROFILE")
+            .or_else(|| std::env::var_os("HOME"))
+            .map(PathBuf::from)
+    }
+    #[cfg(not(windows))]
+    {
+        std::env::var_os("HOME").map(PathBuf::from)
+    }
+}
+
+fn command_on_path(name: &str) -> bool {
+    let Some(path_var) = std::env::var_os("PATH") else {
+        return false;
+    };
+    #[cfg(windows)]
+    let exts: Vec<String> = std::env::var("PATHEXT")
+        .unwrap_or_else(|_| ".COM;.EXE;.BAT;.CMD".to_string())
+        .split(';')
+        .filter(|s| !s.is_empty())
+        .map(|s| s.to_ascii_lowercase())
+        .collect();
+
+    for dir in std::env::split_paths(&path_var) {
+        if dir.join(name).is_file() {
+            return true;
+        }
+        #[cfg(windows)]
+        for ext in &exts {
+            if dir.join(format!("{name}{ext}")).is_file() {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Detect clients from project markers and (optionally) machine-level agent installations.
+pub fn detect_clients_with(
+    dir: &Path,
+    home: Option<&Path>,
+    has_cmd: impl Fn(&str) -> bool,
+) -> Vec<ClientArg> {
     ALL_CLIENTS
         .into_iter()
-        .filter(|c| c.markers().iter().any(|m| dir.join(m).exists()))
+        .filter(|c| {
+            c.markers().iter().any(|m| dir.join(m).exists())
+                || home
+                    .map(|h| c.home_markers().iter().any(|m| h.join(m).exists()))
+                    .unwrap_or(false)
+                || c.cli_names().iter().any(|cmd| has_cmd(cmd))
+        })
         .collect()
 }
 
 /// Expand client arguments into a deduplicated ordered list of concrete clients.
 /// Returns `(clients, auto_fell_back)`.
-pub fn resolve_clients(dir: &Path, requested: &[ClientArg]) -> (Vec<ClientArg>, bool) {
+pub fn resolve_clients(
+    dir: &Path,
+    requested: &[ClientArg],
+    detect_machine: bool,
+) -> (Vec<ClientArg>, bool) {
     let inputs: &[ClientArg] = if requested.is_empty() {
         &[ClientArg::Auto]
     } else {
@@ -156,7 +254,10 @@ pub fn resolve_clients(dir: &Path, requested: &[ClientArg]) -> (Vec<ClientArg>, 
                 }
             }
             ClientArg::Auto => {
-                let detected = detect_clients(dir);
+                let home = if detect_machine { home_dir() } else { None };
+                let detected = detect_clients_with(dir, home.as_deref(), |cmd| {
+                    detect_machine && command_on_path(cmd)
+                });
                 if detected.is_empty() {
                     push_unique(ClientArg::Claude);
                     fell_back = true;
@@ -493,6 +594,13 @@ fn docs_arg_for(
         } else {
             Ok(format!("${{workspaceFolder}}/{clean}"))
         }
+    } else if client.uses_plugin_root() {
+        // Plugin lives at `.agents/plugins/docatlas/`, three levels below project root.
+        if clean == "." {
+            Ok("${PLUGIN_ROOT}/../../..".to_string())
+        } else {
+            Ok(format!("${{PLUGIN_ROOT}}/../../../{clean}"))
+        }
     } else {
         Ok(clean)
     }
@@ -525,6 +633,7 @@ pub struct Options {
     pub dir: PathBuf,
     pub docs: String,
     pub clients: Vec<ClientArg>,
+    pub detect_machine: bool,
     pub absolute: bool,
     pub force: bool,
     pub dry_run: bool,
@@ -573,9 +682,30 @@ pub fn run(o: &Options) -> Result<String, String> {
         "docatlas".to_string()
     };
 
-    let (clients, auto_fell_back) = resolve_clients(&o.dir, &o.clients);
+    let (clients, auto_fell_back) = resolve_clients(&o.dir, &o.clients, o.detect_machine);
 
     for client in clients {
+        if let Some(manifest_rel) = client.plugin_manifest() {
+            let manifest_path = o.dir.join(manifest_rel);
+            if !manifest_path.is_file() {
+                say(&mut out, format!("mcp:  {prefix}create {manifest_rel}"));
+                if !o.dry_run {
+                    if let Some(parent) = manifest_path.parent() {
+                        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+                    }
+                    let manifest = json!({
+                        "name": "docatlas",
+                        "version": env!("CARGO_PKG_VERSION"),
+                        "description": "Markdown knowledge graph MCP server",
+                    });
+                    let text =
+                        serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
+                    std::fs::write(&manifest_path, text)
+                        .map_err(|e| format!("cannot write {}: {e}", manifest_path.display()))?;
+                }
+            }
+        }
+
         let docs_arg = docs_arg_for(client, &o.dir, &o.docs, o.absolute)?;
         let args = vec!["--root".to_string(), docs_arg, "serve".to_string()];
         let path = o.dir.join(client.file());
@@ -765,6 +895,14 @@ mod tests {
             docs_arg_for(ClientArg::Claude, &tmp, "docs/agents", false).unwrap(),
             "docs/agents"
         );
+        assert_eq!(
+            docs_arg_for(ClientArg::Antigravity, &tmp, "docs/agents", false).unwrap(),
+            "${PLUGIN_ROOT}/../../../docs/agents"
+        );
+        assert_eq!(
+            docs_arg_for(ClientArg::Antigravity, &tmp, ".", false).unwrap(),
+            "${PLUGIN_ROOT}/../../.."
+        );
     }
 
     #[test]
@@ -807,21 +945,35 @@ mod tests {
     }
 
     #[test]
-    fn auto_detects_existing_agent_directories() {
+    fn auto_detects_project_and_machine_agents() {
         let dir = std::env::temp_dir().join(format!("docatlas-detect-test-{}", std::process::id()));
+        let fake_home =
+            std::env::temp_dir().join(format!("docatlas-home-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
+        let _ = std::fs::remove_dir_all(&fake_home);
         std::fs::create_dir_all(dir.join(".cursor")).unwrap();
         std::fs::create_dir_all(dir.join(".codex")).unwrap();
-        std::fs::create_dir_all(dir.join(".agents")).unwrap();
+        std::fs::create_dir_all(fake_home.join(".gemini/config")).unwrap();
 
-        let (clients, fell_back) = resolve_clients(&dir, &[ClientArg::Auto]);
+        // Project-only detection
+        let (clients, fell_back) = resolve_clients(&dir, &[ClientArg::Auto], false);
         assert!(!fell_back);
+        assert_eq!(clients, vec![ClientArg::Cursor, ClientArg::Codex]);
+
+        // Combined project + machine detection (home dir + PATH binary)
+        let combined = detect_clients_with(&dir, Some(&fake_home), |cmd| cmd == "zed");
         assert_eq!(
-            clients,
-            vec![ClientArg::Cursor, ClientArg::Codex, ClientArg::Antigravity]
+            combined,
+            vec![
+                ClientArg::Cursor,
+                ClientArg::Codex,
+                ClientArg::Zed,
+                ClientArg::Antigravity,
+            ]
         );
 
         let _ = std::fs::remove_dir_all(&dir);
+        let _ = std::fs::remove_dir_all(&fake_home);
     }
 
     #[test]
@@ -833,6 +985,7 @@ mod tests {
             dir: dir.clone(),
             docs: "docs/agents".into(),
             clients: vec![ClientArg::All],
+            detect_machine: false,
             absolute: false,
             force: false,
             dry_run: false,
@@ -842,6 +995,15 @@ mod tests {
         for c in ALL_CLIENTS {
             assert!(dir.join(c.file()).is_file(), "{}", c.file());
         }
+        assert!(dir.join(".agents/plugins/docatlas/plugin.json").is_file());
+        let agy_cfg: Value = serde_json::from_str(
+            &std::fs::read_to_string(dir.join(".agents/plugins/docatlas/mcp_config.json")).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            agy_cfg["mcpServers"]["docatlas"]["args"][1],
+            "${PLUGIN_ROOT}/../../../docs/agents"
+        );
 
         // Verify Cursor got ${workspaceFolder}/docs/agents
         let cursor: Value =
@@ -891,6 +1053,7 @@ mod tests {
             dir: dir.clone(),
             docs: "docs/agents".into(),
             clients: vec![ClientArg::Cursor, ClientArg::Codex],
+            detect_machine: false,
             absolute: true,
             force: false,
             dry_run: false,

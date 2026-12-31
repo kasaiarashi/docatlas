@@ -169,6 +169,7 @@ fn resolve_rel(from_id: &str, target: &str) -> String {
 }
 
 pub fn parse_node(root: &Path, path: &Path, text: &str) -> Node {
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let mut id = id_from_path(root, path);
     let mut title = String::new();
     let mut when = String::new();
@@ -331,6 +332,16 @@ mod tests {
     fn read_when_line_fallback() {
         let n = node("x", "# T\n\n**Read this when:** you build.\n");
         assert_eq!(n.when, "you build.");
+    }
+
+    #[test]
+    fn strips_utf8_bom_before_frontmatter() {
+        let n = node(
+            "bom",
+            "\u{feff}---\ntitle: BOM\nwhen: testing bom\n---\n# BOM\n",
+        );
+        assert_eq!(n.title, "BOM");
+        assert_eq!(n.when, "testing bom");
     }
 
     #[test]

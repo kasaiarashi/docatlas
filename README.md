@@ -68,12 +68,12 @@ If you installed with `cargo install`, update with `cargo install docatlas --for
 1. Install `docatlas` (above).
 2. In the project folder, run `docatlas init`. It does two things:
    - creates `docs/agents/README.md` (a starter index) when the folder has no markdown yet,
-   - auto-detects existing agent directories in the project and registers the MCP server for each one (falling back to `.mcp.json`), keeping your other servers.
+   - auto-detects installed and project-configured AI agents and registers the MCP server for each one (falling back to `.mcp.json`), keeping your other servers.
 3. Add one markdown file per topic and link each from the index. Run `docatlas --root docs/agents check`.
 4. Restart your agent client so that it loads the server.
 
 ```text
-docatlas init                         auto-detect project agents (falls back to .mcp.json)
+docatlas init                         auto-detect installed & project agents (falls back to .mcp.json)
 docatlas init --client claude         .mcp.json (Claude Code, GitHub Copilot CLI)
 docatlas init --client cursor         .cursor/mcp.json (uses ${workspaceFolder})
 docatlas init --client vscode         .vscode/mcp.json (servers key, type: stdio, cwd)
@@ -83,7 +83,7 @@ docatlas init --client opencode       opencode.json (mcp.servers, type: local)
 docatlas init --client roo            .roo/mcp.json (uses ${workspaceFolder} and cwd)
 docatlas init --client zed            .zed/settings.json (context_servers key)
 docatlas init --client kiro           .kiro/settings/mcp.json
-docatlas init --client antigravity    .agents/mcp_config.json
+docatlas init --client antigravity    .agents/plugins/docatlas/{plugin.json,mcp_config.json}
 docatlas init --client cursor,codex   multiple clients (comma-separated or repeatable)
 docatlas init --client all            all supported project-level clients
 docatlas --root knowledge init        use the folder `knowledge` instead of `docs/agents`

@@ -93,6 +93,7 @@ fn main() -> ExitCode {
             dir: PathBuf::from("."),
             docs,
             clients: client,
+            detect_machine: true,
             absolute,
             force,
             dry_run,

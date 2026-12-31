@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- `docatlas init`: fix Antigravity workspace MCP registration by generating a workspace plugin at `.agents/plugins/docatlas/{plugin.json,mcp_config.json}` using `${PLUGIN_ROOT}` (validated with `agy plugin validate --strict`).
+- `docatlas init`: auto-detect installed AI agents on the machine (home config directories and CLIs on `PATH`) in addition to project-level markers.
+- `docatlas`: strip leading UTF-8 BOM when parsing markdown files so frontmatter on Windows-saved files parses cleanly.
+
 ## 1.1.0
 
 - `docatlas init`: fix MCP config generation for non-Claude agents:
