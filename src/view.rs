@@ -13,6 +13,12 @@ pub struct View {
 }
 
 impl View {
+    /// The `[audience]` table that belongs to the graph.
+    pub fn audience(&self) -> Result<config::Audience, String> {
+        let from = self.root.as_deref().unwrap_or(Path::new("."));
+        Ok(config::discover(None, from)?.config.audience)
+    }
+
     /// Reads the files again on each call, so that edits need no restart.
     pub fn load(&self) -> Result<Graph, String> {
         let (root, api) = match &self.root {

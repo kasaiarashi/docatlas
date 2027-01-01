@@ -28,6 +28,8 @@ The symbol index is one JSON file. `src/symbols.rs` holds the types and `tests/f
 | `files[].imports` | Each `#include`, `import` or `use` as written, without quotes or brackets. `path` is set when the target is a file of this index. It feeds the dependency map. |
 | `symbols` | Top-level symbols, merged. |
 
+`diagnostics` is present only when the C++ extractor could not read a declaration: `file`, `line`, `text`, `reason` and sometimes `hint`. Such a declaration is missing or can be wrong in `symbols`. The other extractors do not report yet.
+
 ## Symbol
 
 | Key | Always | Meaning |

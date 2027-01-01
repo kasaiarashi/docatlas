@@ -68,17 +68,24 @@ docatlas get <id>                          outline, links, backlinks
 docatlas get <id>#<slug>                   one section
 docatlas get <id> --full                   whole body
 docatlas links <id>                        links and backlinks
-docatlas check                             exit 1 on a dangling link; warns on a missing `when`
+docatlas check [--audience L]              exit 1 on a dangling link; warns on a missing `when`
+                                           --audience: also fail on a link above level L
 docatlas serve                             MCP server on stdio
 docatlas init                              scaffold docs/agents and register the MCP server; options below
 docatlas update [--check] [--version V]    update this binary from GitHub releases
+               [--dir DIR] [--sha256 HASH]   or put a release into DIR, see "Pinned install"
 
 docatlas generate                          index, pages and build in one command
-docatlas index [--out FILE]                extract the symbols of each [[source]] (`--out -` for stdout)
+               [--version V]                 build the sites as this version
+               [--out-root DIR]              write the index and the sites below DIR
+               [--strict]                    fail when a declaration cannot be read
+               [--check]                     write nothing; exit 1 when a page would change
+docatlas index [--out FILE] [--strict]                    extract the symbols of each [[source]] (`--out -` for stdout)
 docatlas index --lang L --root DIR         extract one language from DIR, without docatlas.toml
 docatlas index --plugin L                  run one [[plugin]] and print its symbols, to test it
 docatlas pages [--index FILE] [--out DIR]  write API pages from a symbol index, keep the notes
                [--audience L]              only the declarations of this level; needs a separate --out
+               [--prune]                   remove pages of gone symbols; keep the written ones
 docatlas coverage                          report documentation coverage
                [--index FILE] [--pages DIR]
                [--module M] [--audience L] count only these modules, or this level
@@ -90,6 +97,10 @@ docatlas build [--out DIR]                 build the site, or one for each [[out
                [--strict-audience]         fail when public text names a left out symbol
                [--version V]               write to <out>/V/ and refresh the list of versions
                [--index FILE] [--templates DIR]
+               [--out-root DIR]            each site into DIR/<name of the output>
+               [--archive FILE.zip]        also pack the site into one file
+docatlas serve-site --dir DIR              serve a built site on 127.0.0.1 and print the address
+               [--port N] [--parent-pid P]   port 0 (default) takes a free one; end with process P
 ```
 
 These work with every command:
@@ -168,6 +179,8 @@ audience = "internal"
 out = "site/internal"
 ```
 
+**Large sites.** Each page has the whole sidebar in it, so that it works without scripts. With thousands of pages, set `[site] sidebar = "lazy"`: one script draws the sidebar, and the pages stay small.
+
 **Versions.** `docatlas build --version 1.2.0` writes the site to `site/1.2.0/` and refreshes the list of versions and the redirect in `site/`. Check out each tag and build it once: old versions stay as they are, and each page has a version switcher. Use one folder either with or without `--version`.
 
 **Dependency map.** The page `_docatlas/map.html` ("Map" in the top bar) shows the links between documents, `#include` and `require` between files, which guide explains which symbol, and a heat map of the documentation coverage.
@@ -218,6 +231,20 @@ docatlas update            install the latest release (checksum verified)
 docatlas update --check    report whether a newer release exists
 docatlas update --version 1.0.0   install a specific version
 ```
+
+### Pinned install for build systems
+
+A build should not depend on what a person has installed. Put one version into a folder of the project:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kasaiarashi/docatlas/main/install.sh | DOCATLAS_VERSION=1.3.0 DOCATLAS_INSTALL_DIR=build/tools sh
+```
+
+```powershell
+$env:DOCATLAS_VERSION="1.3.0"; $env:DOCATLAS_INSTALL_DIR="build\tools"; $env:DOCATLAS_NO_PATH="1"; irm https://raw.githubusercontent.com/kasaiarashi/docatlas/main/install.ps1 | iex
+```
+
+With a docatlas at hand, `docatlas update --version 1.3.0 --dir build/tools` does the same. Each release has a `.sha256` file next to each archive, which the scripts and `update` check. To fix the bytes in your repository, give the hash of your platform's archive: `--sha256 <hash>`.
 
 If you installed with `cargo install`, update with `cargo install --git https://github.com/kasaiarashi/docatlas --locked --force` instead.
 

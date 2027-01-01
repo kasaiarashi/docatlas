@@ -82,7 +82,11 @@ impl LuaExtractor {
         extract_chunk(&mut ctx, root);
 
         let symbols = ctx.finish();
-        Ok(ExtractResult { symbols, imports })
+        Ok(ExtractResult {
+            symbols,
+            imports,
+            diagnostics: Vec::new(),
+        })
     }
 }
 

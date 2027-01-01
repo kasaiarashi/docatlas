@@ -13,8 +13,8 @@ use crate::site::lang::{qualified_separator, scopes};
 use crate::site::markdown::{node_body_lines, render_body, MdContext};
 use crate::site::media::copy_assets;
 use crate::site::nav::{
-    breadcrumbs_html, build_nav, current_section, prev_next_html, render_sidebar, sidebar_order,
-    toc_html,
+    breadcrumbs_html, build_nav, current_section, prev_next_html, render_sidebar, sidebar_data,
+    sidebar_order, toc_html,
 };
 use crate::site::paths::{html_path, path_key, root_prefix, validate_ids};
 use crate::site::redact;
@@ -40,6 +40,7 @@ const STYLE_CSS: &str = include_str!("../../assets/style.css");
 const SITE_JS: &str = include_str!("../../assets/site.js");
 const THEME_JS: &str = include_str!("../../assets/theme.js");
 const NAV_JS: &str = include_str!("../../assets/nav.js");
+const SIDEBAR_JS: &str = include_str!("../../assets/sidebar.js");
 const SEARCH_JS: &str = include_str!("../../assets/search.js");
 pub(crate) const MAP_JS: &str = include_str!("../../assets/map.js");
 
@@ -168,6 +169,18 @@ pub fn targets(project: &Project, args: &BuildArgs) -> Result<Vec<Target>, Strin
             title,
         });
     }
+    if let Some(root) = &args.out_root {
+        // The names of the outputs, or `site` without any.
+        let names: Vec<String> = config
+            .outputs
+            .iter()
+            .filter(|o| args.audience.as_ref().is_none_or(|l| *l == o.audience))
+            .map(|o| o.name.clone())
+            .collect();
+        for (i, target) in found.iter_mut().enumerate() {
+            target.out = root.join(names.get(i).map_or("site", String::as_str));
+        }
+    }
     if let Some(out) = &args.out {
         found.truncate(1);
         found[0].out = out.clone();
@@ -212,9 +225,14 @@ pub fn prepare(
 
     let excluded: BTreeSet<String> = graph
         .nodes
-        .keys()
-        .filter(|id| config.site.exclude.iter().any(|g| match_glob(g, id)))
-        .cloned()
+        .iter()
+        .filter(|(id, node)| {
+            // A page that `pages --prune` kept for its text is not a part of the site.
+            let orphan = node.meta.contains_key("symbol")
+                && node.meta.get("orphan").is_some_and(|o| o == "true");
+            orphan || config.site.exclude.iter().any(|g| match_glob(g, id))
+        })
+        .map(|(id, _)| id.clone())
         .collect();
     redact::name_empty_sections(&mut graph);
     // Before anything is removed: the names and sections that no output may keep.
@@ -253,10 +271,11 @@ pub fn prepare(
     let mark = config.site.gated_links == config::GatedLinks::Mark;
     redact::strip_comments(&mut graph);
     redact::apply(&mut graph, &gated, &before, mark, &config.site.base_url);
-    let names = symbol_index
+    let mut names = symbol_index
         .as_ref()
         .map(|index| gated_names(&config, index, level))
         .unwrap_or_default();
+    names.retain(|name| !config.audience.strict_ignore.contains(name));
     let named = redact::named(&graph, &lines, &names);
     let kind = if args.strict_audience {
         "error"
@@ -423,6 +442,11 @@ pub fn execute(plan: &BuildPlan, reported: &mut BTreeSet<String>) -> Result<Vec<
     write_asset(&plan.out, "_docatlas/site.js", SITE_JS, &mut written)?;
     write_asset(&plan.out, "_docatlas/theme.js", THEME_JS, &mut written)?;
     write_asset(&plan.out, "_docatlas/nav.js", NAV_JS, &mut written)?;
+    if plan.config.site.sidebar == config::Sidebar::Lazy {
+        let data = sidebar_data(&nav, &plan.graph, &api_registry);
+        write_asset(&plan.out, "_docatlas/sidebar-data.js", &data, &mut written)?;
+        write_asset(&plan.out, "_docatlas/sidebar.js", SIDEBAR_JS, &mut written)?;
+    }
     if plan.version_name.is_some() {
         write_asset(
             &plan.out,
@@ -958,7 +982,15 @@ pub(crate) fn base_page(
     api_registry: &ApiRegistry,
 ) -> Result<String, String> {
     let root = root_prefix(page_id);
-    let sidebar = render_sidebar(nav, &plan.graph, current_id, page_id, section, api_registry);
+    let lazy = plan.config.site.sidebar == config::Sidebar::Lazy;
+    let sidebar = if lazy {
+        sidebar_placeholder(&root_prefix(page_id), current_id, section)
+    } else {
+        format!(
+            "<aside class=\"da-sidebar\">{}</aside>",
+            render_sidebar(nav, &plan.graph, current_id, page_id, section, api_registry)
+        )
+    };
     let desc = escape_html(&plan.config.site.description);
     let page_title = escape_html(&format!("{title} | {site_title}"));
     let section_esc = escape_html(section);
@@ -1068,10 +1100,7 @@ pub(crate) fn base_page(
     }
     slots.insert("head", head);
     slots.insert("topbar", topbar);
-    slots.insert(
-        "sidebar",
-        format!("{skip}<aside class=\"da-sidebar\">{sidebar}</aside>"),
-    );
+    slots.insert("sidebar", format!("{skip}{sidebar}"));
     slots.insert("main", main_html);
     slots.insert("toc", toc_slot);
     slots.insert("search", search_dialog_markup());
@@ -1108,8 +1137,25 @@ pub(crate) fn base_page(
             escape_html(&root),
         ));
     }
+    // The sidebar has to stand before the scripts that work on it.
+    if lazy {
+        let root = escape_html(&root);
+        foot = format!(
+            "<script src=\"{root}_docatlas/sidebar-data.js\"></script>\n<script src=\"{root}_docatlas/sidebar.js\"></script>\n{foot}"
+        );
+    }
     slots.insert("foot", foot);
     render(plan.templates.get("base.html").unwrap(), &slots)
+}
+
+/// With `[site] sidebar = "lazy"` a page says only where it is; `sidebar.js` draws the list.
+fn sidebar_placeholder(root: &str, current_id: &str, section: &str) -> String {
+    let root = escape_html(root);
+    format!(
+        "<aside class=\"da-sidebar\" data-root=\"{root}\" data-current=\"{}\" data-section=\"{}\"><noscript><a href=\"{root}index.html\">Contents</a></noscript></aside>",
+        escape_html(&crate::site::paths::html_file(current_id)),
+        escape_html(section),
+    )
 }
 
 pub(crate) fn render_tabs(nav: &crate::site::nav::NavTree, page_id: &str, section: &str) -> String {

@@ -4,6 +4,7 @@
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::io::Read;
+use std::path::{Path, PathBuf};
 
 const REPO: &str = "kasaiarashi/docatlas";
 const MAX_DOWNLOAD: u64 = 64 * 1024 * 1024;
@@ -81,7 +82,28 @@ pub fn extract_binary(archive: &[u8], is_zip: bool, bin_name: &str) -> Result<Ve
     Err(format!("`{bin_name}` not found in the archive"))
 }
 
-pub fn run(check: bool, version: Option<String>) -> Result<String, String> {
+/// Writes `bin` into `dir` by way of a second name, so that no half file can be run.
+fn install_into(dir: &Path, name: &str, bin: &[u8]) -> Result<PathBuf, String> {
+    let fail = |e: std::io::Error| format!("cannot write into {}: {e}", dir.display());
+    std::fs::create_dir_all(dir).map_err(fail)?;
+    let new = dir.join(format!(".{name}.new"));
+    std::fs::write(&new, bin).map_err(fail)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&new, std::fs::Permissions::from_mode(0o755)).map_err(fail)?;
+    }
+    let path = dir.join(name);
+    std::fs::rename(&new, &path).map_err(fail)?;
+    Ok(path)
+}
+
+pub fn run(
+    check: bool,
+    version: Option<String>,
+    dir: Option<&Path>,
+    pin: Option<&str>,
+) -> Result<String, String> {
     let current = env!("CARGO_PKG_VERSION");
     let url = match &version {
         Some(v) => {
@@ -103,7 +125,8 @@ pub fn run(check: bool, version: Option<String>) -> Result<String, String> {
         .ok_or("release has no tag_name")?
         .to_string();
 
-    if version.is_none() {
+    // A folder of its own gets the release also when this binary has that version.
+    if version.is_none() && dir.is_none() {
         let (new, cur) = (parse_version(&tag), parse_version(current));
         if new.is_none() || cur.is_none() {
             return Err(format!(
@@ -150,6 +173,15 @@ pub fn run(check: bool, version: Option<String>) -> Result<String, String> {
         .next()
         .unwrap_or("")
         .to_lowercase();
+    // The published file can change with its archive; the pin of the caller cannot.
+    if let Some(pin) = pin {
+        if !pin.trim().eq_ignore_ascii_case(&want) {
+            return Err(format!(
+                "{asset}: the release has SHA-256 {want}, not the pinned {}. Nothing was installed.",
+                pin.trim()
+            ));
+        }
+    }
     let got: String = Sha256::digest(&archive)
         .iter()
         .map(|b| format!("{b:02x}"))
@@ -162,6 +194,10 @@ pub fn run(check: bool, version: Option<String>) -> Result<String, String> {
 
     let bin_name = if is_zip { "docatlas.exe" } else { "docatlas" };
     let bin = extract_binary(&archive, is_zip, bin_name)?;
+    if let Some(dir) = dir {
+        let path = install_into(dir, bin_name, &bin)?;
+        return Ok(format!("Installed docatlas {tag} in {}.", path.display()));
+    }
     let tmp =
         std::env::temp_dir().join(format!("docatlas-update-{}-{bin_name}", std::process::id()));
     std::fs::write(&tmp, &bin).map_err(|e| format!("cannot write {}: {e}", tmp.display()))?;
@@ -192,6 +228,17 @@ mod tests {
         assert!(parse_version("1.2").is_none());
         assert!(parse_version("1.2.3.4").is_none());
         assert!(parse_version("0.10.0") > parse_version("0.9.9"));
+    }
+
+    #[test]
+    fn installs_into_a_folder_and_replaces_the_old_file() {
+        let dir = std::env::temp_dir().join(format!("docatlas-into-{}", std::process::id()));
+        for bytes in [b"one", b"two"] {
+            let path = install_into(&dir, "docatlas", bytes).unwrap();
+            assert_eq!(std::fs::read(path).unwrap(), bytes);
+        }
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

@@ -139,6 +139,7 @@ impl CsharpExtractor {
         ExtractResult {
             symbols: ctx.symbols,
             imports,
+            diagnostics: Vec::new(),
         }
     }
 }

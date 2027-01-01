@@ -231,6 +231,7 @@ mod tests {
     #[test]
     fn empty_index_has_100_percent_coverage() {
         let idx = SymbolIndex {
+            diagnostics: Vec::new(),
             schema_version: SCHEMA_VERSION,
             generator: "docatlas".into(),
             files: Vec::new(),

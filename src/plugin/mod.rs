@@ -847,6 +847,7 @@ mod tests {
         std::fs::write(&cfg_path, cfg).unwrap();
 
         let args = crate::index::IndexArgs {
+            strict: false,
             lang: None,
             plugin: None,
             out: None,

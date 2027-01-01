@@ -16,6 +16,8 @@ pub struct PagesSummary {
     pub written: usize,
     pub need_review: usize,
     pub without_symbol: Vec<String>,
+    /// The pages that were written, or that a dry run would write.
+    pub changed: Vec<String>,
 }
 
 /// Ordered key-value store preserving insertion order (for human & orphan sections).
@@ -71,8 +73,12 @@ pub fn write_pages(
     out_dir: &Path,
     target_audience: Option<&str>,
     audience_levels: &[String],
+    dry_run: bool,
 ) -> Result<PagesSummary, String> {
-    fs::create_dir_all(out_dir).map_err(|e| format!("create dir {}: {e}", out_dir.display()))?;
+    if !dry_run {
+        fs::create_dir_all(out_dir)
+            .map_err(|e| format!("create dir {}: {e}", out_dir.display()))?;
+    }
 
     let file_names = FileNames::from_symbols(&index.symbols);
 
@@ -145,17 +151,24 @@ pub fn write_pages(
             .as_ref()
             .is_some_and(|ex| ex.raw_content == output_text);
         if !unchanged {
-            fs::write(&file_path, output_text.as_bytes())
-                .map_err(|e| format!("write {}: {e}", file_path.display()))?;
+            if !dry_run {
+                fs::write(&file_path, output_text.as_bytes())
+                    .map_err(|e| format!("write {}: {e}", file_path.display()))?;
+            }
             summary.written += 1;
+            summary.changed.push(file_name);
         }
     }
 
     // Scan for existing generated pages whose symbol is no longer in the index.
     let mut dir_entries: Vec<String> = Vec::new();
-    for entry in
-        fs::read_dir(out_dir).map_err(|e| format!("read dir {}: {e}", out_dir.display()))?
-    {
+    let entries = match fs::read_dir(out_dir) {
+        Ok(entries) => Some(entries),
+        // A dry run makes no folder.
+        Err(e) if dry_run && e.kind() == std::io::ErrorKind::NotFound => None,
+        Err(e) => return Err(format!("read dir {}: {e}", out_dir.display())),
+    };
+    for entry in entries.into_iter().flatten() {
         let entry = entry.map_err(|e| format!("read dir {}: {e}", out_dir.display()))?;
         let path = entry.path();
         if !path.is_file() {
@@ -686,6 +699,89 @@ fn parse_parameter_row(line: &str) -> Option<(String, String)> {
     let pipe_end = rest.find('|')?;
     let desc = rest[..pipe_end].trim().to_string();
     Some((param_name, desc))
+}
+
+/// What `--prune` did with a page whose symbol is gone.
+#[derive(Debug, PartialEq, Eq)]
+pub enum Pruned {
+    /// No human text: the file is removed.
+    Deleted,
+    /// Human text: the page stays and gets `orphan: true`.
+    Kept,
+    /// Not a page that the writer made: it is not touched.
+    Skipped,
+}
+
+/// Removes a stale page, or marks it when a person has written in it.
+pub fn prune_page(path: &Path) -> Result<Pruned, String> {
+    let Some(page) = read_existing_page(path)? else {
+        return Ok(Pruned::Skipped);
+    };
+    if page.hash.is_none() {
+        return Ok(Pruned::Skipped);
+    }
+    if !has_human_text(&page) {
+        fs::remove_file(path).map_err(|e| format!("remove {}: {e}", path.display()))?;
+        return Ok(Pruned::Deleted);
+    }
+    let end = if page.has_crlf { "\r\n" } else { "\n" };
+    let marked = format!("orphan: true{end}");
+    let raw = &page.raw_content;
+    // The line that closes the front matter.
+    if let Some(close) = raw.find(&format!("{end}---{end}")) {
+        let at = close + end.len();
+        if !raw[..at].contains(&marked) {
+            let text = format!("{}{marked}{}", &raw[..at], &raw[at..]);
+            fs::write(path, text).map_err(|e| format!("write {}: {e}", path.display()))?;
+        }
+    }
+    Ok(Pruned::Kept)
+}
+
+/// True for a filled note, and for any text that stands outside the blocks of the writer.
+fn has_human_text(page: &ExistingPage) -> bool {
+    let sections = [&page.human_sections, &page.orphaned_sections];
+    if sections
+        .iter()
+        .any(|s| s.iter().any(|(_, text)| is_documented(text)))
+    {
+        return true;
+    }
+    let ids: BTreeSet<&str> = sections
+        .iter()
+        .flat_map(|s| s.iter().map(|(id, _)| id))
+        .collect();
+    let content = normalize_for_parse(&page.raw_content);
+    let body = content
+        .split_once("\n---\n")
+        .map_or(content.as_str(), |(_, body)| body);
+    let mut block: Option<&str> = None;
+    let mut title = false;
+    for line in body.lines().map(str::trim_end) {
+        if let Some(end) = block {
+            if line.starts_with(end) {
+                block = None;
+            }
+        } else if line.starts_with("<!-- BEGIN GENERATED:") {
+            block = Some("<!-- END GENERATED:");
+        } else if line.starts_with("<!-- BEGIN HUMAN:") {
+            block = Some("<!-- END HUMAN:");
+        } else if !title && line.starts_with("# ") {
+            title = true;
+        } else if !line.is_empty()
+            && !matches!(
+                line,
+                "## Nested Types"
+                    | "## Members"
+                    | "## Member Documentation"
+                    | "## Orphaned Symbols"
+            )
+            && !line.strip_prefix("### ").is_some_and(|id| ids.contains(id))
+        {
+            return true;
+        }
+    }
+    false
 }
 
 /// True when a human section contains any non-table prose or at least one filled parameter description.

@@ -12,10 +12,10 @@ use std::process::ExitCode;
 
 use crate::config;
 use crate::pages::coverage::CoverageReport;
-use crate::pages::writer::write_pages;
+use crate::pages::writer::{prune_page, write_pages, Pruned};
 use crate::symbols::SymbolIndex;
 
-#[derive(clap::Args, Debug)]
+#[derive(clap::Args, Debug, Default)]
 pub struct PagesArgs {
     /// The symbol index file to read.
     #[arg(long)]
@@ -29,6 +29,9 @@ pub struct PagesArgs {
     /// Use this docatlas.toml.
     #[arg(long)]
     pub config: Option<PathBuf>,
+    /// Remove the pages whose symbol is gone. A page with human text stays, marked `orphan: true`.
+    #[arg(long, conflicts_with = "audience")]
+    pub prune: bool,
 }
 
 #[derive(clap::Args, Debug)]
@@ -119,11 +122,16 @@ pub fn execute_pages(args: &PagesArgs) -> Result<String, String> {
         .unwrap_or_else(|| base_dir.join(&config.pages.out));
 
     let index = load_index(&index_path)?;
+    // An empty index makes every page look stale.
+    if args.prune && index.symbols.is_empty() {
+        return Err("--prune: the symbol index has no symbols, nothing is removed".into());
+    }
     let summary = write_pages(
         &index,
         &out_dir,
         args.audience.as_deref(),
         &config.audience.levels,
+        false,
     )?;
 
     let mut out = format!(
@@ -134,7 +142,16 @@ pub fn execute_pages(args: &PagesArgs) -> Result<String, String> {
         summary.without_symbol.len()
     );
     for stale in &summary.without_symbol {
-        out.push_str(&format!("  {stale}\n"));
+        let note = if !args.prune {
+            ""
+        } else {
+            match prune_page(&out_dir.join(stale))? {
+                Pruned::Deleted => " (deleted)",
+                Pruned::Kept => " (kept with its text: orphan: true)",
+                Pruned::Skipped => " (not a generated page: kept)",
+            }
+        };
+        out.push_str(&format!("  {stale}{note}\n"));
     }
     Ok(out)
 }

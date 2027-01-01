@@ -14,12 +14,12 @@ use crate::extract::pattern::match_glob;
 use crate::extract::{ExtractResult, FileContext};
 use crate::index::merge::{build_index, IndexedFile};
 use crate::plugin::{self, PluginInputFile};
-use crate::symbols::{Symbol, SymbolIndex};
+use crate::symbols::{Diagnostic, Symbol, SymbolIndex};
 
 /// Address space for the stack of the extractors.
 const EXTRACT_STACK_BYTES: usize = 256 * 1024 * 1024;
 
-#[derive(clap::Args, Debug)]
+#[derive(clap::Args, Debug, Default)]
 pub struct IndexArgs {
     /// Read `--root` as sources of this language and ignore the sources of docatlas.toml.
     #[arg(long, conflicts_with = "plugin")]
@@ -33,6 +33,9 @@ pub struct IndexArgs {
     /// Use this docatlas.toml.
     #[arg(long)]
     pub config: Option<PathBuf>,
+    /// Exit with status 1 if a declaration could not be read.
+    #[arg(long)]
+    pub strict: bool,
 }
 
 pub fn run(root: Option<&Path>, args: &IndexArgs) -> ExitCode {
@@ -46,14 +49,31 @@ pub fn run(root: Option<&Path>, args: &IndexArgs) -> ExitCode {
 }
 
 pub fn execute(root: Option<&Path>, args: &IndexArgs) -> Result<(), String> {
-    // The extractors walk the syntax tree by recursion, and generated code can nest deeply. The
-    // system commits only the pages of the stack that a file needs.
+    on_large_stack(|| execute_inner(root, args, plugin::MAX_STDOUT_BYTES))
+}
+
+/// The index that the sources of docatlas.toml give, without writing it.
+pub fn compute(config: &Config, base_dir: &Path) -> Result<SymbolIndex, String> {
+    let index = on_large_stack(|| index_from_config(config, base_dir, plugin::MAX_STDOUT_BYTES))?;
+    report(&index);
+    Ok(index)
+}
+
+/// The error of `--strict`.
+pub fn strict_check(strict: bool, index: &SymbolIndex) -> Result<(), String> {
+    match index.diagnostics.len() {
+        n if strict && n > 0 => Err(format!("--strict: {n} declaration(s) could not be read")),
+        _ => Ok(()),
+    }
+}
+
+/// The extractors walk the syntax tree by recursion, and generated code can nest deeply. The
+/// system commits only the pages of the stack that a file needs.
+fn on_large_stack<T: Send>(work: impl FnOnce() -> Result<T, String> + Send) -> Result<T, String> {
     std::thread::scope(|scope| {
         std::thread::Builder::new()
             .stack_size(EXTRACT_STACK_BYTES)
-            .spawn_scoped(scope, || {
-                execute_inner(root, args, plugin::MAX_STDOUT_BYTES)
-            })
+            .spawn_scoped(scope, work)
             .map_err(|e| format!("start the extractor: {e}"))?
             .join()
             .unwrap_or_else(|_| Err("the extractor failed".into()))
@@ -127,7 +147,35 @@ fn execute_inner(
         }
     }
 
-    Ok(())
+    report(&index);
+    strict_check(args.strict, &index)
+}
+
+fn with_diagnostics(mut index: SymbolIndex, mut diagnostics: Vec<Diagnostic>) -> SymbolIndex {
+    diagnostics.sort_by(|a, b| (&a.file, a.line).cmp(&(&b.file, b.line)));
+    diagnostics.dedup();
+    index.diagnostics = diagnostics;
+    index
+}
+
+/// Prints each declaration that could not be read, and how many there are.
+fn report(index: &SymbolIndex) {
+    for d in &index.diagnostics {
+        let hint = match d.hint.as_str() {
+            "" => String::new(),
+            hint => format!(" ({hint})"),
+        };
+        eprintln!(
+            "warn: {}:{}: {}: {}{hint}",
+            d.file, d.line, d.reason, d.text
+        );
+    }
+    if !index.diagnostics.is_empty() {
+        eprintln!(
+            "index: {} declaration(s) could not be read",
+            index.diagnostics.len()
+        );
+    }
 }
 
 fn write_stdout(bytes: &[u8]) -> Result<(), String> {
@@ -261,6 +309,7 @@ fn index_single_lang(
     let mut runner = ExtractorRunner::new(&lang)?;
     let mut files = Vec::new();
     let mut symbols = Vec::new();
+    let mut diagnostics = Vec::new();
     let default_audience = config.audience.default.as_str();
 
     if src_root.is_file() {
@@ -281,6 +330,7 @@ fn index_single_lang(
             config,
             &mut files,
             &mut symbols,
+            &mut diagnostics,
         )?;
     } else if src_root.is_dir() {
         let includes = default_includes(&lang);
@@ -301,6 +351,7 @@ fn index_single_lang(
                 config,
                 &mut files,
                 &mut symbols,
+                &mut diagnostics,
             )?;
         }
     } else {
@@ -316,6 +367,7 @@ fn index_single_lang(
         &config.audience.levels,
         &config.lua.require_roots,
     )
+    .map(|index| with_diagnostics(index, diagnostics))
 }
 
 fn index_from_config(
@@ -325,6 +377,7 @@ fn index_from_config(
 ) -> Result<SymbolIndex, String> {
     let mut files = Vec::new();
     let mut symbols = Vec::new();
+    let mut diagnostics = Vec::new();
     let mut plugin_batches: BTreeMap<String, (&Plugin, Vec<PluginInputFile>)> = BTreeMap::new();
 
     for source in &config.sources {
@@ -391,6 +444,7 @@ fn index_from_config(
                     config,
                     &mut files,
                     &mut symbols,
+                    &mut diagnostics,
                 )?;
             }
         }
@@ -420,6 +474,7 @@ fn index_from_config(
         &config.audience.levels,
         &config.lua.require_roots,
     )
+    .map(|index| with_diagnostics(index, diagnostics))
 }
 
 fn resolve_source_includes(source: &Source, lang: &str) -> Result<Vec<String>, String> {
@@ -512,6 +567,7 @@ fn extract_one_file(
     config: &Config,
     files: &mut Vec<IndexedFile>,
     symbols: &mut Vec<Symbol>,
+    diagnostics: &mut Vec<Diagnostic>,
 ) -> Result<(), String> {
     let raw_bytes =
         fs::read(full_path).map_err(|e| format!("read {}: {e}", full_path.display()))?;
@@ -529,20 +585,29 @@ fn extract_one_file(
         .extract(&ctx)
         .map_err(|e| format!("{file_path}: {e}"))?;
     // A header that does not parse can give a name over two lines. Do not lose the other files.
-    let readable = |s: &Symbol| {
-        let ok = s.has_valid_id();
+    let mut readable = |symbol: &Symbol| {
+        let ok = symbol.has_valid_id();
         if !ok {
-            eprintln!(
-                "warn: {file_path}:{}: skipped a declaration that could not be read",
-                s.source.line
-            );
+            res.diagnostics.push(Diagnostic {
+                file: file_path.to_string(),
+                line: symbol.source.line,
+                text: symbol
+                    .signature
+                    .lines()
+                    .next()
+                    .unwrap_or_default()
+                    .to_string(),
+                reason: "the name cannot be read, the declaration is skipped".to_string(),
+                hint: String::new(),
+            });
         }
         ok
     };
-    res.symbols.retain(readable);
+    res.symbols.retain(&mut readable);
     for s in &mut res.symbols {
-        s.members.retain(readable);
+        s.members.retain(&mut readable);
     }
+    diagnostics.append(&mut res.diagnostics);
     files.push(IndexedFile {
         path: file_path.to_string(),
         header: header.to_string(),

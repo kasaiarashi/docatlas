@@ -15,7 +15,7 @@ use crate::extract::text::{
     access_name, collapse_whitespace, find_named_child, has_named_child, normalize_type_spacing,
 };
 use crate::extract::{ExtractResult, FileContext, RawImport};
-use crate::symbols::{Access, Parameter, SourceLocation, Symbol, SymbolKind};
+use crate::symbols::{Access, Diagnostic, Parameter, SourceLocation, Symbol, SymbolKind};
 
 const COMMENT_QUERY: &str = "(comment) @comment";
 const INCLUDE_QUERY: &str = "(preproc_include path: (_) @path)";
@@ -90,6 +90,7 @@ impl CppExtractor {
             symbols: Vec::new(),
             function_groups: BTreeMap::new(),
             function_group_order: Vec::new(),
+            diagnostics: Vec::new(),
         };
 
         walk_node(&mut ctx, root, None, None, &[], "");
@@ -98,15 +99,22 @@ impl CppExtractor {
             mut symbols,
             mut function_groups,
             function_group_order,
+            mut diagnostics,
             ..
         } = ctx;
+        diagnostics.sort_by_key(|d| d.line);
+        diagnostics.dedup_by_key(|d| d.line);
         for qname in function_group_order {
             if let Some(group) = function_groups.remove(&qname) {
                 symbols.push(group);
             }
         }
 
-        Ok(ExtractResult { symbols, imports })
+        Ok(ExtractResult {
+            symbols,
+            imports,
+            diagnostics,
+        })
     }
 }
 
@@ -124,6 +132,7 @@ struct HeaderContext<'a> {
     symbols: Vec<Symbol>,
     function_groups: BTreeMap<String, Symbol>,
     function_group_order: Vec<String>,
+    diagnostics: Vec<Diagnostic>,
 }
 
 impl<'a> HeaderContext<'a> {
@@ -247,6 +256,42 @@ impl<'a> HeaderContext<'a> {
         !is_undefed(self.text, name)
     }
 
+    /// The number of symbols that are found up to now.
+    fn found(&self) -> usize {
+        let grouped: usize = self.function_groups.values().map(|g| g.members.len()).sum();
+        self.symbols.len() + grouped
+    }
+
+    fn report(&mut self, declaration: Node<'_>, error: Node<'_>, read: bool) {
+        let start = declaration.start_byte();
+        let line_at = |text: &'a str| {
+            let from = text[..start].rfind('\n').map_or(0, |at| at + 1);
+            text[from..].lines().next().unwrap_or_default().trim()
+        };
+        let mut text: String = line_at(self.text).chars().take(160).collect();
+        if text.is_empty() {
+            text = collapse_whitespace(self.node_text(error));
+        }
+        let hint = unknown_macro(line_at(self.sanitized))
+            .map(|name| {
+                format!("unknown macro `{name}`? Add it to `[cpp] strip_macros` in docatlas.toml")
+            })
+            .unwrap_or_default();
+        let reason = if read {
+            "syntax error, the declaration can be read wrong"
+        } else {
+            "syntax error, the declaration is skipped"
+        };
+        let line = self.location(start).line;
+        self.diagnostics.push(Diagnostic {
+            file: self.file_path.to_string(),
+            line,
+            text,
+            reason: reason.to_string(),
+            hint,
+        });
+    }
+
     fn location(&self, start: usize) -> SourceLocation {
         SourceLocation {
             file: self.file_path.to_string(),
@@ -318,6 +363,13 @@ fn walk_node(
     let mut cursor = node.walk();
     for child in node.named_children(&mut cursor) {
         let start = outer_start.unwrap_or_else(|| child.start_byte());
+        // Types, namespaces and blocks report their own parts.
+        let broken = if is_type_specifier(child) || is_container(child) {
+            None
+        } else {
+            syntax_error(child)
+        };
+        let before = ctx.found();
         if is_conditional(child) {
             walk_node(
                 ctx,
@@ -501,7 +553,51 @@ fn walk_node(
 
             _ => {}
         }
+        if let Some(error) = broken {
+            ctx.report(child, error, ctx.found() > before);
+        }
     }
+}
+
+/// A node whose declarations are visited one by one.
+fn is_container(node: Node<'_>) -> bool {
+    is_conditional(node)
+        || matches!(
+            node.kind(),
+            "namespace_definition" | "linkage_specification" | "template_declaration"
+        )
+}
+
+/// The first place in a declaration that the parser did not understand. Function bodies do not
+/// count: nothing is read from them.
+fn syntax_error(node: Node<'_>) -> Option<Node<'_>> {
+    if node.is_error() || node.is_missing() {
+        return Some(node);
+    }
+    if !node.has_error() {
+        return None;
+    }
+    let mut cursor = node.walk();
+    let children: Vec<Node<'_>> = node.children(&mut cursor).collect();
+    children
+        .into_iter()
+        .filter(|c| {
+            !matches!(
+                c.kind(),
+                "compound_statement" | "field_initializer_list" | "field_declaration_list"
+            )
+        })
+        .find_map(syntax_error)
+}
+
+/// An identifier such as `LIB_INLINE` that is still there after the known macros are blanked.
+fn unknown_macro(line: &str) -> Option<&str> {
+    line.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .find(|word| {
+            word.len() >= 4
+                && word.starts_with(|c: char| c.is_ascii_uppercase())
+                && !word.chars().any(|c| c.is_ascii_lowercase())
+        })
 }
 
 fn normalize_namespace_name(raw: &str) -> String {
@@ -823,7 +919,16 @@ fn parse_type_members(
                 }
             }
         } else if ctx.is_access_allowed(*current_access) {
+            let broken = if is_type_specifier(child) || is_container(child) {
+                None
+            } else {
+                syntax_error(child)
+            };
+            let before = parent.members.len();
             parse_member(ctx, child, child.start_byte(), &[], parent, *current_access);
+            if let Some(error) = broken {
+                ctx.report(child, error, parent.members.len() > before);
+            }
         }
     }
 }

@@ -10,6 +10,7 @@ mod pages;
 mod plugin;
 mod render;
 mod search;
+mod serve_site;
 mod site;
 mod symbols;
 mod update;
@@ -57,7 +58,11 @@ enum Cmd {
     /// Show the outbound and inbound links of a node.
     Links { id: String },
     /// Validate the graph. Exit code 1 on a dangling link.
-    Check,
+    Check {
+        /// Also fail on a link from a page of this audience level to a page above it.
+        #[arg(long)]
+        audience: Option<String>,
+    },
     /// Set up a project: scaffold the docs folder and register the MCP server.
     Init {
         /// Agent client(s) to configure (comma-separated or repeatable; defaults to auto-detect).
@@ -81,6 +86,12 @@ enum Cmd {
         /// Install this version (for example 0.1.0) instead of the latest.
         #[arg(long)]
         version: Option<String>,
+        /// Put the binary into this folder and leave the running one as it is.
+        #[arg(long, conflicts_with = "check")]
+        dir: Option<PathBuf>,
+        /// Install only when the release archive has this SHA-256.
+        #[arg(long)]
+        sha256: Option<String>,
     },
     /// Run an MCP server on stdio (tools: graph_map, graph_search, graph_get, graph_links).
     Serve,
@@ -94,6 +105,8 @@ enum Cmd {
     Build(site::BuildArgs),
     /// Run `index`, `pages` and `build` with the settings of docatlas.toml.
     Generate(generate::GenerateArgs),
+    /// Serve a built site to this computer only (127.0.0.1).
+    ServeSite(serve_site::ServeSiteArgs),
 }
 
 fn main() -> ExitCode {
@@ -112,6 +125,7 @@ fn main() -> ExitCode {
         Cmd::Coverage(args) => return pages::run_coverage(cli.root.as_deref(), args),
         Cmd::Build(args) => return site::run(cli.root.as_deref(), args),
         Cmd::Generate(args) => return generate::run(args),
+        Cmd::ServeSite(args) => return serve_site::run(args),
         _ => {}
     }
     let root = cli.root.clone();
@@ -145,8 +159,14 @@ fn main() -> ExitCode {
             }
         };
     }
-    if let Cmd::Update { check, version } = cli.cmd {
-        return match update::run(check, version) {
+    if let Cmd::Update {
+        check,
+        version,
+        dir,
+        sha256,
+    } = cli.cmd
+    {
+        return match update::run(check, version, dir.as_deref(), sha256.as_deref()) {
             Ok(m) => {
                 println!("{m}");
                 ExitCode::SUCCESS
@@ -169,8 +189,23 @@ fn main() -> ExitCode {
         Cmd::Search { query, limit } => Ok(render::search_text(&g, &query.join(" "), limit)),
         Cmd::Get { target, full } => render::get(&g, &target, full),
         Cmd::Links { id } => render::links(&g, &id),
-        Cmd::Check => {
-            let (report, ok) = render::check(&g);
+        Cmd::Check { audience } => {
+            let (mut report, mut ok) = render::check(&g);
+            if let Some(level) = audience {
+                match view
+                    .audience()
+                    .and_then(|a| render::check_audience(&g, &a, &level))
+                {
+                    Ok((more, fine)) => {
+                        report.push_str(&more);
+                        ok &= fine;
+                    }
+                    Err(e) => {
+                        eprintln!("error: {e}");
+                        return ExitCode::from(1);
+                    }
+                }
+            }
             print!("{report}");
             return if ok {
                 ExitCode::SUCCESS
@@ -185,7 +220,8 @@ fn main() -> ExitCode {
         | Cmd::Pages(_)
         | Cmd::Coverage(_)
         | Cmd::Build(_)
-        | Cmd::Generate(_) => unreachable!(),
+        | Cmd::Generate(_)
+        | Cmd::ServeSite(_) => unreachable!(),
     };
     match res {
         Ok(t) => {

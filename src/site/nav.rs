@@ -2,7 +2,7 @@
 
 use crate::config::{Config, NavGroup};
 use crate::graph::{Graph, Node};
-use crate::site::api::{api_nav_entries, ApiRegistry};
+use crate::site::api::{api_entries, api_nav_entries, ApiRegistry};
 use crate::site::paths::{html_file, page_href, root_prefix};
 use crate::site::template::escape_html;
 use std::collections::{BTreeSet, HashSet};
@@ -428,6 +428,57 @@ fn nav_link(page_id: &str, target_id: &str, title: &str, active: bool) -> String
         escape_html(&href),
         current,
         escape_html(title)
+    )
+}
+
+/// The sidebar of all pages once, for `[site] sidebar = "lazy"`. Addresses are below the site
+/// root. An item is `[address, title]`, then its children, then 1 for a module that folds.
+pub fn sidebar_data(tree: &NavTree, graph: &Graph, api_registry: &ApiRegistry) -> String {
+    fn row_of(item: &NavItem) -> serde_json::Value {
+        let title = if item.title.is_empty() {
+            &item.id
+        } else {
+            &item.title
+        };
+        let mut row = vec![html_file(&item.id).into(), title.as_str().into()];
+        if !item.children.is_empty() {
+            let children: Vec<_> = item.children.iter().map(row_of).collect();
+            row.push(children.into());
+            if item.id.contains("_module/") {
+                row.push(1.into());
+            }
+        }
+        serde_json::Value::Array(row)
+    }
+    let groups: Vec<_> = tree
+        .groups
+        .iter()
+        .map(|g| {
+            let head = g.head_href.as_ref().map(|head| {
+                let title = graph
+                    .nodes
+                    .get(head)
+                    .map(nav_title)
+                    .unwrap_or_else(|| g.title.clone());
+                [html_file(head), title]
+            });
+            let items = if is_api_group(&g.folder, api_registry) {
+                api_entries(api_registry, graph, |_| true)
+            } else {
+                g.items.clone()
+            };
+            serde_json::json!({
+                "folder": g.folder,
+                "title": g.title,
+                "collapsed": g.collapsed,
+                "head": head,
+                "items": items.iter().map(row_of).collect::<Vec<_>>(),
+            })
+        })
+        .collect();
+    format!(
+        "window.docatlasSidebar = {};\n",
+        serde_json::Value::from(groups)
     )
 }
 

@@ -18,6 +18,20 @@ pub struct SymbolIndex {
     /// Top-level symbols: one entry per language and qualified name.
     #[serde(default)]
     pub symbols: Vec<Symbol>,
+    /// Declarations that an extractor could not read, sorted by file and line.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub diagnostics: Vec<Diagnostic>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Diagnostic {
+    pub file: String,
+    pub line: u32,
+    /// The first line of the declaration.
+    pub text: String,
+    pub reason: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub hint: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

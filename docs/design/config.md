@@ -83,8 +83,19 @@ Macros in `[audience]` need no entry in `strip_macros`. Another language gets a 
 | `page_default` | the last level | For markdown pages without `audience:`. The strict default prevents a leak. |
 | `macros` | empty | Table: level to macros that mark one declaration. |
 | `file_macros` | empty | Table: level to macros that stand alone on a line and mark a file. |
+| `strict_ignore` | empty | Names of left out symbols that the warning and `--strict-audience` do not look for, such as `main`. Write the qualified name. |
 
 A site for a level shows this level and all more public ones.
+
+### Audience rules
+
+With the levels `public`, `internal` (`default = "internal"`):
+
+- A mark on a class or struct gives its level to all its members.
+- A marked member of an unmarked class does not publish the class. The page has the level of the class, so the public site leaves the **whole page** out, with the marked member. Mark the class, and the members that must stay internal.
+- A markdown page without `audience:` has the level of `page_default`. `audience: public` in the front matter sets it for one page.
+- `docatlas check --audience public` lists each link from a page of the public site to a page that the site leaves out, and exits with 1. It compares the levels of pages, not of members or sections.
+- `--strict-audience` looks for the qualified names of left out symbols in the text of the pages. A name of one word does not count inside a file name, a path or a compound (`main.cpp`, `origin/main`, `main-loop`).
 
 When the file has no `[audience]` table, the project has no secrets, and `page_default` is `public` (`Audience::page_level`). The site shows audience badges only when at least one page or member is not on the most public level.
 
@@ -110,6 +121,7 @@ When the file has no `[audience]` table, the project has no secrets, and `page_d
 | `theme.dark`, `theme.light` | empty | Tables: token name without `--` to a CSS value. See [site.md](site.md). |
 | `show_review` | `true` | Shows the badge of `needs-review`. |
 | `exclude` | empty | Globs of node ids that get no page. A link to such a node becomes its text. |
+| `sidebar` | `full` | `full` writes the sidebar into each page. `lazy` writes it once (`_docatlas/sidebar-data.js`) and a script draws it: much smaller sites, but no sidebar without scripts. |
 | `gated_links` | `text` | What stays of a link to a page that the build leaves out: `text` keeps its text, `mark` adds the label `not in this edition` without the name of the target. |
 
 ### `[[site.nav]]`
@@ -135,7 +147,7 @@ A `folder` or an item in another form matches nothing, and docatlas gives no mes
 
 Builds with and without `--version` need separate output folders: a build without it replaces the redirect at the root with a start page, and warns when the folder holds `versions.json`. Set `[site] base_url` so that the link in the root `404.html` works from every depth.
 
-A release job checks out each tag and runs `docatlas build --version <tag>` (and `docatlas index` / `docatlas pages` on that tree when needed). `docatlas generate` has no `--version`; it builds the site layout from the current tree only, without refreshing the version list at `[site] out`.
+A release job checks out each tag and runs `docatlas build --version <tag>` (and `docatlas index` / `docatlas pages` on that tree when needed). `docatlas generate --version <tag>` does all three steps.
 
 ### `[[output]]`
 

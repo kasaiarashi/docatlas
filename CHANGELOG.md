@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.3.0
+
+For build systems and large projects.
+
+### Added
+
+- `[site] sidebar = "lazy"`: the sidebar is written once and drawn by a script, so that the pages of a large site stay small. In a trial with 12,000 API pages the site went from 320 MB to 77 MB.
+- `docatlas index` names each C++ declaration that it cannot read (file, line, text, and the macro that may be the cause), and writes them into the index as `diagnostics`. `--strict` (also on `generate`) exits with 1.
+- `docatlas pages --prune`: removes the pages whose symbol is gone. A page with human text stays, gets `orphan: true`, and is left out of the sites.
+- `docatlas generate --check` writes nothing and exits with 1 when a page would change.
+- `docatlas generate --version V` and `--out-root DIR`; `docatlas build --out-root DIR`.
+- `docatlas build --archive FILE.zip`: the site as one file.
+- `docatlas serve-site --dir DIR [--port N] [--parent-pid PID]`: a read-only web server for this computer only.
+- `docatlas check --audience L`: fails on a link from a page of level L or below to a page above it.
+- `docatlas update --version V --dir DIR [--sha256 HASH]`: one pinned binary in a folder of your choice.
+- `docatlas build` prints the size of the site, of the search data and of the biggest page.
+- `[audience] strict_ignore`: names that the check of left out names does not look for.
+
+### Fixed
+
+- `--strict-audience` no longer reports a one-word name such as `main` inside a file name, a path or a compound (`main.cpp`, `origin/main`, `main-loop`).
+
 ## 1.2.0
 
 docatlas becomes a documentation platform: it reads symbols from source code, writes API pages that keep your notes, and builds a static site. The agent commands keep their names, output and node ids.

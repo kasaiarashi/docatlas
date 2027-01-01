@@ -1,5 +1,6 @@
 //! Text output shared by the CLI and the MCP server.
 
+use crate::config::Audience;
 use crate::graph::Graph;
 use crate::search::search;
 
@@ -147,6 +148,54 @@ pub fn links(g: &Graph, id: &str) -> Result<String, String> {
 }
 
 /// Returns (report, ok). Dangling links fail the check. A missing `when` is a warning.
+/// Links that a site of `level` would lose: from a page that it has to one that it leaves out.
+pub fn check_audience(
+    g: &Graph,
+    audience: &Audience,
+    level: &str,
+) -> Result<(String, bool), String> {
+    let rank = |name: &str| audience.levels.iter().position(|l| l == name);
+    let site = rank(level).ok_or_else(|| {
+        format!(
+            "unknown audience level: {level} (levels: {})",
+            audience.levels.join(", ")
+        )
+    })?;
+    let mut levels = std::collections::BTreeMap::new();
+    for (id, node) in &g.nodes {
+        let name = node
+            .meta
+            .get("audience")
+            .map_or_else(|| audience.page_level(), String::as_str);
+        let rank = rank(name)
+            .ok_or_else(|| format!("{id}: audience \"{name}\" is not in [audience] levels"))?;
+        levels.insert(id.as_str(), (rank, name));
+    }
+    let mut o = String::new();
+    let mut count = 0;
+    for (from, targets) in &g.out {
+        let Some(&(from_rank, from_name)) = levels.get(from.as_str()) else {
+            continue;
+        };
+        if from_rank > site {
+            continue;
+        }
+        for to in targets {
+            let Some(&(to_rank, to_name)) = levels.get(to.as_str()) else {
+                continue;
+            };
+            if to_rank > site {
+                o.push_str(&format!(
+                    "ERROR link above \"{level}\": {from} ({from_name}) -> {to} ({to_name})\n"
+                ));
+                count += 1;
+            }
+        }
+    }
+    o.push_str(&format!("{count} links above \"{level}\"\n"));
+    Ok((o, count == 0))
+}
+
 pub fn check(g: &Graph) -> (String, bool) {
     let mut o = String::new();
     for (from, to) in &g.dangling {

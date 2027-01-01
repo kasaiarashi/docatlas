@@ -1078,20 +1078,29 @@ pub fn api_breadcrumbs(
 }
 
 pub fn api_nav_entries(registry: &ApiRegistry, graph: &Graph, current_id: &str) -> Vec<NavItem> {
-    let mut items = vec![NavItem {
-        id: registry.overview_id(),
-        title: "API Overview".into(),
-        children: Vec::new(),
-    }];
     let current_module = graph
         .nodes
         .get(current_id)
         .filter(|n| n.is_api())
         .map(module_of);
+    api_entries(registry, graph, |module| current_module == Some(module))
+}
+
+/// The entries of the API group, with the symbols of each module that `open` picks.
+pub fn api_entries(
+    registry: &ApiRegistry,
+    graph: &Graph,
+    open: impl Fn(&str) -> bool,
+) -> Vec<NavItem> {
+    let mut items = vec![NavItem {
+        id: registry.overview_id(),
+        title: "API Overview".into(),
+        children: Vec::new(),
+    }];
 
     for (module, ids) in &registry.by_module {
         let mut children = Vec::new();
-        if current_module == Some(module.as_str()) {
+        if open(module) {
             for id in ids.iter().take(200) {
                 children.push(leaf_api(graph, id));
                 let nested = registry.nested_under.get(id);

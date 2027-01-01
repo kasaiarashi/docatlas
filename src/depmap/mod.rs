@@ -714,6 +714,7 @@ mod tests {
         }
         graph.link();
         let index = SymbolIndex {
+            diagnostics: Vec::new(),
             schema_version: SCHEMA_VERSION,
             generator: String::new(),
             files,

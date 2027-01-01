@@ -1369,6 +1369,7 @@ impl<'a> Names<'a> {
         while let Some(start) = line[at..].find(is_word).map(|p| at + p) {
             let text = &line[start..];
             let ends = word_ends(text);
+            let before = &line[..start];
             at = start + ends.last().copied().unwrap_or(1);
             let longest = ends.iter().rev().find_map(|&end| {
                 let head = &text[..end];
@@ -1380,12 +1381,41 @@ impl<'a> Names<'a> {
                         })
                         .max_by_key(|name| name.len())
                 });
-                odd.or_else(|| self.plain.get(head)).copied()
+                odd.or_else(|| self.plain.get(head))
+                    .copied()
+                    // A name of one word must stand alone: `main` is not in `main.cpp`.
+                    .filter(|name| {
+                        !name.chars().all(is_word) || stands_alone(before, &text[name.len()..])
+                    })
             });
             found.extend(longest);
         }
         found.extend(self.other.iter().filter(|name| has_name(line, name)));
         found
+    }
+}
+
+/// False when the word between `before` and `after` is a part of a file name, a path or a
+/// compound: `main.cpp`, `origin/main`, `main-loop`.
+fn stands_alone(before: &str, after: &str) -> bool {
+    const FILES: &[&str] = &[
+        "c", "cc", "cpp", "cs", "h", "hpp", "inl", "js", "json", "lua", "md", "py", "rs", "sh",
+        "toml", "ts", "txt", "xml", "yml",
+    ];
+    let joins = |c: char| matches!(c, '-' | '/' | '\\');
+    let mut left = before.chars().rev();
+    if left.next().is_some_and(joins) && left.next().is_some_and(is_word) {
+        return false;
+    }
+    let mut right = after.chars();
+    match right.next() {
+        Some(c) if joins(c) => !right.next().is_some_and(is_word),
+        Some('.') => {
+            let end = right.as_str();
+            let word = &end[..end.find(|c| !is_word(c)).unwrap_or(end.len())];
+            !FILES.contains(&word)
+        }
+        _ => true,
     }
 }
 

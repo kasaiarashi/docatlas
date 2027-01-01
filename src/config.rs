@@ -173,6 +173,8 @@ pub struct Audience {
     pub macros: BTreeMap<String, Vec<String>>,
     /// Level name to the macros that stand alone on a line and mark the whole file.
     pub file_macros: BTreeMap<String, Vec<String>>,
+    /// Names that `--strict-audience` and its warning do not look for, such as `main`.
+    pub strict_ignore: Vec<String>,
 }
 
 impl Default for Audience {
@@ -182,6 +184,7 @@ impl Default for Audience {
             default: "public".into(),
             // Without an [audience] table nothing is secret. A table without the key gives "".
             page_default: "public".into(),
+            strict_ignore: Vec::new(),
             macros: BTreeMap::new(),
             file_macros: BTreeMap::new(),
         }
@@ -224,6 +227,14 @@ pub enum GatedLinks {
     Mark,
 }
 
+/// `Full` writes the sidebar into each page. `Lazy` writes it once, as a script that draws it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Sidebar {
+    Full,
+    Lazy,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Site {
@@ -243,6 +254,7 @@ pub struct Site {
     pub gated_links: GatedLinks,
     pub exclude: Vec<String>,
     pub nav: Vec<NavGroup>,
+    pub sidebar: Sidebar,
 }
 
 impl Default for Site {
@@ -262,6 +274,7 @@ impl Default for Site {
             gated_links: GatedLinks::Text,
             exclude: Vec::new(),
             nav: Vec::new(),
+            sidebar: Sidebar::Full,
         }
     }
 }

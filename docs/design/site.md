@@ -99,6 +99,14 @@ The first line of `style.css` has the light tokens, and the second has the dark 
 
 Fonts are system fonts, so the site loads nothing from the network. The first audience level uses `badge-public-*`, and every other level uses `badge-restricted-*`.
 
+## Large sites, archives and the local server
+
+With `[site] sidebar = "lazy"` a page has only `data-current` and `data-section` on its empty sidebar, and `_docatlas/sidebar.js` draws the same list from `sidebar-data.js`. Both are plain scripts, so the site still works from the disk.
+
+`build --archive` packs the folder of one site, with all its versions, with sorted names and no time of the computer.
+
+`serve-site` listens on 127.0.0.1 only and prints one line, the address. It answers GET and HEAD for files that are really below the folder (also behind links), gives `index.html` for an address that ends with `/`, lists no folder, and refuses a `Host` other than `127.0.0.1` or `localhost`. With `--parent-pid` it ends when that process ends.
+
 ## Navigation tree
 
 1. Groups come from `[[site.nav]]`, else one group for each top folder, in id order, with the folder name as a title (`error-codes` gives `Error codes`). Nodes at the root are in a first group with the site title. A group without a page in this build is left out everywhere (tab, card, sidebar, map, search), so a public site does not name it. A tab or card opens the head of its group, else the list of its folder, else its first page.

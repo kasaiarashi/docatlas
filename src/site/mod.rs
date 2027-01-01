@@ -2,6 +2,7 @@
 //! Contract: docs/design/site.md. Owner: lane `site`.
 
 mod api;
+mod archive;
 mod build;
 mod gate;
 mod highlight;
@@ -46,6 +47,12 @@ pub struct BuildArgs {
     /// Fail when the text of a page names a symbol that its audience level leaves out.
     #[arg(long)]
     pub strict_audience: bool,
+    /// Put each site into `<out-root>/<name of the output>` instead of its configured folder.
+    #[arg(long, conflicts_with = "out")]
+    pub out_root: Option<PathBuf>,
+    /// Also pack the site into this zip file.
+    #[arg(long)]
+    pub archive: Option<PathBuf>,
 }
 
 pub fn run(root: Option<&Path>, args: &BuildArgs) -> ExitCode {
@@ -74,6 +81,15 @@ pub fn build_all(root: Option<&Path>, args: &BuildArgs) -> Result<(), String> {
             );
         }
     }
+    if let Some(file) = &args.archive {
+        let [target] = targets.as_slice() else {
+            return Err(
+                "--archive packs one site: choose it with --audience (or --out with one output)"
+                    .into(),
+            );
+        };
+        archive::check_place(file, &target.out)?;
+    }
     // All sites are checked before the first is written.
     let mut plans = Vec::new();
     for mut target in targets {
@@ -85,6 +101,8 @@ pub fn build_all(root: Option<&Path>, args: &BuildArgs) -> Result<(), String> {
     }
     let mut roots: Vec<(PathBuf, String)> = Vec::new();
     let mut reported = BTreeSet::new();
+    // The folder of each site, with all its versions.
+    let folders: Vec<PathBuf> = plans.iter().map(|(root, _)| root.clone()).collect();
     for (site_root, plan) in plans {
         let files = build::execute(&plan, &mut reported)?;
         println!(
@@ -94,14 +112,19 @@ pub fn build_all(root: Option<&Path>, args: &BuildArgs) -> Result<(), String> {
             plan.audience_level,
             plan.out.display()
         );
+        println!("{}", archive::sizes(&plan.out, &files));
         if args.version.is_some() {
             roots.push((site_root, build::render_404(&plan, &plan.title)?));
         }
     }
     if let Some(name) = &args.version {
-        for (site_root, not_found) in roots {
-            versions::write_site_root(&site_root, name, &project.config.versions, &not_found)?;
+        for (site_root, not_found) in &roots {
+            versions::write_site_root(site_root, name, &project.config.versions, not_found)?;
         }
+    }
+    if let (Some(file), Some(folder)) = (&args.archive, folders.first()) {
+        let count = archive::write(folder, file)?;
+        println!("archive: {count} files in {}", file.display());
     }
     Ok(())
 }

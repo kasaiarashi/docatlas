@@ -30,6 +30,7 @@ pub fn build_index(
         generator: "docatlas".to_string(),
         files,
         symbols,
+        diagnostics: Vec::new(),
     };
     index.validate()?;
     Ok(index)

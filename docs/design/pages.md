@@ -172,10 +172,14 @@ An orphan does not go back by itself when its declaration returns. A person move
 
 1. **A second run changes no file.** Write only when the text differs.
 2. A file with `\r\n` keeps `\r\n`: compare and write with the line end of the file.
-3. A page whose symbol is no longer in the index stays, with its notes. The command prints the number of these pages and their names. It does not delete them.
+3. A page whose symbol is no longer in the index stays, with its notes. The command prints the number of these pages and their names. It does not delete them without `--prune`.
 4. A markdown file in the folder without the key `symbol` is not touched.
 5. `--audience <level>` writes only symbols and members of exactly this level. Use it only with a separate output folder: in the folder with the notes, the notes of the other members would become orphans. Without the option, all levels are written, and the site filters.
 6. Output of the command: `<n> pages, <n> written, <n> need review, <n> without a symbol`.
+
+`--prune` handles the pages whose symbol is gone. A generated page without human text is removed (parameter tables without a description are not text). A page with human text gets `orphan: true` in its front matter: the file stays, the sites leave it out, and coverage never counted it. The next run with the symbol back writes the page without the key. `--prune` does not work with `--audience`, nor with an index without symbols.
+
+`docatlas generate --check` compares only the pages, because the index and the sites are build output that a clean checkout does not have.
 
 ## Coverage
 

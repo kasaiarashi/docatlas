@@ -19,7 +19,7 @@ mod text;
 pub mod xml_doc;
 
 use crate::config::Config;
-use crate::symbols::Symbol;
+use crate::symbols::{Diagnostic, Symbol};
 
 /// One `#include`, `import` or `use` discovered in a source file before path resolution.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -33,6 +33,7 @@ pub struct RawImport {
 pub struct ExtractResult {
     pub symbols: Vec<Symbol>,
     pub imports: Vec<RawImport>,
+    pub diagnostics: Vec<Diagnostic>,
 }
 
 /// Inputs passed to a language extractor for one source file.
