@@ -1,0 +1,931 @@
+{
+  "schema_version": 1,
+  "generator": "docatlas",
+  "files": [
+    {
+      "path": "extras/patch.lua",
+      "language": "lua",
+      "module": "Extras"
+    },
+    {
+      "path": "games/Arena/scripts/guard_a.lua",
+      "language": "lua",
+      "module": "Arena",
+      "imports": [
+        {
+          "target": "/Game/Overrides/patch",
+          "path": "extras/patch.lua"
+        },
+        {
+          "target": "/Game/player.lua",
+          "path": "games/Arena/scripts/player.lua"
+        },
+        {
+          "target": "/Shared/util/math.lua",
+          "path": "games/Shared/scripts/util/math.lua"
+        },
+        {
+          "target": "does.not.exist"
+        },
+        {
+          "target": "net",
+          "path": "games/Shared/scripts/net/init.lua"
+        },
+        {
+          "target": "util.math",
+          "path": "games/Shared/scripts/util/math.lua"
+        }
+      ]
+    },
+    {
+      "path": "games/Arena/scripts/guard_b.lua",
+      "language": "lua",
+      "module": "Arena"
+    },
+    {
+      "path": "games/Arena/scripts/player.lua",
+      "language": "lua",
+      "module": "Arena"
+    },
+    {
+      "path": "games/Shared/scripts/net/init.lua",
+      "language": "lua",
+      "module": "Shared"
+    },
+    {
+      "path": "games/Shared/scripts/util/math.lua",
+      "language": "lua",
+      "module": "Shared"
+    },
+    {
+      "path": "stubs/01_meta_globals.lua",
+      "language": "lua",
+      "module": "Stubs"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "Arena.guard_a",
+      "kind": "module",
+      "name": "guard_a",
+      "qualified_name": "Arena.guard_a",
+      "language": "lua",
+      "module": "Arena",
+      "header": "guard_a.lua",
+      "source": {
+        "file": "games/Arena/scripts/guard_a.lua",
+        "line": 14
+      },
+      "signature": "module Arena.guard_a",
+      "comment": "Guard A behavior script (plain comments, no return).",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Arena.guard_a.GuardState",
+          "kind": "field",
+          "name": "GuardState",
+          "qualified_name": "Arena.guard_a.GuardState",
+          "language": "lua",
+          "module": "Arena",
+          "header": "guard_a.lua",
+          "source": {
+            "file": "games/Arena/scripts/guard_a.lua",
+            "line": 14
+          },
+          "signature": "GuardState = { alert = false, timer = 0.0 }",
+          "comment": "Runtime state exposed as a global table.",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Arena.guard_a.OnStart(_)",
+          "kind": "function",
+          "name": "OnStart",
+          "qualified_name": "Arena.guard_a.OnStart",
+          "language": "lua",
+          "module": "Arena",
+          "header": "guard_a.lua",
+          "source": {
+            "file": "games/Arena/scripts/guard_a.lua",
+            "line": 21
+          },
+          "signature": "function OnStart(entity)",
+          "comment": "Called once when the guard spawns.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "_"
+            }
+          ]
+        },
+        {
+          "id": "Arena.guard_a.OnUpdate(_, _)",
+          "kind": "function",
+          "name": "OnUpdate",
+          "qualified_name": "Arena.guard_a.OnUpdate",
+          "language": "lua",
+          "module": "Arena",
+          "header": "guard_a.lua",
+          "source": {
+            "file": "games/Arena/scripts/guard_a.lua",
+            "line": 28
+          },
+          "signature": "function OnUpdate(entity, dt)",
+          "comment": "Called every frame with delta time in seconds.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "_"
+            },
+            {
+              "name": "dt",
+              "type": "_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Arena.guard_b",
+      "kind": "module",
+      "name": "guard_b",
+      "qualified_name": "Arena.guard_b",
+      "language": "lua",
+      "module": "Arena",
+      "header": "guard_b.lua",
+      "source": {
+        "file": "games/Arena/scripts/guard_b.lua",
+        "line": 4
+      },
+      "signature": "module Arena.guard_b",
+      "comment": "Guard B behavior script: also defines OnStart and OnUpdate.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Arena.guard_b.OnStart(_)",
+          "kind": "function",
+          "name": "OnStart",
+          "qualified_name": "Arena.guard_b.OnStart",
+          "language": "lua",
+          "module": "Arena",
+          "header": "guard_b.lua",
+          "source": {
+            "file": "games/Arena/scripts/guard_b.lua",
+            "line": 4
+          },
+          "signature": "function OnStart(entity)",
+          "comment": "Initializes Guard B.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "_"
+            }
+          ]
+        },
+        {
+          "id": "Arena.guard_b.OnUpdate(_, _)",
+          "kind": "function",
+          "name": "OnUpdate",
+          "qualified_name": "Arena.guard_b.OnUpdate",
+          "language": "lua",
+          "module": "Arena",
+          "header": "guard_b.lua",
+          "source": {
+            "file": "games/Arena/scripts/guard_b.lua",
+            "line": 9
+          },
+          "signature": "function OnUpdate(entity, dt)",
+          "comment": "Steps Guard B each frame.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "_"
+            },
+            {
+              "name": "dt",
+              "type": "_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Arena.player",
+      "kind": "class",
+      "name": "player",
+      "qualified_name": "Arena.player",
+      "language": "lua",
+      "module": "Arena",
+      "header": "player.lua",
+      "source": {
+        "file": "games/Arena/scripts/player.lua",
+        "line": 5
+      },
+      "signature": "local Player = {}\nreturn Player",
+      "comment": "Arena player controller class.",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "Actor"
+      ],
+      "members": [
+        {
+          "id": "Arena.player.health",
+          "kind": "field",
+          "name": "health",
+          "qualified_name": "Arena.player.health",
+          "language": "lua",
+          "module": "Arena",
+          "header": "player.lua",
+          "source": {
+            "file": "games/Arena/scripts/player.lua",
+            "line": 4
+          },
+          "signature": "health: number",
+          "comment": "Current hit points",
+          "audience": "public",
+          "access": "public",
+          "return_type": "number"
+        },
+        {
+          "id": "Arena.player.__index",
+          "kind": "field",
+          "name": "__index",
+          "qualified_name": "Arena.player.__index",
+          "language": "lua",
+          "module": "Arena",
+          "header": "player.lua",
+          "source": {
+            "file": "games/Arena/scripts/player.lua",
+            "line": 6
+          },
+          "signature": "Player.__index = Player",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Arena.player.damage(number, string)",
+          "kind": "method",
+          "name": "damage",
+          "qualified_name": "Arena.player.damage",
+          "language": "lua",
+          "module": "Arena",
+          "header": "player.lua",
+          "source": {
+            "file": "games/Arena/scripts/player.lua",
+            "line": 13
+          },
+          "signature": "function Player:damage(amount, source)\n---@overload fun(amount: number): boolean",
+          "comment": "Applies damage to the player.\n\n- amount: Damage amount\n- source: Optional damage source\n\nReturns: alive True if still alive",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            }
+          ],
+          "return_type": "boolean"
+        },
+        {
+          "id": "Arena.player.on_hit(number)",
+          "kind": "method",
+          "name": "on_hit",
+          "qualified_name": "Arena.player.on_hit",
+          "language": "lua",
+          "module": "Arena",
+          "header": "player.lua",
+          "source": {
+            "file": "games/Arena/scripts/player.lua",
+            "line": 21
+          },
+          "signature": "function Player:on_hit(amount)",
+          "comment": "Protected damage hook.",
+          "audience": "public",
+          "access": "protected",
+          "parameters": [
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Extras.patch",
+      "kind": "module",
+      "name": "patch",
+      "qualified_name": "Extras.patch",
+      "language": "lua",
+      "module": "Extras",
+      "header": "patch.lua",
+      "source": {
+        "file": "extras/patch.lua",
+        "line": 3
+      },
+      "signature": "local Patch = {}\nreturn Patch",
+      "comment": "Override helper resolved by the longest require_roots prefix.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Extras.patch.apply(_)",
+          "kind": "function",
+          "name": "apply",
+          "qualified_name": "Extras.patch.apply",
+          "language": "lua",
+          "module": "Extras",
+          "header": "patch.lua",
+          "source": {
+            "file": "extras/patch.lua",
+            "line": 6
+          },
+          "signature": "function Patch.apply(config)",
+          "comment": "Applies arena balance tweaks.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Shared.net.init",
+      "kind": "module",
+      "name": "init",
+      "qualified_name": "Shared.net.init",
+      "language": "lua",
+      "module": "Shared",
+      "header": "net/init.lua",
+      "source": {
+        "file": "games/Shared/scripts/net/init.lua",
+        "line": 3
+      },
+      "signature": "return {}",
+      "comment": "Lightweight networking module loaded through init.lua.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Shared.net.init.TIMEOUT",
+          "kind": "field",
+          "name": "TIMEOUT",
+          "qualified_name": "Shared.net.init.TIMEOUT",
+          "language": "lua",
+          "module": "Shared",
+          "header": "net/init.lua",
+          "source": {
+            "file": "games/Shared/scripts/net/init.lua",
+            "line": 5
+          },
+          "signature": "TIMEOUT = 5.0",
+          "comment": "Default timeout in seconds.",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Shared.net.init.send(_, _)",
+          "kind": "function",
+          "name": "send",
+          "qualified_name": "Shared.net.init.send",
+          "language": "lua",
+          "module": "Shared",
+          "header": "net/init.lua",
+          "source": {
+            "file": "games/Shared/scripts/net/init.lua",
+            "line": 8
+          },
+          "signature": "send = function(peer, payload)",
+          "comment": "Sends a packet to a peer.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "_"
+            },
+            {
+              "name": "payload",
+              "type": "_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Shared.util.math",
+      "kind": "module",
+      "name": "math",
+      "qualified_name": "Shared.util.math",
+      "language": "lua",
+      "module": "Shared",
+      "header": "util/math.lua",
+      "source": {
+        "file": "games/Shared/scripts/util/math.lua",
+        "line": 9
+      },
+      "signature": "local M = {}\nreturn M",
+      "comment": "Shared vector and scalar math helpers.\nLoaded via require(\"util.math\") or require(\"/Shared/util/math.lua\").",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Shared.util.math.PI",
+          "kind": "field",
+          "name": "PI",
+          "qualified_name": "Shared.util.math.PI",
+          "language": "lua",
+          "module": "Shared",
+          "header": "util/math.lua",
+          "source": {
+            "file": "games/Shared/scripts/util/math.lua",
+            "line": 11
+          },
+          "signature": "PI = 3.14159",
+          "comment": "Ratio of circumference to diameter.",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Shared.util.math.limits",
+          "kind": "field",
+          "name": "limits",
+          "qualified_name": "Shared.util.math.limits",
+          "language": "lua",
+          "module": "Shared",
+          "header": "util/math.lua",
+          "source": {
+            "file": "games/Shared/scripts/util/math.lua",
+            "line": 14
+          },
+          "signature": "limits = { min = -100, max = 100 }",
+          "comment": "Nested defaults table (stays a field).",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Shared.util.math.add(number, number)",
+          "kind": "function",
+          "name": "add",
+          "qualified_name": "Shared.util.math.add",
+          "language": "lua",
+          "module": "Shared",
+          "header": "util/math.lua",
+          "source": {
+            "file": "games/Shared/scripts/util/math.lua",
+            "line": 20
+          },
+          "signature": "add = function(a, b)",
+          "comment": "Adds two numbers using LDoc tags.\n\n- a: First operand\n- b: Second operand\n\nReturns: Sum of a and b",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "number"
+            },
+            {
+              "name": "b",
+              "type": "number"
+            }
+          ],
+          "return_type": "number"
+        },
+        {
+          "id": "Shared.util.math.end(_)",
+          "kind": "function",
+          "name": "end",
+          "qualified_name": "Shared.util.math.end",
+          "language": "lua",
+          "module": "Shared",
+          "header": "util/math.lua",
+          "source": {
+            "file": "games/Shared/scripts/util/math.lua",
+            "line": 25
+          },
+          "signature": "[\"end\"] = function(value)",
+          "comment": "Bracket-keyed constructor function.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "_"
+            }
+          ]
+        },
+        {
+          "id": "Shared.util.math.lerp(_, _, _)",
+          "kind": "function",
+          "name": "lerp",
+          "qualified_name": "Shared.util.math.lerp",
+          "language": "lua",
+          "module": "Shared",
+          "header": "util/math.lua",
+          "source": {
+            "file": "games/Shared/scripts/util/math.lua",
+            "line": 42
+          },
+          "signature": "function M.lerp(a, b, t)",
+          "comment": "Linearly interpolates between a and b.\n\n- a: Start value\n- b: End value\n- t: Interpolation factor\n\nReturns: Interpolated value",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "_"
+            },
+            {
+              "name": "b",
+              "type": "_"
+            },
+            {
+              "name": "t",
+              "type": "_"
+            }
+          ]
+        },
+        {
+          "id": "Shared.util.math.negate(_)",
+          "kind": "function",
+          "name": "negate",
+          "qualified_name": "Shared.util.math.negate",
+          "language": "lua",
+          "module": "Shared",
+          "header": "util/math.lua",
+          "source": {
+            "file": "games/Shared/scripts/util/math.lua",
+            "line": 48
+          },
+          "signature": "M.negate = function(x)",
+          "comment": "Assigned anonymous function with plain comments.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "_"
+            }
+          ]
+        },
+        {
+          "id": "Shared.util.math.scale(_)",
+          "kind": "method",
+          "name": "scale",
+          "qualified_name": "Shared.util.math.scale",
+          "language": "lua",
+          "module": "Shared",
+          "header": "util/math.lua",
+          "source": {
+            "file": "games/Shared/scripts/util/math.lua",
+            "line": 53
+          },
+          "signature": "function M:scale(factor)",
+          "comment": "Scales a vector-like receiver in place (colon method omits self).",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "factor",
+              "type": "_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Vec3",
+      "kind": "class",
+      "name": "Vec3",
+      "qualified_name": "Vec3",
+      "language": "lua",
+      "module": "Stubs",
+      "header": "01_meta_globals.lua",
+      "source": {
+        "file": "stubs/01_meta_globals.lua",
+        "line": 54
+      },
+      "signature": "---@class Vec3 : Vec2",
+      "comment": "A 3D point shape without a backing table.",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "Vec2"
+      ],
+      "members": [
+        {
+          "id": "Vec3.x",
+          "kind": "field",
+          "name": "x",
+          "qualified_name": "Vec3.x",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 55
+          },
+          "signature": "x: number",
+          "comment": "X coordinate",
+          "audience": "public",
+          "access": "public",
+          "return_type": "number"
+        },
+        {
+          "id": "Vec3.y",
+          "kind": "field",
+          "name": "y",
+          "qualified_name": "Vec3.y",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 56
+          },
+          "signature": "y: number",
+          "comment": "Y coordinate",
+          "audience": "public",
+          "access": "public",
+          "return_type": "number"
+        },
+        {
+          "id": "Vec3.z",
+          "kind": "field",
+          "name": "z",
+          "qualified_name": "Vec3.z",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 57
+          },
+          "signature": "z: number",
+          "comment": "Z coordinate",
+          "audience": "public",
+          "access": "public",
+          "return_type": "number"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "kind": "class",
+      "name": "gate",
+      "qualified_name": "gate",
+      "language": "lua",
+      "module": "Stubs",
+      "header": "01_meta_globals.lua",
+      "source": {
+        "file": "stubs/01_meta_globals.lua",
+        "line": 11
+      },
+      "signature": "gate = {}",
+      "comment": "Gate API bindings exposed to scripts.",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "Interactable",
+        "Lockable"
+      ],
+      "members": [
+        {
+          "id": "gate.state",
+          "kind": "field",
+          "name": "state",
+          "qualified_name": "gate.state",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 7
+          },
+          "signature": "state: integer",
+          "comment": "Current gate state",
+          "audience": "public",
+          "access": "public",
+          "return_type": "integer"
+        },
+        {
+          "id": "gate.owner_id",
+          "kind": "field",
+          "name": "owner_id",
+          "qualified_name": "gate.owner_id",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 8
+          },
+          "signature": "owner_id: integer",
+          "comment": "Owning faction id",
+          "audience": "public",
+          "access": "protected",
+          "return_type": "integer"
+        },
+        {
+          "id": "gate.DEFAULT_TIME",
+          "kind": "field",
+          "name": "DEFAULT_TIME",
+          "qualified_name": "gate.DEFAULT_TIME",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 15
+          },
+          "signature": "gate.DEFAULT_TIME = 1.5",
+          "comment": "Default open duration in seconds.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "number"
+        },
+        {
+          "id": "gate.break(integer)",
+          "kind": "function",
+          "name": "break",
+          "qualified_name": "gate.break",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 20
+          },
+          "signature": "gate[\"break\"] = function(entity)",
+          "comment": "Forces the gate open by breaking its lock.\n\n- entity: Target gate entity\n\nReturns: changed: True when the gate changed state",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "integer"
+            }
+          ],
+          "return_type": "boolean"
+        },
+        {
+          "id": "gate.open(integer, number)",
+          "kind": "function",
+          "name": "open",
+          "qualified_name": "gate.open",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 29
+          },
+          "signature": "function gate.open(entity, speed)\n---@overload fun(entity: integer): boolean\n---@overload fun(entity: integer, speed: number, force: boolean): boolean",
+          "comment": "Opens the gate at the given speed.\n\n- entity: Target gate entity\n- speed: Optional opening speed",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "integer"
+            },
+            {
+              "name": "speed",
+              "type": "number"
+            }
+          ],
+          "return_type": "boolean, number"
+        },
+        {
+          "id": "gate.open_legacy(integer)",
+          "kind": "function",
+          "name": "open_legacy",
+          "qualified_name": "gate.open_legacy",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 34
+          },
+          "signature": "function gate.open_legacy(entity)",
+          "comment": "Legacy open helper.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "integer"
+            }
+          ],
+          "deprecated": "Use gate.open instead"
+        },
+        {
+          "id": "gate.old_close()",
+          "kind": "function",
+          "name": "old_close",
+          "qualified_name": "gate.old_close",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 38
+          },
+          "signature": "function gate.old_close()",
+          "comment": "Bare deprecation check without message.",
+          "audience": "public",
+          "access": "public",
+          "deprecated": ""
+        },
+        {
+          "id": "gate.on_locked(integer)",
+          "kind": "function",
+          "name": "on_locked",
+          "qualified_name": "gate.on_locked",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 43
+          },
+          "signature": "function gate.on_locked(entity)",
+          "comment": "Protected hook for derived gate bindings.",
+          "audience": "public",
+          "access": "protected",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "integer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "log_msg",
+      "kind": "function_group",
+      "name": "log_msg",
+      "qualified_name": "log_msg",
+      "language": "lua",
+      "module": "Stubs",
+      "header": "01_meta_globals.lua",
+      "source": {
+        "file": "stubs/01_meta_globals.lua",
+        "line": 62
+      },
+      "signature": "function log_msg(fmt, ...)",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "log_msg(string, ...)",
+          "kind": "function",
+          "name": "log_msg",
+          "qualified_name": "log_msg",
+          "language": "lua",
+          "module": "Stubs",
+          "header": "01_meta_globals.lua",
+          "source": {
+            "file": "stubs/01_meta_globals.lua",
+            "line": 62
+          },
+          "signature": "function log_msg(fmt, ...)",
+          "comment": "Writes formatted text to the script log.\n\n- fmt: Format string\n- ...: Format arguments",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "fmt",
+              "type": "string"
+            },
+            {
+              "name": "...",
+              "type": "..."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

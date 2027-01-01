@@ -1,9 +1,19 @@
+mod config;
+mod depmap;
+mod extract;
+mod generate;
 mod graph;
+mod index;
 mod init;
 mod mcp;
+mod pages;
+mod plugin;
 mod render;
 mod search;
+mod site;
+mod symbols;
 mod update;
+mod view;
 
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
@@ -16,9 +26,13 @@ use std::process::ExitCode;
     about = "Query a markdown knowledge graph on demand."
 )]
 struct Cli {
-    /// Directory that holds the markdown nodes.
+    /// Directory that holds the markdown nodes (default: `[graph] root` of docatlas.toml, else `.`;
+    /// for `init` it is `docs/agents`, and for `index --lang` it is the source folder).
     #[arg(long, global = true, env = "DOCATLAS_ROOT")]
     root: Option<PathBuf>,
+    /// Keep generated API pages out of `map`, `search` and the MCP tools.
+    #[arg(long, global = true)]
+    no_api: bool,
     #[command(subcommand)]
     cmd: Cmd,
 }
@@ -70,13 +84,35 @@ enum Cmd {
     },
     /// Run an MCP server on stdio (tools: graph_map, graph_search, graph_get, graph_links).
     Serve,
+    /// Extract the symbols of source code into a symbol index.
+    Index(index::IndexArgs),
+    /// Write API pages from a symbol index and keep the human notes.
+    Pages(pages::PagesArgs),
+    /// Report documentation coverage of a symbol index against its pages.
+    Coverage(pages::CoverageArgs),
+    /// Build the static documentation site.
+    Build(site::BuildArgs),
+    /// Run `index`, `pages` and `build` with the settings of docatlas.toml.
+    Generate(generate::GenerateArgs),
 }
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
+    let view = view::View {
+        root: cli.root.clone(),
+        no_api: cli.no_api,
+    };
     if let Cmd::Serve = cli.cmd {
-        mcp::serve(&cli.root.clone().unwrap_or_else(|| PathBuf::from(".")));
+        mcp::serve(&view);
         return ExitCode::SUCCESS;
+    }
+    match &cli.cmd {
+        Cmd::Index(args) => return index::run(cli.root.as_deref(), args),
+        Cmd::Pages(args) => return pages::run(cli.root.as_deref(), args),
+        Cmd::Coverage(args) => return pages::run_coverage(cli.root.as_deref(), args),
+        Cmd::Build(args) => return site::run(cli.root.as_deref(), args),
+        Cmd::Generate(args) => return generate::run(args),
+        _ => {}
     }
     let root = cli.root.clone();
     if let Cmd::Init {
@@ -121,7 +157,7 @@ fn main() -> ExitCode {
             }
         };
     }
-    let g = match graph::Graph::load(&cli.root.clone().unwrap_or_else(|| PathBuf::from("."))) {
+    let g = match view.load() {
         Ok(g) => g,
         Err(e) => {
             eprintln!("error: {e}");
@@ -142,7 +178,14 @@ fn main() -> ExitCode {
                 ExitCode::from(1)
             };
         }
-        Cmd::Serve | Cmd::Update { .. } | Cmd::Init { .. } => unreachable!(),
+        Cmd::Serve
+        | Cmd::Update { .. }
+        | Cmd::Init { .. }
+        | Cmd::Index(_)
+        | Cmd::Pages(_)
+        | Cmd::Coverage(_)
+        | Cmd::Build(_)
+        | Cmd::Generate(_) => unreachable!(),
     };
     match res {
         Ok(t) => {

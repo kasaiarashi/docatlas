@@ -1,0 +1,23 @@
+[project]
+name = "LangDemo"
+
+[graph]
+root = "graph"
+
+[index]
+out = "symbols.json"
+
+[pages]
+out = "graph/api"
+
+[site]
+title = "Lang demo"
+
+[[site.nav]]
+title = "API Reference"
+folder = "api"
+tab = true
+
+[audience]
+levels = ["public"]
+default = "public"

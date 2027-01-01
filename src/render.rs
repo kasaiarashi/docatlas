@@ -14,7 +14,7 @@ fn clip(s: &str, n: usize) -> String {
 /// One line per node: the cheapest view of the whole graph.
 pub fn map(g: &Graph) -> String {
     let mut o = String::new();
-    for n in g.nodes.values() {
+    for n in g.listed() {
         o.push_str(&format!(
             "{} | {} | {}\n",
             n.id,
@@ -152,7 +152,8 @@ pub fn check(g: &Graph) -> (String, bool) {
     for (from, to) in &g.dangling {
         o.push_str(&format!("ERROR dangling link: {from} -> {to}\n"));
     }
-    for n in g.nodes.values() {
+    // Nobody routes to an API page by `when`, and most of them have no link from a guide.
+    for n in g.nodes.values().filter(|n| !n.is_api()) {
         if n.when.is_empty() {
             o.push_str(&format!(
                 "WARN  no `when` (agents cannot route to it): {}\n",
@@ -161,8 +162,8 @@ pub fn check(g: &Graph) -> (String, bool) {
         }
     }
     let linked: std::collections::BTreeSet<&String> = g.back.keys().collect();
-    for id in g.nodes.keys() {
-        if !linked.contains(id) {
+    for (id, n) in &g.nodes {
+        if !n.is_api() && !linked.contains(id) {
             o.push_str(&format!(
                 "INFO  no inbound link (reachable only by search or map): {id}\n"
             ));

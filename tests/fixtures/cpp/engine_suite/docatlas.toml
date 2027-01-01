@@ -1,0 +1,31 @@
+[[source]]
+language = "cpp"
+root = "Source/{module}/Public"
+audience = "sdk"
+
+[[source.override]]
+modules = ["InternalMod"]
+audience = "engine"
+
+[[source.override]]
+headers_not_in = "shipped.txt"
+audience = "engine"
+force = true
+
+[cpp]
+strip_macros = ["ENG_*_API", "ENG_NODISCARD", "ENG_NODISCARD_MSG", "ENG_FORCEINLINE"]
+deprecated_macros = ["ENG_DEPRECATED", "ENG_DEPRECATED_*"]
+public_macros = ["ENG_*"]
+exclude_macros = ["*_API", "ENG_HELPER_*"]
+exclude_namespaces = ["*detail"]
+
+[audience]
+levels = ["sdk", "engine"]
+default = "engine"
+
+[audience.macros]
+sdk = ["ENG_SDK"]
+engine = ["ENG_ENGINE_ONLY"]
+
+[audience.file_macros]
+sdk = ["ENG_SDK_HEADER"]

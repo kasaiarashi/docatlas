@@ -1,5 +1,58 @@
 # Changelog
 
+## 1.2.0
+
+docatlas becomes a documentation platform: it reads symbols from source code, writes API pages that keep your notes, and builds a static site. The agent commands keep their names, output and node ids.
+
+### Added: platform
+
+- `docatlas.toml`: one file for the graph, sources, audiences, pages, site and versions ([config.md](docs/design/config.md)). Every command finds it from any folder below it, or takes `--config FILE`. An unknown key is an error.
+- `docatlas generate`: runs `index`, `pages` and `build`. A second run changes no file.
+- C++, C#, Lua and plugin languages work in one project: one graph, one site, one search. The grammars are behind the Cargo features `lang-cpp`, `lang-csharp` and `lang-lua`, all on by default.
+- Documents in `docs/design/` for the symbol index, the pages, the site, the configuration and the plugin protocol.
+
+### Added: symbol index
+
+- `docatlas index`: writes a sorted JSON symbol index of each `[[source]]` (`--out FILE`, `--out -` for stdout), or of one folder with `--lang L --root DIR`. Equal sources give equal bytes.
+- C++ headers: namespaces, classes, templates, overloads, enums, aliases, constants, macros, `#include` targets. `[cpp]` names the export, attribute and deprecation macros of the project, also when they stand on the line above a declaration.
+- C#: types, records, generics, properties, indexers, events, delegates, operators, `partial` types, `#if` branches, `[Obsolete]` and XML comments. `[csharp]` sets the access levels and namespaces.
+- Lua: globals, returned module tables, methods, `---@class` and `---@field`, plain, LuaLS and LDoc comments, and `require` across files. `[lua]` sets the access levels and the folders of `require`.
+- Plugins: a `[[plugin]]` program in any language reads a file list as JSON from stdin and prints symbols as JSON ([plugin-protocol.md](docs/design/plugin-protocol.md)). It runs without a shell and with a time limit. A plugin for a built-in language replaces the built-in extractor. `docatlas index --plugin L` runs one plugin to test it.
+
+### Added: API pages
+
+- `docatlas pages`: writes one markdown page for each class, function group and other top-level symbol (`--index`, `--out`, `--audience`). Text between the `BEGIN HUMAN` and `END HUMAN` marks survives each run.
+- A changed declaration sets `needs-review: true`, and only a person sets it back. Notes follow a changed signature. Notes of a removed symbol move to "Orphaned Symbols". A page without a symbol stays and is named.
+- Files with `\r\n` keep it.
+- `docatlas coverage`: symbols with a source comment, with a note, and with none (`--by-module`, `--list-missing`, `--module`, `--audience`, `--index`, `--pages`). `--fail-on-undocumented` exits with 1.
+
+### Added: site
+
+- `docatlas build`: a static site that works from the disk, without a server or a network. It has a top bar, a sidebar, breadcrumbs, a table of contents, callouts, code colours, light and dark themes, a print style, and a layout for narrow screens. The address of a page is its node id plus `.html`.
+- API pages with signature, members, links between types, source file, review and audience badges, and overviews by module.
+- Full-text search in the browser (`/` or Ctrl+K) with filters by navigation group. It needs no server.
+- `[site]` and `[[site.nav]]`: title, logo, favicon, colours, extra CSS, start page, left out pages, sidebar groups, `base_url` for `sitemap.xml` and canonical links. `--templates` or `[site] templates` replaces the built-in templates.
+- Audiences: `[audience]` orders the levels and maps your macros to them. Each `[[output]]` is one site, and `--audience L` builds one level. Pages and members above the level are left out of pages, navigation, links, search and map. A public text that names one gives a warning, and `--strict-audience` makes it an error.
+- Versions: `docatlas build --version V` writes `<out>/V/` and refreshes the version list and the redirect at `<out>/`. Pages have a version switcher, and old versions show a bar with a link to the latest. A name with a suffix, such as `2.0.0-rc1` or `2.0.0rc1`, is a preview.
+- Dependency map (`_docatlas/map.html`): links between documents, includes and imports between files, documents and the symbols they mention, and a heat map of the documentation coverage. It works with mouse and keyboard.
+- Each page lists the documents that link to it.
+- Images and files that a page links are copied into the site. A missing file gives a warning, and a linked file never replaces a page of the site.
+
+### Added: agent commands
+
+- `map`, `search`, `get`, `links`, `check` and the MCP tools find API pages like guides, with the same ids as the site.
+- `--no-api` or `[graph] api = false` keeps API pages out of `map`, `search` and the MCP tools. `get` with an exact id still works.
+- `[[Net::Client]]` links to the page of that symbol when no node has this id.
+
+### Changed: agent commands
+
+- Without `--root` and `DOCATLAS_ROOT`, the folder is `[graph] root` of the nearest `docatlas.toml`. Without that file it is the current folder, as before.
+- `search`: an API page keeps a quarter of its score unless the query names its symbol (`Client`, `Net::Client`, `door.open`, `npc:say`), so that a guide stands before thousands of class pages. A graph without API pages keeps its order and scores.
+- `check` does not warn about a missing `when` or a missing inbound link on an API page.
+- Links in inline code (`` `[[x]]` ``, `` `[a](b.md)` ``) are no links any more. `links`, `get` and `check` no longer list them, so `check` reports fewer dangling links.
+- A code fence ends only with a fence of the same character that is at least as long, as in CommonMark. Before, any fence line ended it. In a page with nested fences, the outline of `get` and the sections of `search` no longer have headings that stand inside code, and the ones behind it are no longer missing.
+- A `--root` that does not exist: the commands now name the current folder in the error too, as the MCP server did.
+
 ## 1.1.1
 
 - `docatlas init`: fix Antigravity workspace MCP registration by generating a workspace plugin at `.agents/plugins/docatlas/{plugin.json,mcp_config.json}` using `${PLUGIN_ROOT}` (validated with `agy plugin validate --strict`).

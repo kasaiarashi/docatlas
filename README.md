@@ -2,8 +2,21 @@
 
 [![CI](https://github.com/kasaiarashi/docatlas/actions/workflows/ci.yml/badge.svg)](https://github.com/kasaiarashi/docatlas/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A markdown knowledge graph that AI agents query on demand. It replaces one huge instruction file (`AGENTS.md`, `CLAUDE.md`)
-with small linked files. The agent loads a short index, then fetches only the section a task needs.
+One graph of your documentation, for AI agents and for people. The files are plain markdown.
+
+- **Agents** query the graph on demand. It replaces one huge instruction file (`AGENTS.md`, `CLAUDE.md`) with small linked files: the agent loads a short index, then fetches only the section a task needs.
+- **People** read the same graph as a static site, with API pages that docatlas makes from your source code. An API page has the same id for both.
+
+It is one program that works offline: no server, no database, no Node. Only `docatlas update` uses the network.
+
+## Start: a graph for agents
+
+1. [Install](#install) `docatlas`.
+2. Run `docatlas init` in the project folder. It creates `docs/agents/README.md` and registers the MCP server for your agent clients.
+3. Add one markdown file for each topic, and link each from the index. Run `docatlas --root docs/agents check`.
+4. Restart the agent client. More: [Use in a project](#use-in-a-project).
+
+How the graph works:
 
 - **Node**: a markdown file. Optional frontmatter: `title`, `when` (the trigger to read it), `tags: [a, b]`, `links: [id]`, `id`.
   Without frontmatter, the title is the first `# heading`, and a `**Read this when:** ...` line sets `when`.
@@ -11,22 +24,167 @@ with small linked files. The agent loads a short index, then fetches only the se
 - **Section**: each heading is addressable as `<id>#<slug>`.
 - A link to an existing file outside the graph folder is external, not dangling.
 
+## Start: API pages and a site
+
+```text
+sources ──index──> symbol index ──pages──> docs/api/*.md ──┐
+                                                           ├──> map, search, get, links, check, serve
+                             your guides in docs/**/*.md ──┴──build──> site/
+```
+
+1. Put a `docatlas.toml` at the top of the project:
+
+   ```toml
+   [project]
+   name = "Atlas"
+
+   [graph]
+   root = "docs"          # guides and generated pages
+   # api = false          # keeps the API pages out of agent search
+
+   [[source]]
+   language = "cpp"       # or csharp, lua, or the language of a [[plugin]]
+   root = "source/{module}/include"
+
+   [cpp]
+   strip_macros = ["ATLAS_*_API"]
+
+   [pages]
+   out = "docs/api"       # inside [graph] root; commit this folder, it holds your notes
+   ```
+
+2. Run `docatlas generate` in any folder of the project. A second run changes no file.
+3. Open `site/index.html`. The site needs no server and no network. Write notes between the `BEGIN HUMAN` and `END HUMAN` marks of a page: they survive each run.
+4. For agents, run `docatlas --root docs init`, so that the MCP server gives them the guides and the API pages. Without `--root`, `init` uses `docs/agents`.
+
+Commit `docs/`. Leave `.docatlas/` (the symbol index) and `site/` out of version control.
+
 ## Commands
 
 ```text
-docatlas [--root DIR] map                  one line per node: id | title | when
-docatlas [--root DIR] search <task text>   ranked nodes and best sections (ids only, no content)
-docatlas [--root DIR] get <id>             outline, links, backlinks
-docatlas [--root DIR] get <id>#<slug>      one section
-docatlas [--root DIR] get <id> --full      whole body
-docatlas [--root DIR] links <id>
-docatlas [--root DIR] check                exit 1 on a dangling link; warns on a missing `when`
-docatlas [--root DIR] serve                MCP server on stdio
-docatlas init [--client C] [--dry-run]     scaffold docs/agents and register the MCP server
+docatlas map                               one line per node: id | title | when
+docatlas search <task text> [-n N]         ranked nodes and best sections (ids only, no content); -n, --limit: default 5
+docatlas get <id>                          outline, links, backlinks
+docatlas get <id>#<slug>                   one section
+docatlas get <id> --full                   whole body
+docatlas links <id>                        links and backlinks
+docatlas check                             exit 1 on a dangling link; warns on a missing `when`
+docatlas serve                             MCP server on stdio
+docatlas init                              scaffold docs/agents and register the MCP server; options below
 docatlas update [--check] [--version V]    update this binary from GitHub releases
+
+docatlas generate                          index, pages and build in one command
+docatlas index [--out FILE]                extract the symbols of each [[source]] (`--out -` for stdout)
+docatlas index --lang L --root DIR         extract one language from DIR, without docatlas.toml
+docatlas index --plugin L                  run one [[plugin]] and print its symbols, to test it
+docatlas pages [--index FILE] [--out DIR]  write API pages from a symbol index, keep the notes
+               [--audience L]              only the declarations of this level; needs a separate --out
+docatlas coverage                          report documentation coverage
+               [--index FILE] [--pages DIR]
+               [--module M] [--audience L] count only these modules, or this level
+               [--by-module]               a table with one line for each module
+               [--list-missing]            the symbols without a comment and without a note
+               [--fail-on-undocumented]    exit 1 when a symbol has no note
+docatlas build [--out DIR]                 build the site, or one for each [[output]]
+               [--audience L]              only the site of this level
+               [--strict-audience]         fail when public text names a left out symbol
+               [--version V]               write to <out>/V/ and refresh the list of versions
+               [--index FILE] [--templates DIR]
 ```
 
-`--root` defaults to `.` and reads `DOCATLAS_ROOT`.
+These work with every command:
+
+- `--root DIR` is the folder of the graph. It reads `DOCATLAS_ROOT`. Without both, it is `[graph] root` of the nearest `docatlas.toml`, else `.`. Exceptions: `init` uses `docs/agents` without it, for `index --lang` it is the source folder, and `index` without `--lang`, `pages`, `coverage` and `generate` do not use it.
+- `--no-api` keeps generated API pages out of `map`, `search` and `serve`. `get` with an exact id still works.
+- `--help`, the same as `docatlas help <command>`.
+
+`docatlas --version` prints the version of the program.
+
+`generate`, `index`, `pages`, `coverage` and `build` take `--config FILE` for another `docatlas.toml`. An option wins over the file.
+
+## Documentation platform
+
+**Languages.** A project can mix them. Each `[[source]]` has one language:
+
+| Language | Name | Reads | Settings |
+| --- | --- | --- | --- |
+| C++ | `cpp` | headers: `**/*.h`, `**/*.hpp` | `[cpp]`: macros to strip, access, namespaces |
+| C# | `csharp` | `**/*.cs` with XML comments | `[csharp]`: access, namespaces |
+| Lua | `lua` | `**/*.lua` with plain, LuaLS or LDoc comments | `[lua]`: access, folders for `require` |
+| Any other | your name | what `include` says | `[[plugin]]` |
+
+```toml
+[[source]]
+language = "csharp"
+root = "tools"
+module = "Tools"
+
+[csharp]
+access = ["public", "protected", "internal"]   # default: public, protected
+
+[[source]]
+language = "lua"
+root = "games/{module}/scripts"
+
+[lua.require_roots]
+"/Shared/" = "games/Shared/scripts/"           # require("/Shared/net.lua")
+```
+
+**Plugins.** A program in any language can add a source language. docatlas starts it once without a shell, sends the list of files as JSON to stdin, and reads the symbols as JSON from stdout. A plugin for `cpp`, `csharp` or `lua` replaces the built-in extractor.
+
+```toml
+[[source]]
+language = "flow-graph"
+root = "content"
+include = ["**/*.graph"]
+
+[[plugin]]
+language = "flow-graph"
+command = ["python", "tools/flow_graph.py"]
+```
+
+A plugin runs with your rights, so read the `docatlas.toml` of a project that you do not know before you run `generate` or `index`. [docs/design/plugin-protocol.md](docs/design/plugin-protocol.md) is the protocol.
+
+**Search.** The site has full-text search that runs in the browser from files. For agents, a guide ranks before the API pages unless the query names a symbol: `docatlas search connect to a server` finds the guide, `docatlas search Net::Client` finds the class.
+
+**Audiences.** Mark declarations with your own macros, and build one site for each level. A site has nothing that is above its level:
+
+```toml
+[audience]
+levels = ["public", "internal"]   # the most public level first
+default = "internal"
+
+[audience.macros]
+public = ["MY_PUBLIC"]
+
+[[output]]
+name = "public"
+audience = "public"
+out = "site/public"
+
+[[output]]
+name = "internal"
+audience = "internal"
+out = "site/internal"
+```
+
+**Versions.** `docatlas build --version 1.2.0` writes the site to `site/1.2.0/` and refreshes the list of versions and the redirect in `site/`. Check out each tag and build it once: old versions stay as they are, and each page has a version switcher. Use one folder either with or without `--version`.
+
+**Dependency map.** The page `_docatlas/map.html` ("Map" in the top bar) shows the links between documents, `#include` and `require` between files, which guide explains which symbol, and a heat map of the documentation coverage.
+
+**Look.** `[site]` in `docatlas.toml` sets the title, logo, colours and extra CSS, and `[[site.nav]]` the groups of the sidebar. `--templates` or `[site] templates` names a folder with your own templates.
+
+## Documents
+
+| Document | Content |
+| --- | --- |
+| [config.md](docs/design/config.md) | Each key of `docatlas.toml` |
+| [site.md](docs/design/site.md) | The site: addresses, templates, colours, search, audiences, versions, map |
+| [pages.md](docs/design/pages.md) | API pages, notes, `needs-review`, coverage |
+| [symbol-index.md](docs/design/symbol-index.md) | The JSON symbol index and the rules for each language |
+| [plugin-protocol.md](docs/design/plugin-protocol.md) | How to write an extractor |
+| [overview.md](docs/design/overview.md) | How the parts work together, for contributors |
+| [RELEASE-NOTES-1.2.0.md](docs/RELEASE-NOTES-1.2.0.md) | Release 1.2.0: what is new, how to upgrade, known limits |
 
 ## Install
 
@@ -48,8 +206,8 @@ Options are environment variables: `DOCATLAS_VERSION`, `DOCATLAS_INSTALL_DIR`, a
 Other ways:
 
 - Download an archive from the [releases page](https://github.com/kasaiarashi/docatlas/releases).
-- `cargo install docatlas` (from crates.io).
-- `cargo binstall docatlas` (prebuilt binary through [cargo-binstall](https://github.com/cargo-bins/cargo-binstall)).
+- `cargo install --git https://github.com/kasaiarashi/docatlas --locked` (builds from source). It needs a C compiler, for the grammars of C++, C# and Lua and for the TLS library of `docatlas update`. Each grammar has a Cargo feature (`lang-cpp`, `lang-csharp`, `lang-lua`, all on by default): `cargo install --git https://github.com/kasaiarashi/docatlas --locked --no-default-features --features lang-cpp` builds with one language. Without any feature, plugins still work.
+- `cargo binstall --git https://github.com/kasaiarashi/docatlas docatlas` (prebuilt binary through [cargo-binstall](https://github.com/cargo-bins/cargo-binstall)).
 
 Check the install with `docatlas --version`.
 
@@ -61,7 +219,7 @@ docatlas update --check    report whether a newer release exists
 docatlas update --version 1.0.0   install a specific version
 ```
 
-If you installed with `cargo install`, update with `cargo install docatlas --force` instead.
+If you installed with `cargo install`, update with `cargo install --git https://github.com/kasaiarashi/docatlas --locked --force` instead.
 
 ## Use in a project
 
@@ -105,8 +263,8 @@ The server reloads the files on every call, so edits apply without a restart. Ru
 
 ## Design
 
-Ranking uses idf-weighted token matches: title 5, tags 4, `when` 4, headings 3, body log-scaled. No index file, no network, no embeddings.
-Source: `src/graph.rs` (model, parsing, links), `src/search.rs` (ranking), `src/render.rs` (text output), `src/mcp.rs` (stdio server).
+Ranking uses idf-weighted token matches: title 5, tags 4, `when` 4, headings 3, body log-scaled. A generated API page counts a quarter unless the query names its symbol. The agent commands need no index file, no network and no embeddings.
+Source: `src/graph.rs` (model, parsing, links), `src/search.rs` (ranking), `src/render.rs` (text output), `src/mcp.rs` (stdio server). [overview.md](docs/design/overview.md) lists the modules of the platform.
 
 ## License
 

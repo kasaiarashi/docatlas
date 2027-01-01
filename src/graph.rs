@@ -28,6 +28,8 @@ pub struct Node {
     pub title: String,
     pub when: String,
     pub tags: Vec<String>,
+    /// Other frontmatter keys, for example `symbol`, `kind` and `audience` of a generated page.
+    pub meta: BTreeMap<String, String>,
     pub links: Vec<LinkRef>,
     pub lines: Vec<String>,
     pub sections: Vec<Section>,
@@ -41,6 +43,17 @@ pub struct Graph {
     /// (source id, target as written) for links that match no node.
     pub dangling: Vec<(String, String)>,
     pub root: PathBuf,
+    /// Keeps API pages out of `map` and `search` (`[graph] api = false`, `--no-api`).
+    pub hide_api: bool,
+    /// Value of the key `symbol` to the id of its page.
+    symbols: BTreeMap<String, String>,
+}
+
+impl Node {
+    /// True for a page that `docatlas pages` wrote.
+    pub fn is_api(&self) -> bool {
+        self.meta.contains_key("symbol")
+    }
 }
 
 impl Graph {
@@ -69,25 +82,43 @@ impl Graph {
         self.root.ancestors().any(|a| a.join(raw).is_file())
     }
 
-    fn link(&mut self) {
-        let ids: BTreeSet<String> = self.nodes.keys().cloned().collect();
+    /// The nodes that `map` and `search` show.
+    pub fn listed(&self) -> impl Iterator<Item = &Node> {
+        self.nodes
+            .values()
+            .filter(move |n| !(self.hide_api && n.is_api()))
+    }
+
+    /// The node that a link names: relative to its file, from the root, or by symbol name.
+    pub fn resolve(&self, link: &LinkRef) -> Option<&str> {
+        let raw = link.raw.trim_end_matches(".md");
+        [link.rel_id.as_str(), raw]
+            .into_iter()
+            .find_map(|id| self.nodes.get_key_value(id).map(|(k, _)| k))
+            .or_else(|| self.symbols.get(raw))
+            .map(String::as_str)
+    }
+
+    /// Computes the edges. Call it again after a change of `nodes`.
+    pub fn link(&mut self) {
+        self.symbols.clear();
+        for (id, node) in &self.nodes {
+            if let Some(symbol) = node.meta.get("symbol") {
+                // Two languages can share a name: the first id wins.
+                self.symbols
+                    .entry(symbol.clone())
+                    .or_insert_with(|| id.clone());
+            }
+        }
         let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
         let mut back: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
         let mut dangling = Vec::new();
         for (id, node) in &self.nodes {
             for l in &node.links {
-                let raw_id = l.raw.trim_end_matches(".md").to_string();
-                let target = if ids.contains(&l.rel_id) {
-                    Some(l.rel_id.clone())
-                } else if ids.contains(&raw_id) {
-                    Some(raw_id)
-                } else {
-                    None
-                };
-                match target {
-                    Some(t) if &t != id => {
-                        out.entry(id.clone()).or_default().insert(t.clone());
-                        back.entry(t).or_default().insert(id.clone());
+                match self.resolve(l) {
+                    Some(t) if t != id => {
+                        out.entry(id.clone()).or_default().insert(t.to_string());
+                        back.entry(t.to_string()).or_default().insert(id.clone());
                     }
                     Some(_) => {}
                     None if self.exists_outside(&l.raw) => {}
@@ -153,7 +184,7 @@ pub fn slugify(s: &str) -> String {
 }
 
 /// Resolve `target` relative to the directory of `from_id`, without touching the disk.
-fn resolve_rel(from_id: &str, target: &str) -> String {
+pub fn resolve_rel(from_id: &str, target: &str) -> String {
     let dir = Path::new(from_id).parent().unwrap_or(Path::new(""));
     let mut parts: Vec<String> = Vec::new();
     for c in dir.join(target).components() {
@@ -174,6 +205,7 @@ pub fn parse_node(root: &Path, path: &Path, text: &str) -> Node {
     let mut title = String::new();
     let mut when = String::new();
     let mut tags = Vec::new();
+    let mut meta = BTreeMap::new();
     let mut fm_links: Vec<String> = Vec::new();
 
     let all: Vec<&str> = text.lines().collect();
@@ -188,7 +220,10 @@ pub fn parse_node(root: &Path, path: &Path, text: &str) -> Node {
                         "when" => when = v.trim().trim_matches('"').to_string(),
                         "tags" => tags = list_value(v),
                         "links" => fm_links = list_value(v),
-                        _ => {}
+                        key => {
+                            let value = v.trim().trim_matches('"').to_string();
+                            meta.insert(key.to_string(), value);
+                        }
                     }
                 }
             }
@@ -206,18 +241,16 @@ pub fn parse_node(root: &Path, path: &Path, text: &str) -> Node {
             raw: t,
         })
         .collect();
-    let mut fence = false;
+    let is_api = meta.contains_key("symbol");
+    let mut fence = Fence::default();
     for (i, line) in lines.iter().enumerate() {
+        if fence.is_code(line) {
+            continue;
+        }
         let t = line.trim_start();
-        if t.starts_with("```") || t.starts_with("~~~") {
-            fence = !fence;
-            continue;
-        }
-        if fence {
-            continue;
-        }
         let hashes = t.chars().take_while(|c| *c == '#').count();
-        if (1..=6).contains(&hashes) && t[hashes..].starts_with(' ') {
+        let is_heading = (1..=6).contains(&hashes) && t[hashes..].starts_with(' ');
+        if is_heading {
             heads.push((i, hashes, t[hashes..].trim().to_string()));
         }
         if when.is_empty() {
@@ -225,7 +258,11 @@ pub fn parse_node(root: &Path, path: &Path, text: &str) -> Node {
                 when = rest.trim().to_string();
             }
         }
-        extract_links(&id, line, &mut links);
+        // The machine writes these lines, and a type can contain `[[maybe_unused]]`.
+        if is_api && (is_heading || t.starts_with("<!--")) {
+            continue;
+        }
+        extract_links(&id, &blank_inline_code(line), &mut links);
     }
     if title.is_empty() {
         title = heads
@@ -261,10 +298,77 @@ pub fn parse_node(root: &Path, path: &Path, text: &str) -> Node {
         title,
         when,
         tags,
+        meta,
         links,
         lines,
         sections,
     }
+}
+
+/// Follows fenced code. A fence closes with the same character, at least as often as it opened.
+#[derive(Default)]
+pub struct Fence {
+    open: Option<(char, usize)>,
+}
+
+impl Fence {
+    /// True between the first and the last line of a code block.
+    pub fn is_open(&self) -> bool {
+        self.open.is_some()
+    }
+
+    /// True for a line of a code block, and for the fence lines themselves.
+    pub fn is_code(&mut self, line: &str) -> bool {
+        let t = line.trim();
+        let mark = t.chars().next().filter(|c| matches!(c, '`' | '~'));
+        let len = mark.map_or(0, |m| t.chars().take_while(|c| *c == m).count());
+        match (self.open, mark) {
+            (Some((c, n)), Some(m)) if c == m && len >= n && len == t.len() => {
+                self.open = None;
+                true
+            }
+            (Some(_), _) => true,
+            // "```x```" on one line is inline code.
+            (None, Some(m)) if len >= 3 && !(m == '`' && t[len..].contains('`')) => {
+                self.open = Some((m, len));
+                true
+            }
+            _ => false,
+        }
+    }
+}
+
+/// Replaces the inline code of a line with spaces, so that its text is not read as a link.
+pub fn blank_inline_code(line: &str) -> String {
+    let mut out = String::with_capacity(line.len());
+    let mut rest = line;
+    while let Some(start) = rest.find('`') {
+        let len = rest[start..].bytes().take_while(|b| *b == b'`').count();
+        let (before, after) = rest.split_at(start + len);
+        out.push_str(before);
+        // The code ends at the next run of exactly `len` marks.
+        let mut from = 0;
+        let mut end = None;
+        while let Some(p) = after[from..].find('`') {
+            let at = from + p;
+            let run = after[at..].bytes().take_while(|b| *b == b'`').count();
+            if run == len {
+                end = Some(at);
+                break;
+            }
+            from = at + run;
+        }
+        rest = match end {
+            Some(at) => {
+                out.push_str(&" ".repeat(at));
+                out.push_str(&after[at..at + len]);
+                &after[at + len..]
+            }
+            None => after,
+        };
+    }
+    out.push_str(rest);
+    out
 }
 
 fn extract_links(from_id: &str, line: &str, out: &mut Vec<LinkRef>) {
@@ -329,6 +433,17 @@ mod tests {
     }
 
     #[test]
+    fn keeps_other_frontmatter_keys() {
+        let n = node(
+            "x",
+            "---\nsymbol: A::B\naudience: \"public\"\n---\n# A::B\n",
+        );
+        assert_eq!(n.meta["symbol"], "A::B");
+        assert_eq!(n.meta["audience"], "public");
+        assert_eq!(n.title, "A::B");
+    }
+
+    #[test]
     fn read_when_line_fallback() {
         let n = node("x", "# T\n\n**Read this when:** you build.\n");
         assert_eq!(n.when, "you build.");
@@ -342,6 +457,51 @@ mod tests {
         );
         assert_eq!(n.title, "BOM");
         assert_eq!(n.when, "testing bom");
+    }
+
+    #[test]
+    fn a_fence_closes_only_with_an_equal_or_longer_fence() {
+        let n = node(
+            "x",
+            "# T\n````text\n```\n# code [[a]]\n```\n````\n## S\n~~~\n```\n~~~\n```one``` [[b]]\n## E\n",
+        );
+        let slugs: Vec<_> = n.sections.iter().map(|s| s.slug.as_str()).collect();
+        assert_eq!(slugs, ["t", "s", "e"]);
+        let ids: Vec<_> = n.links.iter().map(|l| l.rel_id.as_str()).collect();
+        assert_eq!(ids, ["b"]);
+    }
+
+    #[test]
+    fn inline_code_holds_no_link() {
+        assert_eq!(
+            blank_inline_code("a `[[x]]` ``b`c`` é `d"),
+            "a `     ` ``   `` é `d"
+        );
+        let n = node(
+            "x",
+            "`[[source]]` and `[a](b.md)` but [`c`](c.md), [[d|`e`]]",
+        );
+        let ids: Vec<_> = n.links.iter().map(|l| l.rel_id.as_str()).collect();
+        assert_eq!(ids, ["c", "d"]);
+    }
+
+    #[test]
+    fn an_api_page_has_no_link_in_machine_lines_and_is_found_by_symbol() {
+        let api = "---\nsymbol: A::B\n---\n# A::B\n### A::B::F([[maybe_unused]] int)\n<!-- BEGIN HUMAN: A::B::F([[maybe_unused]] int) -->\nSee [[guide]].\n";
+        let mut g = Graph::default();
+        for n in [
+            node("api/A.B", api),
+            node("guide", "# G\n[[A::B]] [[A::C]]\n"),
+        ] {
+            g.nodes.insert(n.id.clone(), n);
+        }
+        g.link();
+        assert!(g.out["guide"].contains("api/A.B"));
+        assert!(g.out["api/A.B"].contains("guide"));
+        assert_eq!(g.dangling, [("guide".to_string(), "A::C".to_string())]);
+        assert_eq!(g.listed().count(), 2);
+        g.hide_api = true;
+        assert_eq!(g.listed().count(), 1);
     }
 
     #[test]

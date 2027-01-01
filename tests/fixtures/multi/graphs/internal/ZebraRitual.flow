@@ -1,0 +1,4 @@
+{
+  "variables": [{ "name": "zebraCount", "type": "int" }],
+  "events": ["start"]
+}

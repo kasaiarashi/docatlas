@@ -1,0 +1,1096 @@
+{
+  "schema_version": 1,
+  "generator": "docatlas",
+  "files": [
+    {
+      "path": "Source/Core/Public/eng/01_export.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/04_deprecated.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/05_local_macro.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/06_nested_ns.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/07_templates.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/08_specialization.h",
+      "language": "cpp",
+      "module": "Core",
+      "imports": [
+        {
+          "target": "eng/07_templates.h",
+          "path": "Source/Core/Public/eng/07_templates.h"
+        }
+      ]
+    },
+    {
+      "path": "Source/Core/Public/eng/09_concept.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/10_operators.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/11_friends.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/12_anon_union.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/13_bitfields.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/14_enum_if.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/15_cond_val.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/16_forward_a.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/17_forward_b.h",
+      "language": "cpp",
+      "module": "Core",
+      "imports": [
+        {
+          "target": "eng/16_forward_a.h",
+          "path": "Source/Core/Public/eng/16_forward_a.h"
+        }
+      ]
+    },
+    {
+      "path": "Source/Core/Public/eng/18_overloads.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/19_macros.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/Core/Public/eng/20_unshipped.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "Source/InternalMod/Public/eng/02_audience_decl.h",
+      "language": "cpp",
+      "module": "InternalMod"
+    },
+    {
+      "path": "Source/InternalMod/Public/eng/03_audience_file.h",
+      "language": "cpp",
+      "module": "InternalMod"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "ENG_ASSERT",
+      "kind": "macro",
+      "name": "ENG_ASSERT",
+      "qualified_name": "ENG_ASSERT",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/19_macros.h",
+      "source": {
+        "file": "Source/Core/Public/eng/19_macros.h",
+        "line": 5
+      },
+      "signature": "#define ENG_ASSERT(cond)",
+      "comment": "Public assertion macro.",
+      "audience": "sdk",
+      "access": "public"
+    },
+    {
+      "id": "Eng::Core::Clamp",
+      "kind": "function_group",
+      "name": "Clamp",
+      "qualified_name": "Eng::Core::Clamp",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/18_overloads.h",
+      "source": {
+        "file": "Source/Core/Public/eng/18_overloads.h",
+        "line": 3
+      },
+      "signature": "int Clamp(int v, int lo, int hi);",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::Clamp(int, int, int)",
+          "kind": "function",
+          "name": "Clamp",
+          "qualified_name": "Eng::Core::Clamp",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/18_overloads.h",
+          "source": {
+            "file": "Source/Core/Public/eng/18_overloads.h",
+            "line": 3
+          },
+          "signature": "int Clamp(int v, int lo, int hi);",
+          "audience": "sdk",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "int"
+            },
+            {
+              "name": "lo",
+              "type": "int"
+            },
+            {
+              "name": "hi",
+              "type": "int"
+            }
+          ],
+          "return_type": "int"
+        },
+        {
+          "id": "Eng::Core::Clamp(float, float, float)",
+          "kind": "function",
+          "name": "Clamp",
+          "qualified_name": "Eng::Core::Clamp",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/18_overloads.h",
+          "source": {
+            "file": "Source/Core/Public/eng/18_overloads.h",
+            "line": 4
+          },
+          "signature": "float Clamp(float v, float lo, float hi);",
+          "audience": "sdk",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "float"
+            },
+            {
+              "name": "lo",
+              "type": "float"
+            },
+            {
+              "name": "hi",
+              "type": "float"
+            }
+          ],
+          "return_type": "float"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::Handle",
+      "kind": "struct",
+      "name": "Handle",
+      "qualified_name": "Eng::Core::Handle",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/10_operators.h",
+      "source": {
+        "file": "Source/Core/Public/eng/10_operators.h",
+        "line": 3
+      },
+      "signature": "struct Handle",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::Handle::id",
+          "kind": "field",
+          "name": "id",
+          "qualified_name": "Eng::Core::Handle::id",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/10_operators.h",
+          "source": {
+            "file": "Source/Core/Public/eng/10_operators.h",
+            "line": 4
+          },
+          "signature": "int id = 0;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Eng::Core::Handle::operator bool()",
+          "kind": "method",
+          "name": "operator bool",
+          "qualified_name": "Eng::Core::Handle::operator bool",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/10_operators.h",
+          "source": {
+            "file": "Source/Core/Public/eng/10_operators.h",
+            "line": 5
+          },
+          "signature": "explicit operator bool() const;",
+          "audience": "sdk",
+          "access": "public"
+        },
+        {
+          "id": "Eng::Core::Handle::operator==(const Handle&)",
+          "kind": "method",
+          "name": "operator==",
+          "qualified_name": "Eng::Core::Handle::operator==",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/10_operators.h",
+          "source": {
+            "file": "Source/Core/Public/eng/10_operators.h",
+            "line": 6
+          },
+          "signature": "bool operator==(const Handle& o) const = default;",
+          "audience": "sdk",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "o",
+              "type": "const Handle&"
+            }
+          ],
+          "return_type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::Hashable",
+      "kind": "concept",
+      "name": "Hashable",
+      "qualified_name": "Eng::Core::Hashable",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/09_concept.h",
+      "source": {
+        "file": "Source/Core/Public/eng/09_concept.h",
+        "line": 3
+      },
+      "signature": "template <typename T>\nconcept Hashable = requires(T a) { sizeof(a); };",
+      "audience": "sdk",
+      "access": "public",
+      "template_parameters": [
+        "typename T"
+      ]
+    },
+    {
+      "id": "Eng::Core::LegacyInit",
+      "kind": "function_group",
+      "name": "LegacyInit",
+      "qualified_name": "Eng::Core::LegacyInit",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/04_deprecated.h",
+      "source": {
+        "file": "Source/Core/Public/eng/04_deprecated.h",
+        "line": 4
+      },
+      "signature": "void LegacyInit();",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::LegacyInit()",
+          "kind": "function",
+          "name": "LegacyInit",
+          "qualified_name": "Eng::Core::LegacyInit",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/04_deprecated.h",
+          "source": {
+            "file": "Source/Core/Public/eng/04_deprecated.h",
+            "line": 4
+          },
+          "signature": "void LegacyInit();",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "void",
+          "deprecated": "2.0"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::PackedHeader",
+      "kind": "struct",
+      "name": "PackedHeader",
+      "qualified_name": "Eng::Core::PackedHeader",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/13_bitfields.h",
+      "source": {
+        "file": "Source/Core/Public/eng/13_bitfields.h",
+        "line": 3
+      },
+      "signature": "struct PackedHeader",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::PackedHeader::version",
+          "kind": "field",
+          "name": "version",
+          "qualified_name": "Eng::Core::PackedHeader::version",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/13_bitfields.h",
+          "source": {
+            "file": "Source/Core/Public/eng/13_bitfields.h",
+            "line": 4
+          },
+          "signature": "unsigned int version : 4;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "unsigned int"
+        },
+        {
+          "id": "Eng::Core::PackedHeader::flags",
+          "kind": "field",
+          "name": "flags",
+          "qualified_name": "Eng::Core::PackedHeader::flags",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/13_bitfields.h",
+          "source": {
+            "file": "Source/Core/Public/eng/13_bitfields.h",
+            "line": 5
+          },
+          "signature": "unsigned int flags : 12;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "unsigned int"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::Pair",
+      "kind": "class",
+      "name": "Pair",
+      "qualified_name": "Eng::Core::Pair",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/11_friends.h",
+      "source": {
+        "file": "Source/Core/Public/eng/11_friends.h",
+        "line": 3
+      },
+      "signature": "class Pair",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::Pair::operator==(const Pair&, const Pair&)",
+          "kind": "method",
+          "name": "operator==",
+          "qualified_name": "Eng::Core::Pair::operator==",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/11_friends.h",
+          "source": {
+            "file": "Source/Core/Public/eng/11_friends.h",
+            "line": 5
+          },
+          "signature": "friend bool operator==(const Pair&, const Pair&) = default;",
+          "audience": "sdk",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Pair&"
+            },
+            {
+              "name": "",
+              "type": "const Pair&"
+            }
+          ],
+          "return_type": "bool"
+        },
+        {
+          "id": "Eng::Core::Pair::SwapPair(Pair&, Pair&)",
+          "kind": "method",
+          "name": "SwapPair",
+          "qualified_name": "Eng::Core::Pair::SwapPair",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/11_friends.h",
+          "source": {
+            "file": "Source/Core/Public/eng/11_friends.h",
+            "line": 6
+          },
+          "signature": "friend void SwapPair(Pair& x, Pair& y) noexcept;",
+          "audience": "sdk",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Pair&"
+            },
+            {
+              "name": "y",
+              "type": "Pair&"
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::SharedNode",
+      "kind": "class",
+      "name": "SharedNode",
+      "qualified_name": "Eng::Core::SharedNode",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/17_forward_b.h",
+      "source": {
+        "file": "Source/Core/Public/eng/17_forward_b.h",
+        "line": 4
+      },
+      "signature": "class SharedNode",
+      "comment": "Documented on the forward declaration.",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::SharedNode::rank",
+          "kind": "field",
+          "name": "rank",
+          "qualified_name": "Eng::Core::SharedNode::rank",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/17_forward_b.h",
+          "source": {
+            "file": "Source/Core/Public/eng/17_forward_b.h",
+            "line": 6
+          },
+          "signature": "int rank = 0;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::SmallVec",
+      "kind": "struct",
+      "name": "SmallVec",
+      "qualified_name": "Eng::Core::SmallVec",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/07_templates.h",
+      "source": {
+        "file": "Source/Core/Public/eng/07_templates.h",
+        "line": 3
+      },
+      "signature": "template <typename T, int N = 4> struct SmallVec",
+      "audience": "sdk",
+      "access": "public",
+      "template_parameters": [
+        "typename T",
+        "int N = 4"
+      ],
+      "members": [
+        {
+          "id": "Eng::Core::SmallVec::data",
+          "kind": "field",
+          "name": "data",
+          "qualified_name": "Eng::Core::SmallVec::data",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/07_templates.h",
+          "source": {
+            "file": "Source/Core/Public/eng/07_templates.h",
+            "line": 5
+          },
+          "signature": "T data[N];",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "T"
+        },
+        {
+          "id": "Eng::Core::SmallVec::Push(U&&)",
+          "kind": "method",
+          "name": "Push",
+          "qualified_name": "Eng::Core::SmallVec::Push",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/07_templates.h",
+          "source": {
+            "file": "Source/Core/Public/eng/07_templates.h",
+            "line": 6
+          },
+          "signature": "template <typename U> void Push(U&& v);",
+          "audience": "sdk",
+          "access": "public",
+          "template_parameters": [
+            "typename U"
+          ],
+          "parameters": [
+            {
+              "name": "v",
+              "type": "U&&"
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::SmallVec<void, 0>",
+      "kind": "struct",
+      "name": "SmallVec<void, 0>",
+      "qualified_name": "Eng::Core::SmallVec<void, 0>",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/08_specialization.h",
+      "source": {
+        "file": "Source/Core/Public/eng/08_specialization.h",
+        "line": 4
+      },
+      "signature": "template <> struct SmallVec<void, 0>",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::SmallVec<void, 0>::empty",
+          "kind": "field",
+          "name": "empty",
+          "qualified_name": "Eng::Core::SmallVec<void, 0>::empty",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/08_specialization.h",
+          "source": {
+            "file": "Source/Core/Public/eng/08_specialization.h",
+            "line": 4
+          },
+          "signature": "bool empty = true;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::Stage",
+      "kind": "enum",
+      "name": "Stage",
+      "qualified_name": "Eng::Core::Stage",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/14_enum_if.h",
+      "source": {
+        "file": "Source/Core/Public/eng/14_enum_if.h",
+        "line": 3
+      },
+      "signature": "enum class Stage : unsigned char",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::Stage::Init",
+          "kind": "enumerator",
+          "name": "Init",
+          "qualified_name": "Eng::Core::Stage::Init",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/14_enum_if.h",
+          "source": {
+            "file": "Source/Core/Public/eng/14_enum_if.h",
+            "line": 4
+          },
+          "signature": "Init = 0",
+          "audience": "sdk",
+          "access": "public"
+        },
+        {
+          "id": "Eng::Core::Stage::EditorTick",
+          "kind": "enumerator",
+          "name": "EditorTick",
+          "qualified_name": "Eng::Core::Stage::EditorTick",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/14_enum_if.h",
+          "source": {
+            "file": "Source/Core/Public/eng/14_enum_if.h",
+            "line": 6
+          },
+          "signature": "EditorTick = 1",
+          "audience": "sdk",
+          "access": "public"
+        },
+        {
+          "id": "Eng::Core::Stage::Shutdown",
+          "kind": "enumerator",
+          "name": "Shutdown",
+          "qualified_name": "Eng::Core::Stage::Shutdown",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/14_enum_if.h",
+          "source": {
+            "file": "Source/Core/Public/eng/14_enum_if.h",
+            "line": 8
+          },
+          "signature": "Shutdown = 2",
+          "audience": "sdk",
+          "access": "public"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::StartV1",
+      "kind": "function_group",
+      "name": "StartV1",
+      "qualified_name": "Eng::Core::StartV1",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/04_deprecated.h",
+      "source": {
+        "file": "Source/Core/Public/eng/04_deprecated.h",
+        "line": 3
+      },
+      "signature": "void StartV1();",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::StartV1()",
+          "kind": "function",
+          "name": "StartV1",
+          "qualified_name": "Eng::Core::StartV1",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/04_deprecated.h",
+          "source": {
+            "file": "Source/Core/Public/eng/04_deprecated.h",
+            "line": 3
+          },
+          "signature": "void StartV1();",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "void",
+          "deprecated": "Use StartV2."
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::UnshippedService",
+      "kind": "class",
+      "name": "UnshippedService",
+      "qualified_name": "Eng::Core::UnshippedService",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/20_unshipped.h",
+      "source": {
+        "file": "Source/Core/Public/eng/20_unshipped.h",
+        "line": 4
+      },
+      "signature": "class UnshippedService",
+      "audience": "engine",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::UnshippedService::Run()",
+          "kind": "method",
+          "name": "Run",
+          "qualified_name": "Eng::Core::UnshippedService::Run",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/20_unshipped.h",
+          "source": {
+            "file": "Source/Core/Public/eng/20_unshipped.h",
+            "line": 6
+          },
+          "signature": "void Run();",
+          "audience": "engine",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::VariantWord",
+      "kind": "struct",
+      "name": "VariantWord",
+      "qualified_name": "Eng::Core::VariantWord",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/12_anon_union.h",
+      "source": {
+        "file": "Source/Core/Public/eng/12_anon_union.h",
+        "line": 3
+      },
+      "signature": "struct VariantWord",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::VariantWord::asInt",
+          "kind": "field",
+          "name": "asInt",
+          "qualified_name": "Eng::Core::VariantWord::asInt",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/12_anon_union.h",
+          "source": {
+            "file": "Source/Core/Public/eng/12_anon_union.h",
+            "line": 5
+          },
+          "signature": "int asInt;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Eng::Core::VariantWord::asFloat",
+          "kind": "field",
+          "name": "asFloat",
+          "qualified_name": "Eng::Core::VariantWord::asFloat",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/12_anon_union.h",
+          "source": {
+            "file": "Source/Core/Public/eng/12_anon_union.h",
+            "line": 6
+          },
+          "signature": "float asFloat;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "float"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::Widget",
+      "kind": "class",
+      "name": "Widget",
+      "qualified_name": "Eng::Core::Widget",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/01_export.h",
+      "source": {
+        "file": "Source/Core/Public/eng/01_export.h",
+        "line": 4
+      },
+      "signature": "class Widget",
+      "comment": "Exported class.",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Core::Widget::Id()",
+          "kind": "method",
+          "name": "Id",
+          "qualified_name": "Eng::Core::Widget::Id",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/01_export.h",
+          "source": {
+            "file": "Source/Core/Public/eng/01_export.h",
+            "line": 6
+          },
+          "signature": "int Id() const noexcept;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Eng::Core::Widget::Ready()",
+          "kind": "method",
+          "name": "Ready",
+          "qualified_name": "Eng::Core::Widget::Ready",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/01_export.h",
+          "source": {
+            "file": "Source/Core/Public/eng/01_export.h",
+            "line": 7
+          },
+          "signature": "bool Ready() const;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Core::kShipping",
+      "kind": "constant",
+      "name": "kShipping",
+      "qualified_name": "Eng::Core::kShipping",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/15_cond_val.h",
+      "source": {
+        "file": "Source/Core/Public/eng/15_cond_val.h",
+        "line": 3
+      },
+      "signature": "inline constexpr bool kShipping;",
+      "audience": "sdk",
+      "access": "public",
+      "return_type": "bool"
+    },
+    {
+      "id": "Eng::Internal::EngineOnlyData",
+      "kind": "struct",
+      "name": "EngineOnlyData",
+      "qualified_name": "Eng::Internal::EngineOnlyData",
+      "language": "cpp",
+      "module": "InternalMod",
+      "header": "eng/02_audience_decl.h",
+      "source": {
+        "file": "Source/InternalMod/Public/eng/02_audience_decl.h",
+        "line": 9
+      },
+      "signature": "struct EngineOnlyData",
+      "audience": "engine",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Internal::EngineOnlyData::raw",
+          "kind": "field",
+          "name": "raw",
+          "qualified_name": "Eng::Internal::EngineOnlyData::raw",
+          "language": "cpp",
+          "module": "InternalMod",
+          "header": "eng/02_audience_decl.h",
+          "source": {
+            "file": "Source/InternalMod/Public/eng/02_audience_decl.h",
+            "line": 9
+          },
+          "signature": "int raw = 0;",
+          "audience": "engine",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Internal::PublicBridge",
+      "kind": "class",
+      "name": "PublicBridge",
+      "qualified_name": "Eng::Internal::PublicBridge",
+      "language": "cpp",
+      "module": "InternalMod",
+      "header": "eng/02_audience_decl.h",
+      "source": {
+        "file": "Source/InternalMod/Public/eng/02_audience_decl.h",
+        "line": 4
+      },
+      "signature": "class PublicBridge",
+      "comment": "Explicitly marked for SDK inside an engine-default module.",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Internal::PublicBridge::Ping()",
+          "kind": "method",
+          "name": "Ping",
+          "qualified_name": "Eng::Internal::PublicBridge::Ping",
+          "language": "cpp",
+          "module": "InternalMod",
+          "header": "eng/02_audience_decl.h",
+          "source": {
+            "file": "Source/InternalMod/Public/eng/02_audience_decl.h",
+            "line": 6
+          },
+          "signature": "void Ping();",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Eng::Internal::PublicBridge::DebugHook()",
+          "kind": "method",
+          "name": "DebugHook",
+          "qualified_name": "Eng::Internal::PublicBridge::DebugHook",
+          "language": "cpp",
+          "module": "InternalMod",
+          "header": "eng/02_audience_decl.h",
+          "source": {
+            "file": "Source/InternalMod/Public/eng/02_audience_decl.h",
+            "line": 7
+          },
+          "signature": "void DebugHook();",
+          "audience": "engine",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Internal::SdkFileStruct",
+      "kind": "struct",
+      "name": "SdkFileStruct",
+      "qualified_name": "Eng::Internal::SdkFileStruct",
+      "language": "cpp",
+      "module": "InternalMod",
+      "header": "eng/03_audience_file.h",
+      "source": {
+        "file": "Source/InternalMod/Public/eng/03_audience_file.h",
+        "line": 5
+      },
+      "signature": "struct SdkFileStruct",
+      "comment": "Whole file promoted to SDK via file marker.",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Internal::SdkFileStruct::value",
+          "kind": "field",
+          "name": "value",
+          "qualified_name": "Eng::Internal::SdkFileStruct::value",
+          "language": "cpp",
+          "module": "InternalMod",
+          "header": "eng/03_audience_file.h",
+          "source": {
+            "file": "Source/InternalMod/Public/eng/03_audience_file.h",
+            "line": 5
+          },
+          "signature": "int value = 1;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Eng::Math::V2::Ray",
+      "kind": "struct",
+      "name": "Ray",
+      "qualified_name": "Eng::Math::V2::Ray",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/06_nested_ns.h",
+      "source": {
+        "file": "Source/Core/Public/eng/06_nested_ns.h",
+        "line": 3
+      },
+      "signature": "struct Ray",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::Math::V2::Ray::t",
+          "kind": "field",
+          "name": "t",
+          "qualified_name": "Eng::Math::V2::Ray::t",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/06_nested_ns.h",
+          "source": {
+            "file": "Source/Core/Public/eng/06_nested_ns.h",
+            "line": 3
+          },
+          "signature": "float t = 0.0f;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "float"
+        }
+      ]
+    },
+    {
+      "id": "Eng::RHI::BufferHandle",
+      "kind": "struct",
+      "name": "BufferHandle",
+      "qualified_name": "Eng::RHI::BufferHandle",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/05_local_macro.h",
+      "source": {
+        "file": "Source/Core/Public/eng/05_local_macro.h",
+        "line": 5
+      },
+      "signature": "struct BufferHandle",
+      "comment": "GPU buffer handle",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::RHI::BufferHandle::index",
+          "kind": "field",
+          "name": "index",
+          "qualified_name": "Eng::RHI::BufferHandle::index",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/05_local_macro.h",
+          "source": {
+            "file": "Source/Core/Public/eng/05_local_macro.h",
+            "line": 5
+          },
+          "signature": "unsigned int index = 0;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "unsigned int"
+        }
+      ]
+    },
+    {
+      "id": "Eng::RHI::ShaderHandle",
+      "kind": "struct",
+      "name": "ShaderHandle",
+      "qualified_name": "Eng::RHI::ShaderHandle",
+      "language": "cpp",
+      "module": "Core",
+      "header": "eng/05_local_macro.h",
+      "source": {
+        "file": "Source/Core/Public/eng/05_local_macro.h",
+        "line": 6
+      },
+      "signature": "struct ShaderHandle",
+      "comment": "GPU shader handle",
+      "audience": "sdk",
+      "access": "public",
+      "members": [
+        {
+          "id": "Eng::RHI::ShaderHandle::index",
+          "kind": "field",
+          "name": "index",
+          "qualified_name": "Eng::RHI::ShaderHandle::index",
+          "language": "cpp",
+          "module": "Core",
+          "header": "eng/05_local_macro.h",
+          "source": {
+            "file": "Source/Core/Public/eng/05_local_macro.h",
+            "line": 6
+          },
+          "signature": "unsigned int index = 0;",
+          "audience": "sdk",
+          "access": "public",
+          "return_type": "unsigned int"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2463 @@
+{
+  "schema_version": 1,
+  "generator": "docatlas",
+  "files": [
+    {
+      "path": "src/01_Namespaces.cs",
+      "language": "csharp",
+      "module": "Acme",
+      "imports": [
+        {
+          "target": "System"
+        },
+        {
+          "target": "System.Collections.Generic"
+        },
+        {
+          "target": "System.IO"
+        },
+        {
+          "target": "System.Math"
+        }
+      ]
+    },
+    {
+      "path": "src/02_Access.cs",
+      "language": "csharp",
+      "module": "Acme"
+    },
+    {
+      "path": "src/03_Generics.cs",
+      "language": "csharp",
+      "module": "Acme"
+    },
+    {
+      "path": "src/04_Records.cs",
+      "language": "csharp",
+      "module": "Acme"
+    },
+    {
+      "path": "src/05_Members.cs",
+      "language": "csharp",
+      "module": "Acme",
+      "imports": [
+        {
+          "target": "System"
+        }
+      ]
+    },
+    {
+      "path": "src/06_Operators.cs",
+      "language": "csharp",
+      "module": "Acme"
+    },
+    {
+      "path": "src/07_DelegatesAndEnums.cs",
+      "language": "csharp",
+      "module": "Acme",
+      "imports": [
+        {
+          "target": "System"
+        }
+      ]
+    },
+    {
+      "path": "src/08_Parameters.cs",
+      "language": "csharp",
+      "module": "Acme",
+      "imports": [
+        {
+          "target": "System"
+        },
+        {
+          "target": "System.Collections.Generic"
+        },
+        {
+          "target": "System.Diagnostics.CodeAnalysis"
+        }
+      ]
+    },
+    {
+      "path": "src/09_PartialPartA.cs",
+      "language": "csharp",
+      "module": "Acme",
+      "imports": [
+        {
+          "target": "System"
+        }
+      ]
+    },
+    {
+      "path": "src/10_PartialPartB.cs",
+      "language": "csharp",
+      "module": "Acme",
+      "imports": [
+        {
+          "target": "System"
+        },
+        {
+          "target": "System.Threading.Tasks"
+        }
+      ]
+    },
+    {
+      "path": "src/11_XmlComments.cs",
+      "language": "csharp",
+      "module": "Acme"
+    },
+    {
+      "path": "src/12_Attributes.cs",
+      "language": "csharp",
+      "module": "Acme",
+      "imports": [
+        {
+          "target": "System"
+        }
+      ]
+    },
+    {
+      "path": "src/13_Preprocessor.cs",
+      "language": "csharp",
+      "module": "Acme"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "Acme.AccessRules.AccessSample",
+      "kind": "class",
+      "name": "AccessSample",
+      "qualified_name": "Acme.AccessRules.AccessSample",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "02_Access.cs",
+      "source": {
+        "file": "src/02_Access.cs",
+        "line": 4
+      },
+      "signature": "public class AccessSample",
+      "comment": "Demonstrates access rules for types and members.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.AccessRules.AccessSample.PublicProp",
+          "kind": "property",
+          "name": "PublicProp",
+          "qualified_name": "Acme.AccessRules.AccessSample.PublicProp",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "02_Access.cs",
+          "source": {
+            "file": "src/02_Access.cs",
+            "line": 6
+          },
+          "signature": "public int PublicProp { get; set; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Acme.AccessRules.AccessSample.ProtectedProp",
+          "kind": "property",
+          "name": "ProtectedProp",
+          "qualified_name": "Acme.AccessRules.AccessSample.ProtectedProp",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "02_Access.cs",
+          "source": {
+            "file": "src/02_Access.cs",
+            "line": 7
+          },
+          "signature": "protected int ProtectedProp { get; set; }",
+          "audience": "public",
+          "access": "protected",
+          "return_type": "int"
+        },
+        {
+          "id": "Acme.AccessRules.AccessSample.ProtectedInternalProp",
+          "kind": "property",
+          "name": "ProtectedInternalProp",
+          "qualified_name": "Acme.AccessRules.AccessSample.ProtectedInternalProp",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "02_Access.cs",
+          "source": {
+            "file": "src/02_Access.cs",
+            "line": 8
+          },
+          "signature": "protected internal int ProtectedInternalProp { get; set; }",
+          "audience": "public",
+          "access": "protected",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Acme.AccessRules.AccessSample.ProtectedNested",
+      "kind": "class",
+      "name": "ProtectedNested",
+      "qualified_name": "Acme.AccessRules.AccessSample.ProtectedNested",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "02_Access.cs",
+      "source": {
+        "file": "src/02_Access.cs",
+        "line": 19
+      },
+      "signature": "protected class ProtectedNested",
+      "audience": "public",
+      "access": "protected",
+      "enclosing_type": "Acme.AccessRules.AccessSample",
+      "members": [
+        {
+          "id": "Acme.AccessRules.AccessSample.ProtectedNested.Pong()",
+          "kind": "method",
+          "name": "Pong",
+          "qualified_name": "Acme.AccessRules.AccessSample.ProtectedNested.Pong",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "02_Access.cs",
+          "source": {
+            "file": "src/02_Access.cs",
+            "line": 21
+          },
+          "signature": "public void Pong();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.AccessRules.AccessSample.PublicNested",
+      "kind": "class",
+      "name": "PublicNested",
+      "qualified_name": "Acme.AccessRules.AccessSample.PublicNested",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "02_Access.cs",
+      "source": {
+        "file": "src/02_Access.cs",
+        "line": 14
+      },
+      "signature": "public class PublicNested",
+      "audience": "public",
+      "access": "public",
+      "enclosing_type": "Acme.AccessRules.AccessSample",
+      "members": [
+        {
+          "id": "Acme.AccessRules.AccessSample.PublicNested.Ping()",
+          "kind": "method",
+          "name": "Ping",
+          "qualified_name": "Acme.AccessRules.AccessSample.PublicNested.Ping",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "02_Access.cs",
+          "source": {
+            "file": "src/02_Access.cs",
+            "line": 16
+          },
+          "signature": "public void Ping();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.AccessRules.IService",
+      "kind": "interface",
+      "name": "IService",
+      "qualified_name": "Acme.AccessRules.IService",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "02_Access.cs",
+      "source": {
+        "file": "src/02_Access.cs",
+        "line": 50
+      },
+      "signature": "public interface IService",
+      "comment": "Interface members default to public.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.AccessRules.IService.Start()",
+          "kind": "method",
+          "name": "Start",
+          "qualified_name": "Acme.AccessRules.IService.Start",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "02_Access.cs",
+          "source": {
+            "file": "src/02_Access.cs",
+            "line": 52
+          },
+          "signature": "void Start();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.AccessRules.IService.Name",
+          "kind": "property",
+          "name": "Name",
+          "qualified_name": "Acme.AccessRules.IService.Name",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "02_Access.cs",
+          "source": {
+            "file": "src/02_Access.cs",
+            "line": 53
+          },
+          "signature": "string Name { get; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "string"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Attributes.LegacyService",
+      "kind": "class",
+      "name": "LegacyService",
+      "qualified_name": "Acme.Attributes.LegacyService",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "12_Attributes.cs",
+      "source": {
+        "file": "src/12_Attributes.cs",
+        "line": 6
+      },
+      "signature": "public class LegacyService",
+      "comment": "Attribute-driven deprecation and audience gating.",
+      "audience": "internal",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Attributes.LegacyService.BareObsolete()",
+          "kind": "method",
+          "name": "BareObsolete",
+          "qualified_name": "Acme.Attributes.LegacyService.BareObsolete",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "12_Attributes.cs",
+          "source": {
+            "file": "src/12_Attributes.cs",
+            "line": 9
+          },
+          "signature": "public void BareObsolete();",
+          "audience": "internal",
+          "access": "public",
+          "return_type": "void",
+          "deprecated": ""
+        },
+        {
+          "id": "Acme.Attributes.LegacyService.MessageObsolete()",
+          "kind": "method",
+          "name": "MessageObsolete",
+          "qualified_name": "Acme.Attributes.LegacyService.MessageObsolete",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "12_Attributes.cs",
+          "source": {
+            "file": "src/12_Attributes.cs",
+            "line": 12
+          },
+          "signature": "public void MessageObsolete();",
+          "audience": "internal",
+          "access": "public",
+          "return_type": "void",
+          "deprecated": "Use RunAsync instead."
+        },
+        {
+          "id": "Acme.Attributes.LegacyService.FullAttributeName()",
+          "kind": "method",
+          "name": "FullAttributeName",
+          "qualified_name": "Acme.Attributes.LegacyService.FullAttributeName",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "12_Attributes.cs",
+          "source": {
+            "file": "src/12_Attributes.cs",
+            "line": 15
+          },
+          "signature": "public void FullAttributeName();",
+          "audience": "internal",
+          "access": "public",
+          "return_type": "void",
+          "deprecated": "Removed soon."
+        },
+        {
+          "id": "Acme.Attributes.LegacyService.PromotedMethod()",
+          "kind": "method",
+          "name": "PromotedMethod",
+          "qualified_name": "Acme.Attributes.LegacyService.PromotedMethod",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "12_Attributes.cs",
+          "source": {
+            "file": "src/12_Attributes.cs",
+            "line": 19
+          },
+          "signature": "public void PromotedMethod();",
+          "comment": "Promoted to public audience via attribute.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Attributes.LegacyService.InheritedInternal()",
+          "kind": "method",
+          "name": "InheritedInternal",
+          "qualified_name": "Acme.Attributes.LegacyService.InheritedInternal",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "12_Attributes.cs",
+          "source": {
+            "file": "src/12_Attributes.cs",
+            "line": 23
+          },
+          "signature": "public void InheritedInternal();",
+          "comment": "Inherits internal audience from LegacyService.",
+          "audience": "internal",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Attributes.MixedService",
+      "kind": "class",
+      "name": "MixedService",
+      "qualified_name": "Acme.Attributes.MixedService",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "12_Attributes.cs",
+      "source": {
+        "file": "src/12_Attributes.cs",
+        "line": 27
+      },
+      "signature": "public class MixedService",
+      "comment": "Default public type with an engine-only member.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Attributes.MixedService.PublicMethod()",
+          "kind": "method",
+          "name": "PublicMethod",
+          "qualified_name": "Acme.Attributes.MixedService.PublicMethod",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "12_Attributes.cs",
+          "source": {
+            "file": "src/12_Attributes.cs",
+            "line": 29
+          },
+          "signature": "public void PublicMethod();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Attributes.MixedService.RestrictedMethod()",
+          "kind": "method",
+          "name": "RestrictedMethod",
+          "qualified_name": "Acme.Attributes.MixedService.RestrictedMethod",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "12_Attributes.cs",
+          "source": {
+            "file": "src/12_Attributes.cs",
+            "line": 31
+          },
+          "signature": "public void RestrictedMethod();",
+          "audience": "internal",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Docs.DocShowcase",
+      "kind": "class",
+      "name": "DocShowcase",
+      "qualified_name": "Acme.Docs.DocShowcase",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "11_XmlComments.cs",
+      "source": {
+        "file": "src/11_XmlComments.cs",
+        "line": 9
+      },
+      "signature": "public class DocShowcase",
+      "comment": "Demonstrates all XML doc comment tags and fallback rules.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Docs.DocShowcase.Read(string)",
+          "kind": "method",
+          "name": "Read",
+          "qualified_name": "Acme.Docs.DocShowcase.Read",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "11_XmlComments.cs",
+          "source": {
+            "file": "src/11_XmlComments.cs",
+            "line": 25
+          },
+          "signature": "public T Read<T>(string key);",
+          "comment": "Reads a typed setting.\n\nChecks `key` and verifies `a < b && c > 0`.\n\nEntity test: \"quoted\" & A.\n\nReturns: The decoded `Acme.Generics.Result` value.\n\n- key: Lookup key in `UTF-8`.\n- T: Decoded result type.\n\nThrows System.Collections.Generic.KeyNotFoundException: When `key` is missing.\n\n  var value = showcase.Read<int>(\"port\");",
+          "audience": "public",
+          "access": "public",
+          "template_parameters": [
+            "T"
+          ],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string"
+            }
+          ],
+          "return_type": "T"
+        },
+        {
+          "id": "Acme.Docs.DocShowcase.ToString()",
+          "kind": "method",
+          "name": "ToString",
+          "qualified_name": "Acme.Docs.DocShowcase.ToString",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "11_XmlComments.cs",
+          "source": {
+            "file": "src/11_XmlComments.cs",
+            "line": 28
+          },
+          "signature": "public override string ToString();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Docs.DocShowcase.PlainFallback()",
+          "kind": "method",
+          "name": "PlainFallback",
+          "qualified_name": "Acme.Docs.DocShowcase.PlainFallback",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "11_XmlComments.cs",
+          "source": {
+            "file": "src/11_XmlComments.cs",
+            "line": 32
+          },
+          "signature": "public void PlainFallback();",
+          "comment": "Plain slash comment used when no XML doc comment is present.\nSecond line of the fallback comment.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Docs.DocShowcase.XmlWins()",
+          "kind": "method",
+          "name": "XmlWins",
+          "qualified_name": "Acme.Docs.DocShowcase.XmlWins",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "11_XmlComments.cs",
+          "source": {
+            "file": "src/11_XmlComments.cs",
+            "line": 36
+          },
+          "signature": "public void XmlWins();",
+          "comment": "XML comment wins over plain slash comment.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Docs.DocShowcase.DamagedXml()",
+          "kind": "method",
+          "name": "DamagedXml",
+          "qualified_name": "Acme.Docs.DocShowcase.DamagedXml",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "11_XmlComments.cs",
+          "source": {
+            "file": "src/11_XmlComments.cs",
+            "line": 39
+          },
+          "signature": "public void DamagedXml();",
+          "comment": "Damaged XML & unclosed",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Docs.DocShowcase.SkippedHeaderOnly()",
+          "kind": "method",
+          "name": "SkippedHeaderOnly",
+          "qualified_name": "Acme.Docs.DocShowcase.SkippedHeaderOnly",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "11_XmlComments.cs",
+          "source": {
+            "file": "src/11_XmlComments.cs",
+            "line": 43
+          },
+          "signature": "public void SkippedHeaderOnly();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Generics.IConverter`2",
+      "kind": "interface",
+      "name": "IConverter`2",
+      "qualified_name": "Acme.Generics.IConverter`2",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "03_Generics.cs",
+      "source": {
+        "file": "src/03_Generics.cs",
+        "line": 26
+      },
+      "signature": "public interface IConverter<in TIn, out TOut>\n    where TIn : class",
+      "comment": "Covariant and contravariant converter interface.",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": [
+        "in TIn",
+        "out TOut"
+      ],
+      "members": [
+        {
+          "id": "Acme.Generics.IConverter`2.Convert(TIn)",
+          "kind": "method",
+          "name": "Convert",
+          "qualified_name": "Acme.Generics.IConverter`2.Convert",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "03_Generics.cs",
+          "source": {
+            "file": "src/03_Generics.cs",
+            "line": 29
+          },
+          "signature": "TOut Convert(TIn input);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "TIn"
+            }
+          ],
+          "return_type": "TOut"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Generics.Pair`2",
+      "kind": "struct",
+      "name": "Pair`2",
+      "qualified_name": "Acme.Generics.Pair`2",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "03_Generics.cs",
+      "source": {
+        "file": "src/03_Generics.cs",
+        "line": 33
+      },
+      "signature": "public struct Pair<TKey, TValue>",
+      "comment": "Outer generic type with a nested generic type.",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": [
+        "TKey",
+        "TValue"
+      ],
+      "members": [
+        {
+          "id": "Acme.Generics.Pair`2.Key",
+          "kind": "field",
+          "name": "Key",
+          "qualified_name": "Acme.Generics.Pair`2.Key",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "03_Generics.cs",
+          "source": {
+            "file": "src/03_Generics.cs",
+            "line": 35
+          },
+          "signature": "public TKey Key;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "TKey"
+        },
+        {
+          "id": "Acme.Generics.Pair`2.Value",
+          "kind": "field",
+          "name": "Value",
+          "qualified_name": "Acme.Generics.Pair`2.Value",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "03_Generics.cs",
+          "source": {
+            "file": "src/03_Generics.cs",
+            "line": 36
+          },
+          "signature": "public TValue Value;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "TValue"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Generics.Pair`2.Entry`1",
+      "kind": "class",
+      "name": "Entry`1",
+      "qualified_name": "Acme.Generics.Pair`2.Entry`1",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "03_Generics.cs",
+      "source": {
+        "file": "src/03_Generics.cs",
+        "line": 38
+      },
+      "signature": "public class Entry<TMeta>",
+      "audience": "public",
+      "access": "public",
+      "enclosing_type": "Acme.Generics.Pair`2",
+      "template_parameters": [
+        "TMeta"
+      ],
+      "members": [
+        {
+          "id": "Acme.Generics.Pair`2.Entry`1.Entry(TKey, TMeta)",
+          "kind": "method",
+          "name": "Entry",
+          "qualified_name": "Acme.Generics.Pair`2.Entry`1.Entry",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "03_Generics.cs",
+          "source": {
+            "file": "src/03_Generics.cs",
+            "line": 40
+          },
+          "signature": "public Entry(TKey key, TMeta meta);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "TKey"
+            },
+            {
+              "name": "meta",
+              "type": "TMeta"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Acme.Generics.Result",
+      "kind": "class",
+      "name": "Result",
+      "qualified_name": "Acme.Generics.Result",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "03_Generics.cs",
+      "source": {
+        "file": "src/03_Generics.cs",
+        "line": 4
+      },
+      "signature": "public class Result",
+      "comment": "Non-generic result type.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Generics.Result.IsOk",
+          "kind": "property",
+          "name": "IsOk",
+          "qualified_name": "Acme.Generics.Result.IsOk",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "03_Generics.cs",
+          "source": {
+            "file": "src/03_Generics.cs",
+            "line": 6
+          },
+          "signature": "public bool IsOk { get; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Generics.Result`1",
+      "kind": "class",
+      "name": "Result`1",
+      "qualified_name": "Acme.Generics.Result`1",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "03_Generics.cs",
+      "source": {
+        "file": "src/03_Generics.cs",
+        "line": 10
+      },
+      "signature": "public class Result<T> : Result\n    where T : notnull",
+      "comment": "Generic result carrying a payload.",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": [
+        "T"
+      ],
+      "bases": [
+        "Result"
+      ],
+      "members": [
+        {
+          "id": "Acme.Generics.Result`1.Result(T)",
+          "kind": "method",
+          "name": "Result",
+          "qualified_name": "Acme.Generics.Result`1.Result",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "03_Generics.cs",
+          "source": {
+            "file": "src/03_Generics.cs",
+            "line": 13
+          },
+          "signature": "public Result(T value);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "T"
+            }
+          ]
+        },
+        {
+          "id": "Acme.Generics.Result`1.Value",
+          "kind": "property",
+          "name": "Value",
+          "qualified_name": "Acme.Generics.Result`1.Value",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "03_Generics.cs",
+          "source": {
+            "file": "src/03_Generics.cs",
+            "line": 15
+          },
+          "signature": "public T Value { get; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "T"
+        },
+        {
+          "id": "Acme.Generics.Result`1.Map(Func<T, TOut>)",
+          "kind": "method",
+          "name": "Map",
+          "qualified_name": "Acme.Generics.Result`1.Map",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "03_Generics.cs",
+          "source": {
+            "file": "src/03_Generics.cs",
+            "line": 18
+          },
+          "signature": "public Result<TOut> Map<TOut>(Func<T, TOut> selector)\n    where TOut : notnull;",
+          "comment": "Maps the payload to another type.",
+          "audience": "public",
+          "access": "public",
+          "template_parameters": [
+            "TOut"
+          ],
+          "parameters": [
+            {
+              "name": "selector",
+              "type": "Func<T, TOut>"
+            }
+          ],
+          "return_type": "Result<TOut>"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Members.ICountable",
+      "kind": "interface",
+      "name": "ICountable",
+      "qualified_name": "Acme.Members.ICountable",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "05_Members.cs",
+      "source": {
+        "file": "src/05_Members.cs",
+        "line": 5
+      },
+      "signature": "public interface ICountable",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Members.ICountable.Count",
+          "kind": "property",
+          "name": "Count",
+          "qualified_name": "Acme.Members.ICountable.Count",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 7
+          },
+          "signature": "int Count { get; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Members.IIndexed",
+      "kind": "interface",
+      "name": "IIndexed",
+      "qualified_name": "Acme.Members.IIndexed",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "05_Members.cs",
+      "source": {
+        "file": "src/05_Members.cs",
+        "line": 10
+      },
+      "signature": "public interface IIndexed",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Members.IIndexed.this[int]",
+          "kind": "property",
+          "name": "this",
+          "qualified_name": "Acme.Members.IIndexed.this",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 12
+          },
+          "signature": "string this[int index] { get; }",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "return_type": "string"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Members.INotify",
+      "kind": "interface",
+      "name": "INotify",
+      "qualified_name": "Acme.Members.INotify",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "05_Members.cs",
+      "source": {
+        "file": "src/05_Members.cs",
+        "line": 15
+      },
+      "signature": "public interface INotify",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Members.INotify.Changed",
+          "kind": "event",
+          "name": "Changed",
+          "qualified_name": "Acme.Members.INotify.Changed",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 17
+          },
+          "signature": "event Action? Changed;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "Action?"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Members.Widget",
+      "kind": "class",
+      "name": "Widget",
+      "qualified_name": "Acme.Members.Widget",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "05_Members.cs",
+      "source": {
+        "file": "src/05_Members.cs",
+        "line": 21
+      },
+      "signature": "public class Widget : IDisposable, ICountable, IIndexed, INotify",
+      "comment": "Exercises every C# member kind and excluded members.",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "IDisposable",
+        "ICountable",
+        "IIndexed",
+        "INotify"
+      ],
+      "members": [
+        {
+          "id": "Acme.Members.Widget.Placeholder",
+          "kind": "constant",
+          "name": "Placeholder",
+          "qualified_name": "Acme.Members.Widget.Placeholder",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 24
+          },
+          "signature": "public const string Placeholder = \"{input}\";",
+          "comment": "Placeholder token kept in constant signature.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Members.Widget.DefaultLimit",
+          "kind": "field",
+          "name": "DefaultLimit",
+          "qualified_name": "Acme.Members.Widget.DefaultLimit",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 26
+          },
+          "signature": "public static readonly int DefaultLimit = 64;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Acme.Members.Widget.Widget()",
+          "kind": "method",
+          "name": "Widget",
+          "qualified_name": "Acme.Members.Widget.Widget",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 28
+          },
+          "signature": "public Widget();",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Acme.Members.Widget.Widget(int)",
+          "kind": "method",
+          "name": "Widget",
+          "qualified_name": "Acme.Members.Widget.Widget",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 30
+          },
+          "signature": "public Widget(int capacity);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "capacity",
+              "type": "int"
+            }
+          ]
+        },
+        {
+          "id": "Acme.Members.Widget.Title",
+          "kind": "property",
+          "name": "Title",
+          "qualified_name": "Acme.Members.Widget.Title",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 34
+          },
+          "signature": "public string Title { get; private set; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Members.Widget.Length",
+          "kind": "property",
+          "name": "Length",
+          "qualified_name": "Acme.Members.Widget.Length",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 36
+          },
+          "signature": "public int Length { get; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Acme.Members.Widget.this[int]",
+          "kind": "property",
+          "name": "this",
+          "qualified_name": "Acme.Members.Widget.this",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 38
+          },
+          "signature": "public string this[int index] { get; set; }",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Members.Widget.this[string, int]",
+          "kind": "property",
+          "name": "this",
+          "qualified_name": "Acme.Members.Widget.this",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 44
+          },
+          "signature": "public string this[string key, int offset] { get; }",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string"
+            },
+            {
+              "name": "offset",
+              "type": "int"
+            }
+          ],
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Members.Widget.Updated",
+          "kind": "event",
+          "name": "Updated",
+          "qualified_name": "Acme.Members.Widget.Updated",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 46
+          },
+          "signature": "public event EventHandler? Updated;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "EventHandler?"
+        },
+        {
+          "id": "Acme.Members.Widget.Closed",
+          "kind": "event",
+          "name": "Closed",
+          "qualified_name": "Acme.Members.Widget.Closed",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 48
+          },
+          "signature": "public event Action? Closed;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "Action?"
+        },
+        {
+          "id": "Acme.Members.Widget.Resize(int, int)",
+          "kind": "method",
+          "name": "Resize",
+          "qualified_name": "Acme.Members.Widget.Resize",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 54
+          },
+          "signature": "public void Resize(int width, int height);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "width",
+              "type": "int"
+            },
+            {
+              "name": "height",
+              "type": "int"
+            }
+          ],
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Members.Widget.Resize(int)",
+          "kind": "method",
+          "name": "Resize",
+          "qualified_name": "Acme.Members.Widget.Resize",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "05_Members.cs",
+          "source": {
+            "file": "src/05_Members.cs",
+            "line": 56
+          },
+          "signature": "public void Resize(int uniform);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "uniform",
+              "type": "int"
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Namespaces.BlockScoped",
+      "kind": "class",
+      "name": "BlockScoped",
+      "qualified_name": "Acme.Namespaces.BlockScoped",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "01_Namespaces.cs",
+      "source": {
+        "file": "src/01_Namespaces.cs",
+        "line": 14
+      },
+      "signature": "public class BlockScoped",
+      "comment": "A type in a block namespace.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Namespaces.BlockScoped.Items",
+          "kind": "property",
+          "name": "Items",
+          "qualified_name": "Acme.Namespaces.BlockScoped.Items",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "01_Namespaces.cs",
+          "source": {
+            "file": "src/01_Namespaces.cs",
+            "line": 16
+          },
+          "signature": "public IntList Items { get; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "IntList"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Namespaces.Nested.DeepValue",
+      "kind": "struct",
+      "name": "DeepValue",
+      "qualified_name": "Acme.Namespaces.Nested.DeepValue",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "01_Namespaces.cs",
+      "source": {
+        "file": "src/01_Namespaces.cs",
+        "line": 22
+      },
+      "signature": "public struct DeepValue",
+      "comment": "A type in a nested block namespace.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Namespaces.Nested.DeepValue.Code",
+          "kind": "field",
+          "name": "Code",
+          "qualified_name": "Acme.Namespaces.Nested.DeepValue.Code",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "01_Namespaces.cs",
+          "source": {
+            "file": "src/01_Namespaces.cs",
+            "line": 24
+          },
+          "signature": "public int Code;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Operators.Vec2",
+      "kind": "struct",
+      "name": "Vec2",
+      "qualified_name": "Acme.Operators.Vec2",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "06_Operators.cs",
+      "source": {
+        "file": "src/06_Operators.cs",
+        "line": 4
+      },
+      "signature": "public readonly struct Vec2",
+      "comment": "A 2D vector with arithmetic and conversion operators.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Operators.Vec2.X",
+          "kind": "field",
+          "name": "X",
+          "qualified_name": "Acme.Operators.Vec2.X",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 6
+          },
+          "signature": "public readonly float X;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "float"
+        },
+        {
+          "id": "Acme.Operators.Vec2.Y",
+          "kind": "field",
+          "name": "Y",
+          "qualified_name": "Acme.Operators.Vec2.Y",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 7
+          },
+          "signature": "public readonly float Y;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "float"
+        },
+        {
+          "id": "Acme.Operators.Vec2.Vec2(float, float)",
+          "kind": "method",
+          "name": "Vec2",
+          "qualified_name": "Acme.Operators.Vec2.Vec2",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 9
+          },
+          "signature": "public Vec2(float x, float y);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "float"
+            },
+            {
+              "name": "y",
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator-(Vec2)",
+          "kind": "method",
+          "name": "operator-",
+          "qualified_name": "Acme.Operators.Vec2.operator-",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 15
+          },
+          "signature": "public static Vec2 operator -(Vec2 v);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "Vec2"
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator+(Vec2, Vec2)",
+          "kind": "method",
+          "name": "operator+",
+          "qualified_name": "Acme.Operators.Vec2.operator+",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 16
+          },
+          "signature": "public static Vec2 operator +(Vec2 a, Vec2 b);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "Vec2"
+            },
+            {
+              "name": "b",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "Vec2"
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator checked +(Vec2, Vec2)",
+          "kind": "method",
+          "name": "operator checked +",
+          "qualified_name": "Acme.Operators.Vec2.operator checked +",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 17
+          },
+          "signature": "public static Vec2 operator checked +(Vec2 a, Vec2 b);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "Vec2"
+            },
+            {
+              "name": "b",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "Vec2"
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator==(Vec2, Vec2)",
+          "kind": "method",
+          "name": "operator==",
+          "qualified_name": "Acme.Operators.Vec2.operator==",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 18
+          },
+          "signature": "public static bool operator ==(Vec2 a, Vec2 b);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "Vec2"
+            },
+            {
+              "name": "b",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "bool"
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator!=(Vec2, Vec2)",
+          "kind": "method",
+          "name": "operator!=",
+          "qualified_name": "Acme.Operators.Vec2.operator!=",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 19
+          },
+          "signature": "public static bool operator !=(Vec2 a, Vec2 b);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "Vec2"
+            },
+            {
+              "name": "b",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "bool"
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator true(Vec2)",
+          "kind": "method",
+          "name": "operator true",
+          "qualified_name": "Acme.Operators.Vec2.operator true",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 20
+          },
+          "signature": "public static bool operator true(Vec2 v);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "bool"
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator false(Vec2)",
+          "kind": "method",
+          "name": "operator false",
+          "qualified_name": "Acme.Operators.Vec2.operator false",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 21
+          },
+          "signature": "public static bool operator false(Vec2 v);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "bool"
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator string(Vec2)",
+          "kind": "method",
+          "name": "operator string",
+          "qualified_name": "Acme.Operators.Vec2.operator string",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 22
+          },
+          "signature": "public static implicit operator string(Vec2 v);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Operators.Vec2.operator float(Vec2)",
+          "kind": "method",
+          "name": "operator float",
+          "qualified_name": "Acme.Operators.Vec2.operator float",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "06_Operators.cs",
+          "source": {
+            "file": "src/06_Operators.cs",
+            "line": 23
+          },
+          "signature": "public static explicit operator float(Vec2 v);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vec2"
+            }
+          ],
+          "return_type": "float"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Parameters.ParamShowcase",
+      "kind": "class",
+      "name": "ParamShowcase",
+      "qualified_name": "Acme.Parameters.ParamShowcase",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "08_Parameters.cs",
+      "source": {
+        "file": "src/08_Parameters.cs",
+        "line": 8
+      },
+      "signature": "public static class ParamShowcase",
+      "comment": "Exercises parameter modifiers, extension methods, defaults, and attributes.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Parameters.ParamShowcase.TryParse(string, ref int, out string, in ReadOnlySpan<char>, int, params string[])",
+          "kind": "method",
+          "name": "TryParse",
+          "qualified_name": "Acme.Parameters.ParamShowcase.TryParse",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "08_Parameters.cs",
+          "source": {
+            "file": "src/08_Parameters.cs",
+            "line": 10
+          },
+          "signature": "public static bool TryParse(\n    this string input,\n    ref int cursor,\n    out string token,\n    in ReadOnlySpan<char> delimiters,\n    int maxLength = 128,\n    params string[] tags);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "string"
+            },
+            {
+              "name": "cursor",
+              "type": "ref int"
+            },
+            {
+              "name": "token",
+              "type": "out string"
+            },
+            {
+              "name": "delimiters",
+              "type": "in ReadOnlySpan<char>"
+            },
+            {
+              "name": "maxLength",
+              "type": "int",
+              "default": "128"
+            },
+            {
+              "name": "tags",
+              "type": "params string[]"
+            }
+          ],
+          "return_type": "bool"
+        },
+        {
+          "id": "Acme.Parameters.ParamShowcase.ProcessTuples((int Row, int Col), Dictionary<string, int[]>?)",
+          "kind": "method",
+          "name": "ProcessTuples",
+          "qualified_name": "Acme.Parameters.ParamShowcase.ProcessTuples",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "08_Parameters.cs",
+          "source": {
+            "file": "src/08_Parameters.cs",
+            "line": 22
+          },
+          "signature": "public static void ProcessTuples((int Row, int Col) cell, Dictionary<string, int[]>? lookup = null);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "cell",
+              "type": "(int Row, int Col)"
+            },
+            {
+              "name": "lookup",
+              "type": "Dictionary<string, int[]>?",
+              "default": "null"
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Partials.IRunnable",
+      "kind": "interface",
+      "name": "IRunnable",
+      "qualified_name": "Acme.Partials.IRunnable",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "09_PartialPartA.cs",
+      "source": {
+        "file": "src/09_PartialPartA.cs",
+        "line": 9
+      },
+      "signature": "public interface IRunnable",
+      "comment": "Runnable contract.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Partials.IRunnable.Run()",
+          "kind": "method",
+          "name": "Run",
+          "qualified_name": "Acme.Partials.IRunnable.Run",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "09_PartialPartA.cs",
+          "source": {
+            "file": "src/09_PartialPartA.cs",
+            "line": 11
+          },
+          "signature": "void Run();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Partials.Pipeline",
+      "kind": "class",
+      "name": "Pipeline",
+      "qualified_name": "Acme.Partials.Pipeline",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "09_PartialPartA.cs",
+      "source": {
+        "file": "src/09_PartialPartA.cs",
+        "line": 15
+      },
+      "signature": "public partial class Pipeline : PipelineBase, IDisposable",
+      "comment": "Multi-part processing pipeline (part A).\n\nAsync lifecycle support for the pipeline (part B).",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "PipelineBase",
+        "IDisposable",
+        "IAsyncDisposable",
+        "IRunnable"
+      ],
+      "members": [
+        {
+          "id": "Acme.Partials.Pipeline.Name",
+          "kind": "property",
+          "name": "Name",
+          "qualified_name": "Acme.Partials.Pipeline.Name",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "09_PartialPartA.cs",
+          "source": {
+            "file": "src/09_PartialPartA.cs",
+            "line": 17
+          },
+          "signature": "public string Name { get; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Partials.Pipeline.Dispose()",
+          "kind": "method",
+          "name": "Dispose",
+          "qualified_name": "Acme.Partials.Pipeline.Dispose",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "09_PartialPartA.cs",
+          "source": {
+            "file": "src/09_PartialPartA.cs",
+            "line": 19
+          },
+          "signature": "public void Dispose();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Partials.Pipeline.Configure(int)",
+          "kind": "method",
+          "name": "Configure",
+          "qualified_name": "Acme.Partials.Pipeline.Configure",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "09_PartialPartA.cs",
+          "source": {
+            "file": "src/09_PartialPartA.cs",
+            "line": 21
+          },
+          "signature": "public void Configure(int workers);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "workers",
+              "type": "int"
+            }
+          ],
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Partials.Pipeline.Run()",
+          "kind": "method",
+          "name": "Run",
+          "qualified_name": "Acme.Partials.Pipeline.Run",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "10_PartialPartB.cs",
+          "source": {
+            "file": "src/10_PartialPartB.cs",
+            "line": 9
+          },
+          "signature": "public void Run();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Partials.Pipeline.DisposeAsync()",
+          "kind": "method",
+          "name": "DisposeAsync",
+          "qualified_name": "Acme.Partials.Pipeline.DisposeAsync",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "10_PartialPartB.cs",
+          "source": {
+            "file": "src/10_PartialPartB.cs",
+            "line": 11
+          },
+          "signature": "public ValueTask DisposeAsync();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "ValueTask"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Partials.PipelineBase",
+      "kind": "class",
+      "name": "PipelineBase",
+      "qualified_name": "Acme.Partials.PipelineBase",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "09_PartialPartA.cs",
+      "source": {
+        "file": "src/09_PartialPartA.cs",
+        "line": 6
+      },
+      "signature": "public abstract class PipelineBase",
+      "comment": "Base class for execution pipelines.",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Acme.Preproc.IBaseA",
+      "kind": "interface",
+      "name": "IBaseA",
+      "qualified_name": "Acme.Preproc.IBaseA",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "13_Preprocessor.cs",
+      "source": {
+        "file": "src/13_Preprocessor.cs",
+        "line": 3
+      },
+      "signature": "public interface IBaseA",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Acme.Preproc.IBaseB",
+      "kind": "interface",
+      "name": "IBaseB",
+      "qualified_name": "Acme.Preproc.IBaseB",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "13_Preprocessor.cs",
+      "source": {
+        "file": "src/13_Preprocessor.cs",
+        "line": 4
+      },
+      "signature": "public interface IBaseB",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Acme.Preproc.PlatformApi",
+      "kind": "class",
+      "name": "PlatformApi",
+      "qualified_name": "Acme.Preproc.PlatformApi",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "13_Preprocessor.cs",
+      "source": {
+        "file": "src/13_Preprocessor.cs",
+        "line": 7
+      },
+      "signature": "public class PlatformApi",
+      "comment": "All preprocessor branches are extracted.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Preproc.PlatformApi.WindowsCall()",
+          "kind": "method",
+          "name": "WindowsCall",
+          "qualified_name": "Acme.Preproc.PlatformApi.WindowsCall",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "13_Preprocessor.cs",
+          "source": {
+            "file": "src/13_Preprocessor.cs",
+            "line": 10
+          },
+          "signature": "public void WindowsCall();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Preproc.PlatformApi.LinuxCall()",
+          "kind": "method",
+          "name": "LinuxCall",
+          "qualified_name": "Acme.Preproc.PlatformApi.LinuxCall",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "13_Preprocessor.cs",
+          "source": {
+            "file": "src/13_Preprocessor.cs",
+            "line": 12
+          },
+          "signature": "public void LinuxCall();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Acme.Preproc.PlatformApi.FallbackCall()",
+          "kind": "method",
+          "name": "FallbackCall",
+          "qualified_name": "Acme.Preproc.PlatformApi.FallbackCall",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "13_Preprocessor.cs",
+          "source": {
+            "file": "src/13_Preprocessor.cs",
+            "line": 14
+          },
+          "signature": "public void FallbackCall();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Preproc.SplitHeader",
+      "kind": "class",
+      "name": "SplitHeader",
+      "qualified_name": "Acme.Preproc.SplitHeader",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "13_Preprocessor.cs",
+      "source": {
+        "file": "src/13_Preprocessor.cs",
+        "line": 19
+      },
+      "signature": "public class SplitHeader : IBaseA",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "IBaseA",
+        "IBaseB"
+      ],
+      "members": [
+        {
+          "id": "Acme.Preproc.SplitHeader.Execute()",
+          "kind": "method",
+          "name": "Execute",
+          "qualified_name": "Acme.Preproc.SplitHeader.Execute",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "13_Preprocessor.cs",
+          "source": {
+            "file": "src/13_Preprocessor.cs",
+            "line": 24
+          },
+          "signature": "public void Execute();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Records.Entity",
+      "kind": "class",
+      "kind_label": "record",
+      "name": "Entity",
+      "qualified_name": "Acme.Records.Entity",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "04_Records.cs",
+      "source": {
+        "file": "src/04_Records.cs",
+        "line": 4
+      },
+      "signature": "public record Entity(\n    string Id)",
+      "comment": "Base record with a primary constructor.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Records.Entity.Id",
+          "kind": "property",
+          "name": "Id",
+          "qualified_name": "Acme.Records.Entity.Id",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 6
+          },
+          "signature": "public string Id { get; init; }",
+          "comment": "Unique identifier.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "string"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Records.FrozenPoint",
+      "kind": "struct",
+      "kind_label": "record",
+      "name": "FrozenPoint",
+      "qualified_name": "Acme.Records.FrozenPoint",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "04_Records.cs",
+      "source": {
+        "file": "src/04_Records.cs",
+        "line": 21
+      },
+      "signature": "public readonly record struct FrozenPoint(double X, double Y)",
+      "comment": "Readonly record struct.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Records.FrozenPoint.X",
+          "kind": "property",
+          "name": "X",
+          "qualified_name": "Acme.Records.FrozenPoint.X",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 21
+          },
+          "signature": "public double X { get; init; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "double"
+        },
+        {
+          "id": "Acme.Records.FrozenPoint.Y",
+          "kind": "property",
+          "name": "Y",
+          "qualified_name": "Acme.Records.FrozenPoint.Y",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 21
+          },
+          "signature": "public double Y { get; init; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "double"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Records.MutablePoint",
+      "kind": "struct",
+      "kind_label": "record",
+      "name": "MutablePoint",
+      "qualified_name": "Acme.Records.MutablePoint",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "04_Records.cs",
+      "source": {
+        "file": "src/04_Records.cs",
+        "line": 18
+      },
+      "signature": "public record struct MutablePoint(int X, int Y)",
+      "comment": "Mutable record struct.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Records.MutablePoint.X",
+          "kind": "property",
+          "name": "X",
+          "qualified_name": "Acme.Records.MutablePoint.X",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 18
+          },
+          "signature": "public int X { get; set; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Acme.Records.MutablePoint.Y",
+          "kind": "property",
+          "name": "Y",
+          "qualified_name": "Acme.Records.MutablePoint.Y",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 18
+          },
+          "signature": "public int Y { get; set; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Records.User",
+      "kind": "class",
+      "kind_label": "record",
+      "name": "User",
+      "qualified_name": "Acme.Records.User",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "04_Records.cs",
+      "source": {
+        "file": "src/04_Records.cs",
+        "line": 9
+      },
+      "signature": "public sealed record User(string Id, string Name, int Level = 1) : Entity(Id), IComparable<User>",
+      "comment": "Derived positional record class with explicit property override.",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "Entity",
+        "IComparable<User>"
+      ],
+      "members": [
+        {
+          "id": "Acme.Records.User.Id",
+          "kind": "property",
+          "name": "Id",
+          "qualified_name": "Acme.Records.User.Id",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 9
+          },
+          "signature": "public string Id { get; init; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Records.User.Level",
+          "kind": "property",
+          "name": "Level",
+          "qualified_name": "Acme.Records.User.Level",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 9
+          },
+          "signature": "public int Level { get; init; }",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Acme.Records.User.Name",
+          "kind": "property",
+          "name": "Name",
+          "qualified_name": "Acme.Records.User.Name",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 12
+          },
+          "signature": "public string Name { get; set; }",
+          "comment": "Explicitly redeclared property.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "string"
+        },
+        {
+          "id": "Acme.Records.User.CompareTo(User?)",
+          "kind": "method",
+          "name": "CompareTo",
+          "qualified_name": "Acme.Records.User.CompareTo",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "04_Records.cs",
+          "source": {
+            "file": "src/04_Records.cs",
+            "line": 14
+          },
+          "signature": "public int CompareTo(User? other);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "User?"
+            }
+          ],
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Types.AccessFlags",
+      "kind": "enum",
+      "name": "AccessFlags",
+      "qualified_name": "Acme.Types.AccessFlags",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "07_DelegatesAndEnums.cs",
+      "source": {
+        "file": "src/07_DelegatesAndEnums.cs",
+        "line": 13
+      },
+      "signature": "public enum AccessFlags : ushort",
+      "comment": "Bit flags for file access modes.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Acme.Types.AccessFlags.None",
+          "kind": "enumerator",
+          "name": "None",
+          "qualified_name": "Acme.Types.AccessFlags.None",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "07_DelegatesAndEnums.cs",
+          "source": {
+            "file": "src/07_DelegatesAndEnums.cs",
+            "line": 17
+          },
+          "signature": "None = 0",
+          "comment": "No permissions.",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Acme.Types.AccessFlags.Read",
+          "kind": "enumerator",
+          "name": "Read",
+          "qualified_name": "Acme.Types.AccessFlags.Read",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "07_DelegatesAndEnums.cs",
+          "source": {
+            "file": "src/07_DelegatesAndEnums.cs",
+            "line": 19
+          },
+          "signature": "Read = 1",
+          "comment": "Read access.",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Acme.Types.AccessFlags.Write",
+          "kind": "enumerator",
+          "name": "Write",
+          "qualified_name": "Acme.Types.AccessFlags.Write",
+          "language": "csharp",
+          "module": "Acme",
+          "header": "07_DelegatesAndEnums.cs",
+          "source": {
+            "file": "src/07_DelegatesAndEnums.cs",
+            "line": 21
+          },
+          "signature": "Write = 2",
+          "comment": "Write access.",
+          "audience": "public",
+          "access": "public"
+        }
+      ]
+    },
+    {
+      "id": "Acme.Types.Dispatcher",
+      "kind": "class",
+      "name": "Dispatcher",
+      "qualified_name": "Acme.Types.Dispatcher",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "07_DelegatesAndEnums.cs",
+      "source": {
+        "file": "src/07_DelegatesAndEnums.cs",
+        "line": 25
+      },
+      "signature": "public class Dispatcher",
+      "comment": "Host type declaring a nested delegate.",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Acme.Types.Dispatcher.Filter",
+      "kind": "alias",
+      "kind_label": "delegate",
+      "name": "Filter",
+      "qualified_name": "Acme.Types.Dispatcher.Filter",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "07_DelegatesAndEnums.cs",
+      "source": {
+        "file": "src/07_DelegatesAndEnums.cs",
+        "line": 28
+      },
+      "signature": "public delegate bool Filter(string topic);",
+      "comment": "Nested delegate type.",
+      "audience": "public",
+      "access": "public",
+      "enclosing_type": "Acme.Types.Dispatcher",
+      "parameters": [
+        {
+          "name": "topic",
+          "type": "string"
+        }
+      ],
+      "return_type": "bool"
+    },
+    {
+      "id": "Acme.Types.ProgressHandler",
+      "kind": "alias",
+      "kind_label": "delegate",
+      "name": "ProgressHandler",
+      "qualified_name": "Acme.Types.ProgressHandler",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "07_DelegatesAndEnums.cs",
+      "source": {
+        "file": "src/07_DelegatesAndEnums.cs",
+        "line": 6
+      },
+      "signature": "public delegate void ProgressHandler(int completed, int total);",
+      "comment": "Callback invoked when an item is processed.",
+      "audience": "public",
+      "access": "public",
+      "parameters": [
+        {
+          "name": "completed",
+          "type": "int"
+        },
+        {
+          "name": "total",
+          "type": "int"
+        }
+      ],
+      "return_type": "void"
+    },
+    {
+      "id": "Acme.Types.Transform`2",
+      "kind": "alias",
+      "kind_label": "delegate",
+      "name": "Transform`2",
+      "qualified_name": "Acme.Types.Transform`2",
+      "language": "csharp",
+      "module": "Acme",
+      "header": "07_DelegatesAndEnums.cs",
+      "source": {
+        "file": "src/07_DelegatesAndEnums.cs",
+        "line": 9
+      },
+      "signature": "public delegate TOut Transform<in TIn, out TOut>(TIn input)\n    where TIn : notnull;",
+      "comment": "Generic transformation delegate.",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": [
+        "in TIn",
+        "out TOut"
+      ],
+      "parameters": [
+        {
+          "name": "input",
+          "type": "TIn"
+        }
+      ],
+      "return_type": "TOut"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[[source]]
+language = "csharp"
+root = "src"
+module = "Acme"
+
+[csharp]
+access = ["public", "protected"]
+exclude_namespaces = ["*.Internal", "*Generated"]
+comment_skip = ["Copyright (c)", "SPDX-"]
+
+[audience]
+levels = ["public", "internal"]
+default = "public"
+
+[audience.macros]
+public = ["PublicApi"]
+internal = ["InternalApi", "EngineOnly*"]

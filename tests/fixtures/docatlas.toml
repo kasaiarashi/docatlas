@@ -1,0 +1,96 @@
+# The configuration of the fixture project. docs/design/config.md describes each key.
+
+[project]
+name = "Atlas"
+version = "1.2.0"
+
+[graph]
+root = "graph"
+
+[[source]]
+language = "cpp"
+root = "source/{module}/include"
+include = ["**/*.h"]
+exclude = ["**/internal/**"]
+
+[[source.override]]
+headers = ["atlas/net/Private*.h"]
+audience = "internal"
+force = true
+
+[[source]]
+language = "python"
+root = "tools"
+module = "tools"
+
+[[source]]
+language = "lua"
+root = "scripts"
+module = "scripts"
+
+[cpp]
+strip_macros = ["ATLAS_*_API", "ATLAS_PUBLIC", "ATLAS_INTERNAL"]
+deprecated_macros = ["ATLAS_DEPRECATED"]
+public_macros = ["ATLAS_*"]
+exclude_macros = ["*_API"]
+
+[audience]
+levels = ["public", "internal"]
+default = "public"
+page_default = "internal"
+
+[audience.macros]
+public = ["ATLAS_PUBLIC"]
+internal = ["ATLAS_INTERNAL"]
+
+[audience.file_macros]
+public = ["ATLAS_PUBLIC_HEADER"]
+
+[index]
+out = "symbols.json"
+
+[pages]
+out = "graph/api"
+
+[site]
+title = "Atlas"
+description = "Documentation of the Atlas library"
+
+[site.theme.dark]
+accent-primary = "#0284c7"
+
+[[site.nav]]
+title = "Guides"
+folder = "guides"
+tab = true
+
+[[site.nav]]
+title = "Architecture"
+folder = "architecture"
+tab = true
+
+[[site.nav]]
+title = "Reference"
+folder = "reference"
+
+[[site.nav]]
+title = "API Reference"
+folder = "api"
+tab = true
+
+[versions]
+list = ["1.2.0", "1.1.0"]
+
+[[output]]
+name = "public"
+audience = "public"
+out = "site/public"
+
+[[output]]
+name = "internal"
+audience = "internal"
+out = "site/internal"
+
+[[plugin]]
+language = "lua"
+command = ["lua", "plugins/extract.lua"]

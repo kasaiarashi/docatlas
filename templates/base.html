@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{{ head }}
+</head>
+<body class="{{ body_class }}" data-section="{{ section }}"{{ body_extra }}>
+<div class="da-layout">
+{{ topbar }}
+<div class="da-body">
+{{ sidebar }}
+<main id="da-content" class="da-main" tabindex="-1">
+{{ main }}
+</main>
+<aside class="da-toc-wrap">{{ toc }}</aside>
+</div>
+</div>
+{{ search }}
+{{ foot }}
+</body>
+</html>

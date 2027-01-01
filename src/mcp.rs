@@ -1,11 +1,10 @@
 //! Minimal MCP server over stdio (newline-delimited JSON-RPC 2.0).
 //! The graph reloads on each tool call, so edited files show up without a restart.
 
-use crate::graph::Graph;
 use crate::render;
+use crate::view::View;
 use serde_json::{json, Value};
 use std::io::{BufRead, Write};
-use std::path::Path;
 
 const INSTRUCTIONS: &str = "docatlas serves the project's markdown knowledge graph. \
 Start with graph_map (cheapest overview) or graph_search (ranked matches for a task), \
@@ -78,19 +77,8 @@ fn tools() -> Value {
     ])
 }
 
-fn load_graph(root: &Path) -> Result<Graph, String> {
-    Graph::load(root).map_err(|e| {
-        if !root.is_absolute() && !root.is_dir() {
-            if let Ok(cwd) = std::env::current_dir() {
-                return format!("{e} (cwd: {})", cwd.display());
-            }
-        }
-        e
-    })
-}
-
-fn call(root: &Path, name: &str, a: &Value) -> Result<String, String> {
-    let g = load_graph(root)?;
+fn call(view: &View, name: &str, a: &Value) -> Result<String, String> {
+    let g = view.load()?;
     let s = |k: &str| {
         a.get(k)
             .and_then(|v| v.as_str())
@@ -119,7 +107,7 @@ fn call(root: &Path, name: &str, a: &Value) -> Result<String, String> {
 }
 
 /// Handle one JSON-RPC line. Returns `None` for empty lines, invalid JSON, or notifications.
-pub fn handle_message(root: &Path, line: &str) -> Option<Value> {
+pub fn handle_message(view: &View, line: &str) -> Option<Value> {
     let trimmed = line.trim_start_matches('\u{feff}').trim();
     if trimmed.is_empty() {
         return None;
@@ -156,7 +144,7 @@ pub fn handle_message(root: &Path, line: &str) -> Option<Value> {
             let p = req.get("params").unwrap_or(&Value::Null);
             let name = p.get("name").and_then(|v| v.as_str()).unwrap_or("");
             let args = p.get("arguments").unwrap_or(&Value::Null);
-            match call(root, name, args) {
+            match call(view, name, args) {
                 Ok(t) => json!({"content": [{"type": "text", "text": t}], "isError": false}),
                 Err(e) => json!({"content": [{"type": "text", "text": e}], "isError": true}),
             }
@@ -172,11 +160,11 @@ pub fn handle_message(root: &Path, line: &str) -> Option<Value> {
     Some(json!({"jsonrpc": "2.0", "id": id, "result": result}))
 }
 
-pub fn serve(root: &Path) {
+pub fn serve(view: &View) {
     let stdin = std::io::stdin();
     let mut out = std::io::stdout();
     for line in stdin.lock().lines().map_while(Result::ok) {
-        if let Some(resp) = handle_message(root, &line) {
+        if let Some(resp) = handle_message(view, &line) {
             let _ = writeln!(out, "{resp}");
             let _ = out.flush();
         }
@@ -186,6 +174,13 @@ pub fn serve(root: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn view(root: &std::path::Path) -> View {
+        View {
+            root: Some(root.to_path_buf()),
+            no_api: false,
+        }
+    }
 
     fn temp_docs(name: &str) -> std::path::PathBuf {
         let dir = std::env::temp_dir().join(format!("docatlas-mcp-{name}-{}", std::process::id()));
@@ -208,7 +203,7 @@ mod tests {
     fn initialize_and_notifications() {
         let dir = temp_docs("init");
         let resp = handle_message(
-            &dir,
+            &view(&dir),
             r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}"#,
         )
         .unwrap();
@@ -219,17 +214,17 @@ mod tests {
 
         // Notifications without id or with id: null must produce no reply.
         assert!(handle_message(
-            &dir,
+            &view(&dir),
             r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#
         )
         .is_none());
         assert!(handle_message(
-            &dir,
+            &view(&dir),
             r#"{"jsonrpc":"2.0","id":null,"method":"notifications/initialized"}"#
         )
         .is_none());
         assert!(handle_message(
-            &dir,
+            &view(&dir),
             r#"{"jsonrpc":"2.0","id":9,"method":"notifications/cancelled"}"#
         )
         .is_none());
@@ -240,8 +235,11 @@ mod tests {
     #[test]
     fn tools_list_and_startup_probes() {
         let dir = temp_docs("probes");
-        let list =
-            handle_message(&dir, r#"{"jsonrpc":"2.0","id":"t1","method":"tools/list"}"#).unwrap();
+        let list = handle_message(
+            &view(&dir),
+            r#"{"jsonrpc":"2.0","id":"t1","method":"tools/list"}"#,
+        )
+        .unwrap();
         assert_eq!(list["id"], "t1");
         let tools = list["result"]["tools"].as_array().unwrap();
         assert_eq!(tools.len(), 4);
@@ -252,13 +250,16 @@ mod tests {
 
         // Clients that probe resources/prompts on startup get empty lists, not -32601.
         let res = handle_message(
-            &dir,
+            &view(&dir),
             r#"{"jsonrpc":"2.0","id":2,"method":"resources/list"}"#,
         )
         .unwrap();
         assert_eq!(res["result"]["resources"], json!([]));
-        let prompts =
-            handle_message(&dir, r#"{"jsonrpc":"2.0","id":3,"method":"prompts/list"}"#).unwrap();
+        let prompts = handle_message(
+            &view(&dir),
+            r#"{"jsonrpc":"2.0","id":3,"method":"prompts/list"}"#,
+        )
+        .unwrap();
         assert_eq!(prompts["result"]["prompts"], json!([]));
 
         let _ = std::fs::remove_dir_all(&dir);
@@ -269,7 +270,7 @@ mod tests {
         let dir = temp_docs("call");
         // graph_map without arguments field
         let map = handle_message(
-            &dir,
+            &view(&dir),
             r#"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"graph_map"}}"#,
         )
         .unwrap();
@@ -280,7 +281,7 @@ mod tests {
 
         // graph_search with float limit (5.0)
         let search = handle_message(
-            &dir,
+            &view(&dir),
             r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"graph_search","arguments":{"query":"compiling","limit":2.0}}}"#,
         )
         .unwrap();
@@ -292,7 +293,7 @@ mod tests {
 
         // UTF-8 BOM prefix on request line
         let bom_ping = handle_message(
-            &dir,
+            &view(&dir),
             "\u{feff}{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"ping\"}",
         )
         .unwrap();
@@ -302,9 +303,38 @@ mod tests {
     }
 
     #[test]
+    fn api_pages_are_nodes_and_can_be_hidden() {
+        let dir = temp_docs("api");
+        std::fs::create_dir_all(dir.join("api")).unwrap();
+        std::fs::write(
+            dir.join("api/A.Client.md"),
+            "---\nsymbol: A::Client\nkind: class\n---\n# A::Client\nOpens a socket.\n",
+        )
+        .unwrap();
+        let call = |v: &View, name: &str, args: Value| {
+            let req = json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": args}});
+            let resp = handle_message(v, &req.to_string()).unwrap();
+            resp["result"]["content"][0]["text"]
+                .as_str()
+                .unwrap()
+                .to_string()
+        };
+        let mut v = view(&dir);
+        assert!(call(&v, "graph_map", json!({})).contains("api/A.Client | A::Client"));
+        let hit = call(&v, "graph_search", json!({"query": "A::Client"}));
+        assert!(hit.starts_with("1. api/A.Client"), "{hit}");
+        v.no_api = true;
+        assert!(!call(&v, "graph_map", json!({})).contains("A.Client"));
+        assert!(call(&v, "graph_search", json!({"query": "socket"})).starts_with("No match"));
+        // An exact id still works.
+        assert!(call(&v, "graph_get", json!({"target": "api/A.Client"})).contains("A::Client"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn missing_relative_root_reports_cwd() {
         let resp = handle_message(
-            Path::new("definitely-missing-docatlas-dir-xyz"),
+            &view(std::path::Path::new("definitely-missing-docatlas-dir-xyz")),
             r#"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"graph_map"}}"#,
         )
         .unwrap();

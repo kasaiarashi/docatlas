@@ -1,0 +1,78 @@
+# One project with C++, C#, Lua, a plugin and two audiences, for tests/multi.rs.
+# Each secret name contains the word "Zebra".
+
+[project]
+name = "Demo"
+
+[graph]
+root = "docs"
+
+[[source]]
+language = "cpp"
+root = "cpp/public"
+module = "Core"
+
+[[source]]
+language = "csharp"
+root = "cs/public"
+module = "Tools"
+
+[[source]]
+language = "csharp"
+root = "cs/internal"
+module = "Admin"
+audience = "internal"
+
+[[source]]
+language = "lua"
+root = "lua"
+module = "Scripts"
+
+[[source.override]]
+headers = ["Zebra*.lua"]
+audience = "internal"
+force = true
+
+[[source]]
+language = "flow-graph"
+root = "graphs/public"
+module = "Flow"
+include = ["**/*.flow"]
+
+[[source]]
+language = "flow-graph"
+root = "graphs/internal"
+module = "Secret"
+include = ["**/*.flow"]
+audience = "internal"
+
+[cpp]
+strip_macros = ["DEMO_API", "DEMO_INTERNAL"]
+
+[audience]
+levels = ["public", "internal"]
+default = "public"
+page_default = "internal"
+
+[audience.macros]
+internal = ["DEMO_INTERNAL", "InternalApi"]
+
+[index]
+out = ".docatlas/symbols.json"
+
+[pages]
+out = "docs/api"
+
+[[output]]
+name = "public"
+audience = "public"
+out = "site/public"
+
+[[output]]
+name = "internal"
+audience = "internal"
+out = "site/internal"
+
+[[plugin]]
+language = "flow-graph"
+command = ["python3", "../flow_plugin.py"]

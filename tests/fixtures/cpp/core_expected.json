@@ -1,0 +1,1587 @@
+{
+  "schema_version": 1,
+  "generator": "docatlas",
+  "files": [
+    {
+      "path": "comments.h",
+      "language": "cpp"
+    },
+    {
+      "path": "functions.h",
+      "language": "cpp",
+      "imports": [
+        {
+          "target": "functional"
+        },
+        {
+          "target": "types.h",
+          "path": "types.h"
+        }
+      ]
+    },
+    {
+      "path": "templates_and_misc.h",
+      "language": "cpp",
+      "imports": [
+        {
+          "target": "type_traits"
+        }
+      ]
+    },
+    {
+      "path": "types.h",
+      "language": "cpp",
+      "imports": [
+        {
+          "target": "cstdint"
+        }
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "id": "DEMO_CHECK",
+      "kind": "macro",
+      "name": "DEMO_CHECK",
+      "qualified_name": "DEMO_CHECK",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 80
+      },
+      "signature": "#define DEMO_CHECK(expr)",
+      "comment": "Checks an invariant.",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "DEMO_PLATFORM_TAG",
+      "kind": "macro",
+      "name": "DEMO_PLATFORM_TAG",
+      "qualified_name": "DEMO_PLATFORM_TAG",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 84
+      },
+      "signature": "#define DEMO_PLATFORM_TAG",
+      "comment": "Platform-selected macro comment.",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Demo::Core::Add",
+      "kind": "function_group",
+      "name": "Add",
+      "qualified_name": "Demo::Core::Add",
+      "language": "cpp",
+      "module": "",
+      "header": "functions.h",
+      "source": {
+        "file": "functions.h",
+        "line": 9
+      },
+      "signature": "int Add(int a, int b);",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::Add(int, int)",
+          "kind": "function",
+          "name": "Add",
+          "qualified_name": "Demo::Core::Add",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 9
+          },
+          "signature": "int Add(int a, int b);",
+          "comment": "Adds two integers.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "int"
+            },
+            {
+              "name": "b",
+              "type": "int"
+            }
+          ],
+          "return_type": "int"
+        },
+        {
+          "id": "Demo::Core::Add(float, float)",
+          "kind": "function",
+          "name": "Add",
+          "qualified_name": "Demo::Core::Add",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 12
+          },
+          "signature": "float Add(float a, float b);",
+          "comment": "Adds two floats.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "float"
+            },
+            {
+              "name": "b",
+              "type": "float"
+            }
+          ],
+          "return_type": "float"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::BareDeprecated",
+      "kind": "function_group",
+      "name": "BareDeprecated",
+      "qualified_name": "Demo::Core::BareDeprecated",
+      "language": "cpp",
+      "module": "",
+      "header": "comments.h",
+      "source": {
+        "file": "comments.h",
+        "line": 17
+      },
+      "signature": "[[deprecated]] void BareDeprecated();",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::BareDeprecated()",
+          "kind": "function",
+          "name": "BareDeprecated",
+          "qualified_name": "Demo::Core::BareDeprecated",
+          "language": "cpp",
+          "module": "",
+          "header": "comments.h",
+          "source": {
+            "file": "comments.h",
+            "line": 17
+          },
+          "signature": "[[deprecated]] void BareDeprecated();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void",
+          "deprecated": ""
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::BlockCommented",
+      "kind": "function_group",
+      "name": "BlockCommented",
+      "qualified_name": "Demo::Core::BlockCommented",
+      "language": "cpp",
+      "module": "",
+      "header": "comments.h",
+      "source": {
+        "file": "comments.h",
+        "line": 21
+      },
+      "signature": "void BlockCommented();",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::BlockCommented()",
+          "kind": "function",
+          "name": "BlockCommented",
+          "qualified_name": "Demo::Core::BlockCommented",
+          "language": "cpp",
+          "module": "",
+          "header": "comments.h",
+          "source": {
+            "file": "comments.h",
+            "line": 21
+          },
+          "signature": "void BlockCommented();",
+          "comment": "Non-starred block comment\nsecond line",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Box",
+      "kind": "class",
+      "name": "Box",
+      "qualified_name": "Demo::Core::Box",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 14
+      },
+      "signature": "template <typename T> class Box",
+      "comment": "Generic container.",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": [
+        "typename T"
+      ],
+      "members": [
+        {
+          "id": "Demo::Core::Box::Box(T)",
+          "kind": "method",
+          "name": "Box",
+          "qualified_name": "Demo::Core::Box::Box",
+          "language": "cpp",
+          "module": "",
+          "header": "templates_and_misc.h",
+          "source": {
+            "file": "templates_and_misc.h",
+            "line": 17
+          },
+          "signature": "Box(T v);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "T"
+            }
+          ]
+        },
+        {
+          "id": "Demo::Core::Box::Emplace(Args&&...)",
+          "kind": "method",
+          "name": "Emplace",
+          "qualified_name": "Demo::Core::Box::Emplace",
+          "language": "cpp",
+          "module": "",
+          "header": "templates_and_misc.h",
+          "source": {
+            "file": "templates_and_misc.h",
+            "line": 18
+          },
+          "signature": "template <typename... Args>\n    void Emplace(Args&&... args);",
+          "audience": "public",
+          "access": "public",
+          "template_parameters": [
+            "typename... Args"
+          ],
+          "parameters": [
+            {
+              "name": "args",
+              "type": "Args&&..."
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Box<void>",
+      "kind": "struct",
+      "name": "Box<void>",
+      "qualified_name": "Demo::Core::Box<void>",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 27
+      },
+      "signature": "template <> struct Box<void>",
+      "comment": "Void specialization.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::Box<void>::empty",
+          "kind": "field",
+          "name": "empty",
+          "qualified_name": "Demo::Core::Box<void>::empty",
+          "language": "cpp",
+          "module": "",
+          "header": "templates_and_misc.h",
+          "source": {
+            "file": "templates_and_misc.h",
+            "line": 29
+          },
+          "signature": "bool empty = true;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Byte",
+      "kind": "alias",
+      "name": "Byte",
+      "qualified_name": "Demo::Core::Byte",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 36
+      },
+      "signature": "using Byte = unsigned char;",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Demo::Core::Client",
+      "kind": "class",
+      "name": "Client",
+      "qualified_name": "Demo::Core::Client",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 42
+      },
+      "signature": "class Client : public Endpoint",
+      "comment": "A network client with nested types and an anonymous union.\n\nSupports public and protected members.",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "Endpoint"
+      ],
+      "members": [
+        {
+          "id": "Demo::Core::Client::rawFlags",
+          "kind": "field",
+          "name": "rawFlags",
+          "qualified_name": "Demo::Core::Client::rawFlags",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 50
+          },
+          "signature": "uint32_t rawFlags;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "uint32_t"
+        },
+        {
+          "id": "Demo::Core::Client::lowFlags",
+          "kind": "field",
+          "name": "lowFlags",
+          "qualified_name": "Demo::Core::Client::lowFlags",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 51
+          },
+          "signature": "uint16_t lowFlags;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "uint16_t"
+        },
+        {
+          "id": "Demo::Core::Client::AfterIfProtected()",
+          "kind": "method",
+          "name": "AfterIfProtected",
+          "qualified_name": "Demo::Core::Client::AfterIfProtected",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 57
+          },
+          "signature": "void AfterIfProtected();",
+          "audience": "public",
+          "access": "protected",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Client::Stats",
+      "kind": "struct",
+      "name": "Stats",
+      "qualified_name": "Demo::Core::Client::Stats",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 44
+      },
+      "signature": "struct Stats",
+      "audience": "public",
+      "access": "public",
+      "enclosing_type": "Demo::Core::Client",
+      "members": [
+        {
+          "id": "Demo::Core::Client::Stats::sent",
+          "kind": "field",
+          "name": "sent",
+          "qualified_name": "Demo::Core::Client::Stats::sent",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 45
+          },
+          "signature": "uint64_t sent = 0;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "uint64_t"
+        },
+        {
+          "id": "Demo::Core::Client::Stats::received",
+          "kind": "field",
+          "name": "received",
+          "qualified_name": "Demo::Core::Client::Stats::received",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 46
+          },
+          "signature": "uint64_t received = 0;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "uint64_t"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Color",
+      "kind": "enum",
+      "name": "Color",
+      "qualified_name": "Demo::Core::Color",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 67
+      },
+      "signature": "enum class Color : uint8_t",
+      "comment": "Color channels.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::Color::Red",
+          "kind": "enumerator",
+          "name": "Red",
+          "qualified_name": "Demo::Core::Color::Red",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 68
+          },
+          "signature": "Red = 0",
+          "comment": "Primary red\nchannel value",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Demo::Core::Color::Green",
+          "kind": "enumerator",
+          "name": "Green",
+          "qualified_name": "Demo::Core::Color::Green",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 70
+          },
+          "signature": "Green = 1",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Demo::Core::Color::Blue",
+          "kind": "enumerator",
+          "name": "Blue",
+          "qualified_name": "Demo::Core::Color::Blue",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 71
+          },
+          "signature": "Blue = 2",
+          "audience": "public",
+          "access": "public"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::CombinedComment",
+      "kind": "variable",
+      "name": "CombinedComment",
+      "qualified_name": "Demo::Core::CombinedComment",
+      "language": "cpp",
+      "module": "",
+      "header": "comments.h",
+      "source": {
+        "file": "comments.h",
+        "line": 24
+      },
+      "signature": "int CombinedComment = 1;",
+      "comment": "Leading comment.\n\nTrailing note.",
+      "audience": "public",
+      "access": "public",
+      "return_type": "int"
+    },
+    {
+      "id": "Demo::Core::DerivedAlias",
+      "kind": "struct",
+      "name": "DerivedAlias",
+      "qualified_name": "Demo::Core::DerivedAlias",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 39
+      },
+      "signature": "struct DerivedAlias : Endpoint",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "Endpoint"
+      ],
+      "members": [
+        {
+          "id": "Demo::Core::DerivedAlias::Close",
+          "kind": "alias",
+          "name": "Close",
+          "qualified_name": "Demo::Core::DerivedAlias::Close",
+          "language": "cpp",
+          "module": "",
+          "header": "templates_and_misc.h",
+          "source": {
+            "file": "templates_and_misc.h",
+            "line": 40
+          },
+          "signature": "using Endpoint::Close;",
+          "audience": "public",
+          "access": "public"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Endpoint",
+      "kind": "class",
+      "name": "Endpoint",
+      "qualified_name": "Demo::Core::Endpoint",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 25
+      },
+      "signature": "class Endpoint",
+      "comment": "Forward comment inherited by the definition.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::Endpoint::~Endpoint()",
+          "kind": "method",
+          "name": "~Endpoint",
+          "qualified_name": "Demo::Core::Endpoint::~Endpoint",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 27
+          },
+          "signature": "virtual ~Endpoint() = default;",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Demo::Core::Endpoint::Close()",
+          "kind": "method",
+          "name": "Close",
+          "qualified_name": "Demo::Core::Endpoint::Close",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 28
+          },
+          "signature": "void Close();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Demo::Core::Endpoint::OnClosed(int)",
+          "kind": "method",
+          "name": "OnClosed",
+          "qualified_name": "Demo::Core::Endpoint::OnClosed",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 31
+          },
+          "signature": "virtual void OnClosed(int code);",
+          "audience": "public",
+          "access": "protected",
+          "parameters": [
+            {
+              "name": "code",
+              "type": "int"
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::InlineRecord",
+      "kind": "struct",
+      "name": "InlineRecord",
+      "qualified_name": "Demo::Core::InlineRecord",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 84
+      },
+      "signature": "struct InlineRecord",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::InlineRecord::id",
+          "kind": "field",
+          "name": "id",
+          "qualified_name": "Demo::Core::InlineRecord::id",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 85
+          },
+          "signature": "int id = 0;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::LegacyMode",
+      "kind": "enum",
+      "name": "LegacyMode",
+      "qualified_name": "Demo::Core::LegacyMode",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 74
+      },
+      "signature": "enum LegacyMode",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::LegacyMode::ModeFast",
+          "kind": "enumerator",
+          "name": "ModeFast",
+          "qualified_name": "Demo::Core::LegacyMode::ModeFast",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 75
+          },
+          "signature": "ModeFast = 0",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Demo::Core::LegacyMode::ModeSafe",
+          "kind": "enumerator",
+          "name": "ModeSafe",
+          "qualified_name": "Demo::Core::LegacyMode::ModeSafe",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 76
+          },
+          "signature": "ModeSafe = 1",
+          "audience": "public",
+          "access": "public"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::LogFormat",
+      "kind": "function_group",
+      "name": "LogFormat",
+      "qualified_name": "Demo::Core::LogFormat",
+      "language": "cpp",
+      "module": "",
+      "header": "functions.h",
+      "source": {
+        "file": "functions.h",
+        "line": 18
+      },
+      "signature": "void LogFormat(const char* fmt, ...);",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::LogFormat(const char*, ...)",
+          "kind": "function",
+          "name": "LogFormat",
+          "qualified_name": "Demo::Core::LogFormat",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 18
+          },
+          "signature": "void LogFormat(const char* fmt, ...);",
+          "comment": "C varargs logging.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "fmt",
+              "type": "const char*"
+            },
+            {
+              "name": "",
+              "type": "..."
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Multiply",
+      "kind": "function_group",
+      "name": "Multiply",
+      "qualified_name": "Demo::Core::Multiply",
+      "language": "cpp",
+      "module": "",
+      "header": "functions.h",
+      "source": {
+        "file": "functions.h",
+        "line": 21
+      },
+      "signature": "auto Multiply(int a, int b) -> double;",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::Multiply(int, int)",
+          "kind": "function",
+          "name": "Multiply",
+          "qualified_name": "Demo::Core::Multiply",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 21
+          },
+          "signature": "auto Multiply(int a, int b) -> double;",
+          "comment": "Trailing return type.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "int"
+            },
+            {
+              "name": "b",
+              "type": "int"
+            }
+          ],
+          "return_type": "double"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Numeric",
+      "kind": "concept",
+      "name": "Numeric",
+      "qualified_name": "Demo::Core::Numeric",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 33
+      },
+      "signature": "template <typename T>\nconcept Numeric = std::is_arithmetic_v<T>;",
+      "comment": "Arithmetic concept.",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": [
+        "typename T"
+      ]
+    },
+    {
+      "id": "Demo::Core::OldApi",
+      "kind": "function_group",
+      "name": "OldApi",
+      "qualified_name": "Demo::Core::OldApi",
+      "language": "cpp",
+      "module": "",
+      "header": "comments.h",
+      "source": {
+        "file": "comments.h",
+        "line": 14
+      },
+      "signature": "[[deprecated(\"Use NewApi.\")]] void OldApi();",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::OldApi()",
+          "kind": "function",
+          "name": "OldApi",
+          "qualified_name": "Demo::Core::OldApi",
+          "language": "cpp",
+          "module": "",
+          "header": "comments.h",
+          "source": {
+            "file": "comments.h",
+            "line": 14
+          },
+          "signature": "[[deprecated(\"Use NewApi.\")]] void OldApi();",
+          "comment": "Line 1 of comment.\nLine 2 of comment.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void",
+          "deprecated": "Use NewApi."
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::OpaqueHandle",
+      "kind": "struct",
+      "name": "OpaqueHandle",
+      "qualified_name": "Demo::Core::OpaqueHandle",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 23
+      },
+      "signature": "struct OpaqueHandle",
+      "comment": "Standalone opaque handle (stays as forward declaration).",
+      "audience": "public",
+      "access": "public",
+      "is_definition": false
+    },
+    {
+      "id": "Demo::Core::PacketPayload",
+      "kind": "union",
+      "name": "PacketPayload",
+      "qualified_name": "Demo::Core::PacketPayload",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 79
+      },
+      "signature": "union PacketPayload",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::PacketPayload::i",
+          "kind": "field",
+          "name": "i",
+          "qualified_name": "Demo::Core::PacketPayload::i",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 80
+          },
+          "signature": "int32_t i;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int32_t"
+        },
+        {
+          "id": "Demo::Core::PacketPayload::f",
+          "kind": "field",
+          "name": "f",
+          "qualified_name": "Demo::Core::PacketPayload::f",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 81
+          },
+          "signature": "float f;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "float"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::RawCallback",
+      "kind": "alias",
+      "name": "RawCallback",
+      "qualified_name": "Demo::Core::RawCallback",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 37
+      },
+      "signature": "typedef void (*RawCallback)(int);",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Demo::Core::ResetAll",
+      "kind": "function_group",
+      "name": "ResetAll",
+      "qualified_name": "Demo::Core::ResetAll",
+      "language": "cpp",
+      "module": "",
+      "header": "functions.h",
+      "source": {
+        "file": "functions.h",
+        "line": 15
+      },
+      "signature": "void ResetAll(void);",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::ResetAll()",
+          "kind": "function",
+          "name": "ResetAll",
+          "qualified_name": "Demo::Core::ResetAll",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 15
+          },
+          "signature": "void ResetAll(void);",
+          "comment": "C-style void parameter list.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Service",
+      "kind": "class",
+      "name": "Service",
+      "qualified_name": "Demo::Core::Service",
+      "language": "cpp",
+      "module": "",
+      "header": "functions.h",
+      "source": {
+        "file": "functions.h",
+        "line": 26
+      },
+      "signature": "class Service",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::Service::Service(int)",
+          "kind": "method",
+          "name": "Service",
+          "qualified_name": "Demo::Core::Service::Service",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 28
+          },
+          "signature": "explicit Service(int id);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "int"
+            }
+          ]
+        },
+        {
+          "id": "Demo::Core::Service::~Service()",
+          "kind": "method",
+          "name": "~Service",
+          "qualified_name": "Demo::Core::Service::~Service",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 29
+          },
+          "signature": "~Service();",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Demo::Core::Service::Service(const Service&)",
+          "kind": "method",
+          "name": "Service",
+          "qualified_name": "Demo::Core::Service::Service",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 30
+          },
+          "signature": "Service(const Service&) = delete;",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Service&"
+            }
+          ]
+        },
+        {
+          "id": "Demo::Core::Service::operator=(Service&&)",
+          "kind": "method",
+          "name": "operator=",
+          "qualified_name": "Demo::Core::Service::operator=",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 31
+          },
+          "signature": "Service& operator=(Service&&) noexcept = default;",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "",
+              "type": "Service&&"
+            }
+          ],
+          "return_type": "Service&"
+        },
+        {
+          "id": "Demo::Core::Service::Version()",
+          "kind": "method",
+          "name": "Version",
+          "qualified_name": "Demo::Core::Service::Version",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 33
+          },
+          "signature": "static constexpr int Version() noexcept;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        },
+        {
+          "id": "Demo::Core::Service::Start()",
+          "kind": "method",
+          "name": "Start",
+          "qualified_name": "Demo::Core::Service::Start",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 34
+          },
+          "signature": "virtual void Start() = 0;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Demo::Core::Service::Value()",
+          "kind": "method",
+          "name": "Value",
+          "qualified_name": "Demo::Core::Service::Value",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 37
+          },
+          "signature": "int& Value();\nconst int& Value() const;",
+          "comment": "Gets the mutable or const buffer.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int&"
+        },
+        {
+          "id": "Demo::Core::Service::operator bool()",
+          "kind": "method",
+          "name": "operator bool",
+          "qualified_name": "Demo::Core::Service::operator bool",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 40
+          },
+          "signature": "explicit operator bool() const noexcept;",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Demo::Core::Service::operator[](int)",
+          "kind": "method",
+          "name": "operator[]",
+          "qualified_name": "Demo::Core::Service::operator[]",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 41
+          },
+          "signature": "int operator[](int index) const;",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "return_type": "int"
+        },
+        {
+          "id": "Demo::Core::Service::SetCallback(std::function<void(int)>)",
+          "kind": "method",
+          "name": "SetCallback",
+          "qualified_name": "Demo::Core::Service::SetCallback",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 43
+          },
+          "signature": "void SetCallback(std::function<void(int index)> cb);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "cb",
+              "type": "std::function<void(int)>"
+            }
+          ],
+          "return_type": "void"
+        },
+        {
+          "id": "Demo::Core::Service::CopyPos(const float[3])",
+          "kind": "method",
+          "name": "CopyPos",
+          "qualified_name": "Demo::Core::Service::CopyPos",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 44
+          },
+          "signature": "void CopyPos(const float position[3]);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "position",
+              "type": "const float[3]"
+            }
+          ],
+          "return_type": "void"
+        },
+        {
+          "id": "Demo::Core::Service::onEvent",
+          "kind": "field",
+          "name": "onEvent",
+          "qualified_name": "Demo::Core::Service::onEvent",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 46
+          },
+          "signature": "void (*onEvent)(int code) = nullptr;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        },
+        {
+          "id": "Demo::Core::Service::operator==(const Service&, const Service&)",
+          "kind": "method",
+          "name": "operator==",
+          "qualified_name": "Demo::Core::Service::operator==",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 52
+          },
+          "signature": "friend bool operator==(const Service& a, const Service& b) = default;",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "const Service&"
+            },
+            {
+              "name": "b",
+              "type": "const Service&"
+            }
+          ],
+          "return_type": "bool"
+        },
+        {
+          "id": "Demo::Core::Service::SwapServices(Service&, Service&)",
+          "kind": "method",
+          "name": "SwapServices",
+          "qualified_name": "Demo::Core::Service::SwapServices",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 53
+          },
+          "signature": "friend void SwapServices(Service& a, Service& b) noexcept;",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "Service&"
+            },
+            {
+              "name": "b",
+              "type": "Service&"
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::TextureHandle",
+      "kind": "struct",
+      "name": "TextureHandle",
+      "qualified_name": "Demo::Core::TextureHandle",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 73
+      },
+      "signature": "struct TextureHandle",
+      "comment": "GPU texture handle",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::TextureHandle::id",
+          "kind": "field",
+          "name": "id",
+          "qualified_name": "Demo::Core::TextureHandle::id",
+          "language": "cpp",
+          "module": "",
+          "header": "templates_and_misc.h",
+          "source": {
+            "file": "templates_and_misc.h",
+            "line": 73
+          },
+          "signature": "int id = 0;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::Vec3",
+      "kind": "struct",
+      "name": "Vec3",
+      "qualified_name": "Demo::Core::Vec3",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 88
+      },
+      "signature": "struct Vec3",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::Vec3::x",
+          "kind": "field",
+          "name": "x",
+          "qualified_name": "Demo::Core::Vec3::x",
+          "language": "cpp",
+          "module": "",
+          "header": "types.h",
+          "source": {
+            "file": "types.h",
+            "line": 89
+          },
+          "signature": "float x = 0.0f, y = 0.0f, z = 0.0f;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "float"
+        }
+      ]
+    },
+    {
+      "id": "Demo::Core::g_appName",
+      "kind": "variable",
+      "name": "g_appName",
+      "qualified_name": "Demo::Core::g_appName",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 49
+      },
+      "signature": "const char* g_appName = \"demo\";",
+      "audience": "public",
+      "access": "public",
+      "return_type": "const char*"
+    },
+    {
+      "id": "Demo::Core::g_counter",
+      "kind": "variable",
+      "name": "g_counter",
+      "qualified_name": "Demo::Core::g_counter",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 50
+      },
+      "signature": "int g_counter = 0;",
+      "audience": "public",
+      "access": "public",
+      "return_type": "int"
+    },
+    {
+      "id": "Demo::Core::g_inlineRecord",
+      "kind": "variable",
+      "name": "g_inlineRecord",
+      "qualified_name": "Demo::Core::g_inlineRecord",
+      "language": "cpp",
+      "module": "",
+      "header": "types.h",
+      "source": {
+        "file": "types.h",
+        "line": 84
+      },
+      "signature": "InlineRecord g_inlineRecord;",
+      "audience": "public",
+      "access": "public",
+      "return_type": "InlineRecord"
+    },
+    {
+      "id": "Demo::Core::kConditionalFlag",
+      "kind": "constant",
+      "name": "kConditionalFlag",
+      "qualified_name": "Demo::Core::kConditionalFlag",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 52
+      },
+      "signature": "constexpr bool kConditionalFlag;",
+      "audience": "public",
+      "access": "public",
+      "return_type": "bool"
+    },
+    {
+      "id": "Demo::Core::kLambdaVal",
+      "kind": "constant",
+      "name": "kLambdaVal",
+      "qualified_name": "Demo::Core::kLambdaVal",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 59
+      },
+      "signature": "inline const auto kLambdaVal;",
+      "audience": "public",
+      "access": "public",
+      "return_type": "const auto"
+    },
+    {
+      "id": "Demo::Core::kLongTable",
+      "kind": "constant",
+      "name": "kLongTable",
+      "qualified_name": "Demo::Core::kLongTable",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 61
+      },
+      "signature": "inline constexpr int kLongTable[];",
+      "audience": "public",
+      "access": "public",
+      "return_type": "int"
+    },
+    {
+      "id": "Demo::Core::kMaxRetries",
+      "kind": "constant",
+      "name": "kMaxRetries",
+      "qualified_name": "Demo::Core::kMaxRetries",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 48
+      },
+      "signature": "const int kMaxRetries = 5;",
+      "audience": "public",
+      "access": "public",
+      "return_type": "const int"
+    },
+    {
+      "id": "Demo::Core::kPi",
+      "kind": "constant",
+      "name": "kPi",
+      "qualified_name": "Demo::Core::kPi",
+      "language": "cpp",
+      "module": "",
+      "header": "templates_and_misc.h",
+      "source": {
+        "file": "templates_and_misc.h",
+        "line": 47
+      },
+      "signature": "inline constexpr float kPi = 3.14159f;",
+      "audience": "public",
+      "access": "public",
+      "return_type": "float"
+    },
+    {
+      "id": "Demo::Core::operator+",
+      "kind": "function_group",
+      "name": "operator+",
+      "qualified_name": "Demo::Core::operator+",
+      "language": "cpp",
+      "module": "",
+      "header": "functions.h",
+      "source": {
+        "file": "functions.h",
+        "line": 24
+      },
+      "signature": "Vec3 operator+(const Vec3& a, const Vec3& b);",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Demo::Core::operator+(const Vec3&, const Vec3&)",
+          "kind": "function",
+          "name": "operator+",
+          "qualified_name": "Demo::Core::operator+",
+          "language": "cpp",
+          "module": "",
+          "header": "functions.h",
+          "source": {
+            "file": "functions.h",
+            "line": 24
+          },
+          "signature": "Vec3 operator+(const Vec3& a, const Vec3& b);",
+          "comment": "Operator overload.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "const Vec3&"
+            },
+            {
+              "name": "b",
+              "type": "const Vec3&"
+            }
+          ],
+          "return_type": "Vec3"
+        }
+      ]
+    }
+  ]
+}

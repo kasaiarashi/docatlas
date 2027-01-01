@@ -1,0 +1,1423 @@
+{
+  "schema_version": 1,
+  "generator": "docatlas",
+  "files": [
+    {
+      "path": "source/Core/include/atlas/core/Assert.h",
+      "language": "cpp",
+      "module": "Core"
+    },
+    {
+      "path": "source/Core/include/atlas/core/Result.h",
+      "language": "cpp",
+      "module": "Core",
+      "imports": [
+        {
+          "target": "atlas/core/Assert.h",
+          "path": "source/Core/include/atlas/core/Assert.h"
+        }
+      ]
+    },
+    {
+      "path": "source/Math/include/atlas/math/Vector.h",
+      "language": "cpp",
+      "module": "Math",
+      "imports": [
+        {
+          "target": "atlas/core/Assert.h",
+          "path": "source/Core/include/atlas/core/Assert.h"
+        },
+        {
+          "target": "cmath"
+        }
+      ]
+    },
+    {
+      "path": "source/Net/include/atlas/net/Client.h",
+      "language": "cpp",
+      "module": "Net",
+      "imports": [
+        {
+          "target": "atlas/core/Result.h",
+          "path": "source/Core/include/atlas/core/Result.h"
+        },
+        {
+          "target": "atlas/net/Packet.h",
+          "path": "source/Net/include/atlas/net/Packet.h"
+        }
+      ]
+    },
+    {
+      "path": "source/Net/include/atlas/net/Packet.h",
+      "language": "cpp",
+      "module": "Net",
+      "imports": [
+        {
+          "target": "atlas/core/Assert.h",
+          "path": "source/Core/include/atlas/core/Assert.h"
+        },
+        {
+          "target": "cstdint"
+        }
+      ]
+    },
+    {
+      "path": "tools/atlas_tools/packer.py",
+      "language": "python",
+      "module": "tools",
+      "imports": [
+        {
+          "target": "json"
+        }
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "id": "ATLAS_CHECK",
+      "kind": "macro",
+      "name": "ATLAS_CHECK",
+      "qualified_name": "ATLAS_CHECK",
+      "language": "cpp",
+      "module": "Core",
+      "header": "atlas/core/Assert.h",
+      "source": {
+        "file": "source/Core/include/atlas/core/Assert.h",
+        "line": 11
+      },
+      "signature": "#define ATLAS_CHECK(expr)",
+      "comment": "Ends the process when `expr` is false. A release build removes the check.",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "ATLAS_VERSION_MAJOR",
+      "kind": "macro",
+      "name": "ATLAS_VERSION_MAJOR",
+      "qualified_name": "ATLAS_VERSION_MAJOR",
+      "language": "cpp",
+      "module": "Core",
+      "header": "atlas/core/Assert.h",
+      "source": {
+        "file": "source/Core/include/atlas/core/Assert.h",
+        "line": 15
+      },
+      "signature": "#define ATLAS_VERSION_MAJOR",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Atlas::Assert::Context",
+      "kind": "struct",
+      "name": "Context",
+      "qualified_name": "Atlas::Assert::Context",
+      "language": "cpp",
+      "module": "Core",
+      "header": "atlas/core/Assert.h",
+      "source": {
+        "file": "source/Core/include/atlas/core/Assert.h",
+        "line": 18
+      },
+      "signature": "struct Context",
+      "comment": "What a failure handler receives.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Assert::Context::expression",
+          "kind": "field",
+          "name": "expression",
+          "qualified_name": "Atlas::Assert::Context::expression",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Assert.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Assert.h",
+            "line": 22
+          },
+          "signature": "const char* expression = nullptr;",
+          "comment": "The text of the failed condition.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "const char*"
+        },
+        {
+          "id": "Atlas::Assert::Context::line",
+          "kind": "field",
+          "name": "line",
+          "qualified_name": "Atlas::Assert::Context::line",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Assert.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Assert.h",
+            "line": 26
+          },
+          "signature": "int line = 0;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "int"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Assert::Handler",
+      "kind": "alias",
+      "name": "Handler",
+      "qualified_name": "Atlas::Assert::Handler",
+      "language": "cpp",
+      "module": "Core",
+      "header": "atlas/core/Assert.h",
+      "source": {
+        "file": "source/Core/include/atlas/core/Assert.h",
+        "line": 29
+      },
+      "signature": "using Handler = void (*)(const Context& context);",
+      "comment": "Runs before the process ends.",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Atlas::Assert::SetHandler",
+      "kind": "function_group",
+      "name": "SetHandler",
+      "qualified_name": "Atlas::Assert::SetHandler",
+      "language": "cpp",
+      "module": "Core",
+      "header": "atlas/core/Assert.h",
+      "source": {
+        "file": "source/Core/include/atlas/core/Assert.h",
+        "line": 33
+      },
+      "signature": "Handler SetHandler(Handler handler);",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Assert::SetHandler(Handler)",
+          "kind": "function",
+          "name": "SetHandler",
+          "qualified_name": "Atlas::Assert::SetHandler",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Assert.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Assert.h",
+            "line": 33
+          },
+          "signature": "Handler SetHandler(Handler handler);",
+          "comment": "Installs a failure handler and returns the one before it.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "handler",
+              "type": "Handler"
+            }
+          ],
+          "return_type": "Handler"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::ErrorCode",
+      "kind": "enum",
+      "name": "ErrorCode",
+      "qualified_name": "Atlas::ErrorCode",
+      "language": "cpp",
+      "module": "Core",
+      "header": "atlas/core/Result.h",
+      "source": {
+        "file": "source/Core/include/atlas/core/Result.h",
+        "line": 11
+      },
+      "signature": "enum class ErrorCode : uint8_t",
+      "comment": "The reason of a failed call.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::ErrorCode::None",
+          "kind": "enumerator",
+          "name": "None",
+          "qualified_name": "Atlas::ErrorCode::None",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 15
+          },
+          "signature": "None = 0",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Atlas::ErrorCode::Timeout",
+          "kind": "enumerator",
+          "name": "Timeout",
+          "qualified_name": "Atlas::ErrorCode::Timeout",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 18
+          },
+          "signature": "Timeout",
+          "comment": "The peer did not answer in time.",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Atlas::ErrorCode::Closed",
+          "kind": "enumerator",
+          "name": "Closed",
+          "qualified_name": "Atlas::ErrorCode::Closed",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 22
+          },
+          "signature": "Closed",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Atlas::ErrorCode::Corrupt",
+          "kind": "enumerator",
+          "name": "Corrupt",
+          "qualified_name": "Atlas::ErrorCode::Corrupt",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 25
+          },
+          "signature": "Corrupt",
+          "comment": "The checksum of a packet is wrong.",
+          "audience": "internal",
+          "access": "public"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Math::Dot",
+      "kind": "function_group",
+      "name": "Dot",
+      "qualified_name": "Atlas::Math::Dot",
+      "language": "cpp",
+      "module": "Math",
+      "header": "atlas/math/Vector.h",
+      "source": {
+        "file": "source/Math/include/atlas/math/Vector.h",
+        "line": 28
+      },
+      "signature": "float Dot(const Vector3& a, const Vector3& b);",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Math::Dot(const Vector3&, const Vector3&)",
+          "kind": "function",
+          "name": "Dot",
+          "qualified_name": "Atlas::Math::Dot",
+          "language": "cpp",
+          "module": "Math",
+          "header": "atlas/math/Vector.h",
+          "source": {
+            "file": "source/Math/include/atlas/math/Vector.h",
+            "line": 28
+          },
+          "signature": "float Dot(const Vector3& a, const Vector3& b);",
+          "comment": "The dot product.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "const Vector3&"
+            },
+            {
+              "name": "b",
+              "type": "const Vector3&"
+            }
+          ],
+          "return_type": "float"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Math::Lerp",
+      "kind": "function_group",
+      "name": "Lerp",
+      "qualified_name": "Atlas::Math::Lerp",
+      "language": "cpp",
+      "module": "Math",
+      "header": "atlas/math/Vector.h",
+      "source": {
+        "file": "source/Math/include/atlas/math/Vector.h",
+        "line": 32
+      },
+      "signature": "float Lerp(float a, float b, float t);",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Math::Lerp(float, float, float)",
+          "kind": "function",
+          "name": "Lerp",
+          "qualified_name": "Atlas::Math::Lerp",
+          "language": "cpp",
+          "module": "Math",
+          "header": "atlas/math/Vector.h",
+          "source": {
+            "file": "source/Math/include/atlas/math/Vector.h",
+            "line": 32
+          },
+          "signature": "float Lerp(float a, float b, float t);",
+          "comment": "Linear interpolation. `t` is not clamped.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "float"
+            },
+            {
+              "name": "b",
+              "type": "float"
+            },
+            {
+              "name": "t",
+              "type": "float"
+            }
+          ],
+          "return_type": "float"
+        },
+        {
+          "id": "Atlas::Math::Lerp(const Vector3&, const Vector3&, float)",
+          "kind": "function",
+          "name": "Lerp",
+          "qualified_name": "Atlas::Math::Lerp",
+          "language": "cpp",
+          "module": "Math",
+          "header": "atlas/math/Vector.h",
+          "source": {
+            "file": "source/Math/include/atlas/math/Vector.h",
+            "line": 36
+          },
+          "signature": "Vector3 Lerp(const Vector3& a, const Vector3& b, float t);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "const Vector3&"
+            },
+            {
+              "name": "b",
+              "type": "const Vector3&"
+            },
+            {
+              "name": "t",
+              "type": "float"
+            }
+          ],
+          "return_type": "Vector3"
+        },
+        {
+          "id": "Atlas::Math::Lerp(const T&, const T&, double)",
+          "kind": "function",
+          "name": "Lerp",
+          "qualified_name": "Atlas::Math::Lerp",
+          "language": "cpp",
+          "module": "Math",
+          "header": "atlas/math/Vector.h",
+          "source": {
+            "file": "source/Math/include/atlas/math/Vector.h",
+            "line": 39
+          },
+          "signature": "template <typename T> T Lerp(const T& a, const T& b, double t);",
+          "audience": "internal",
+          "access": "public",
+          "template_parameters": [
+            "typename T"
+          ],
+          "parameters": [
+            {
+              "name": "a",
+              "type": "const T&"
+            },
+            {
+              "name": "b",
+              "type": "const T&"
+            },
+            {
+              "name": "t",
+              "type": "double"
+            }
+          ],
+          "return_type": "T"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Math::Scalar",
+      "kind": "concept",
+      "name": "Scalar",
+      "qualified_name": "Atlas::Math::Scalar",
+      "language": "cpp",
+      "module": "Math",
+      "header": "atlas/math/Vector.h",
+      "source": {
+        "file": "source/Math/include/atlas/math/Vector.h",
+        "line": 45
+      },
+      "signature": "template <typename T> concept Scalar = std::is_arithmetic_v<T>;",
+      "comment": "A built-in number type.",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": [
+        "typename T"
+      ]
+    },
+    {
+      "id": "Atlas::Math::Vector3",
+      "kind": "struct",
+      "name": "Vector3",
+      "qualified_name": "Atlas::Math::Vector3",
+      "language": "cpp",
+      "module": "Math",
+      "header": "atlas/math/Vector.h",
+      "source": {
+        "file": "source/Math/include/atlas/math/Vector.h",
+        "line": 14
+      },
+      "signature": "struct Vector3",
+      "comment": "Three floats: a position or a direction.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Math::Vector3::x",
+          "kind": "field",
+          "name": "x",
+          "qualified_name": "Atlas::Math::Vector3::x",
+          "language": "cpp",
+          "module": "Math",
+          "header": "atlas/math/Vector.h",
+          "source": {
+            "file": "source/Math/include/atlas/math/Vector.h",
+            "line": 18
+          },
+          "signature": "float x = 0.0f, y = 0.0f, z = 0.0f;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "float"
+        },
+        {
+          "id": "Atlas::Math::Vector3::Length()",
+          "kind": "method",
+          "name": "Length",
+          "qualified_name": "Atlas::Math::Vector3::Length",
+          "language": "cpp",
+          "module": "Math",
+          "header": "atlas/math/Vector.h",
+          "source": {
+            "file": "source/Math/include/atlas/math/Vector.h",
+            "line": 21
+          },
+          "signature": "float Length() const;",
+          "comment": "The length in units.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "float"
+        },
+        {
+          "id": "Atlas::Math::Vector3::Normalized(float)",
+          "kind": "method",
+          "name": "Normalized",
+          "qualified_name": "Atlas::Math::Vector3::Normalized",
+          "language": "cpp",
+          "module": "Math",
+          "header": "atlas/math/Vector.h",
+          "source": {
+            "file": "source/Math/include/atlas/math/Vector.h",
+            "line": 25
+          },
+          "signature": "Vector3 Normalized(float epsilon = 1e-6f) const;",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "epsilon",
+              "type": "float",
+              "default": "1e-6f"
+            }
+          ],
+          "return_type": "Vector3"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Math::kPi",
+      "kind": "constant",
+      "name": "kPi",
+      "qualified_name": "Atlas::Math::kPi",
+      "language": "cpp",
+      "module": "Math",
+      "header": "atlas/math/Vector.h",
+      "source": {
+        "file": "source/Math/include/atlas/math/Vector.h",
+        "line": 11
+      },
+      "signature": "inline constexpr float kPi = 3.14159265f;",
+      "audience": "public",
+      "access": "public",
+      "return_type": "float"
+    },
+    {
+      "id": "Atlas::Math::operator+",
+      "kind": "function_group",
+      "name": "operator+",
+      "qualified_name": "Atlas::Math::operator+",
+      "language": "cpp",
+      "module": "Math",
+      "header": "atlas/math/Vector.h",
+      "source": {
+        "file": "source/Math/include/atlas/math/Vector.h",
+        "line": 42
+      },
+      "signature": "Vector3 operator+(const Vector3& a, const Vector3& b);",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Math::operator+(const Vector3&, const Vector3&)",
+          "kind": "function",
+          "name": "operator+",
+          "qualified_name": "Atlas::Math::operator+",
+          "language": "cpp",
+          "module": "Math",
+          "header": "atlas/math/Vector.h",
+          "source": {
+            "file": "source/Math/include/atlas/math/Vector.h",
+            "line": 42
+          },
+          "signature": "Vector3 operator+(const Vector3& a, const Vector3& b);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "const Vector3&"
+            },
+            {
+              "name": "b",
+              "type": "const Vector3&"
+            }
+          ],
+          "return_type": "Vector3"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Net::Client",
+      "kind": "class",
+      "name": "Client",
+      "qualified_name": "Atlas::Net::Client",
+      "language": "cpp",
+      "module": "Net",
+      "header": "atlas/net/Client.h",
+      "source": {
+        "file": "source/Net/include/atlas/net/Client.h",
+        "line": 11
+      },
+      "signature": "class Client : public Endpoint",
+      "comment": "A connection to one server. Create it on the main thread.",
+      "audience": "public",
+      "access": "public",
+      "bases": [
+        "Endpoint"
+      ],
+      "members": [
+        {
+          "id": "Atlas::Net::Client::Client(const ClientOptions&)",
+          "kind": "method",
+          "name": "Client",
+          "qualified_name": "Atlas::Net::Client::Client",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 15
+          },
+          "signature": "explicit Client(const ClientOptions& options);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const ClientOptions&"
+            }
+          ]
+        },
+        {
+          "id": "Atlas::Net::Client::~Client()",
+          "kind": "method",
+          "name": "~Client",
+          "qualified_name": "Atlas::Net::Client::~Client",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 18
+          },
+          "signature": "~Client() override;",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Atlas::Net::Client::Connect(std::string_view, uint16_t, int)",
+          "kind": "method",
+          "name": "Connect",
+          "qualified_name": "Atlas::Net::Client::Connect",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 21
+          },
+          "signature": "Result<void> Connect(std::string_view host, uint16_t port, int timeoutMs = 5000);",
+          "comment": "Connects and waits for the handshake.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "host",
+              "type": "std::string_view"
+            },
+            {
+              "name": "port",
+              "type": "uint16_t"
+            },
+            {
+              "name": "timeoutMs",
+              "type": "int",
+              "default": "5000"
+            }
+          ],
+          "return_type": "Result<void>"
+        },
+        {
+          "id": "Atlas::Net::Client::Send(const Packet&)",
+          "kind": "method",
+          "name": "Send",
+          "qualified_name": "Atlas::Net::Client::Send",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 25
+          },
+          "signature": "bool Send(const Packet& packet);",
+          "comment": "Sends one packet. Returns false when the queue is full.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "packet",
+              "type": "const Packet&"
+            }
+          ],
+          "return_type": "bool"
+        },
+        {
+          "id": "Atlas::Net::Client::Send(const uint8_t*, size_t)",
+          "kind": "method",
+          "name": "Send",
+          "qualified_name": "Atlas::Net::Client::Send",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 29
+          },
+          "signature": "bool Send(const uint8_t* bytes, size_t size);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "const uint8_t*"
+            },
+            {
+              "name": "size",
+              "type": "size_t"
+            }
+          ],
+          "return_type": "bool",
+          "deprecated": "Use Send(const Packet&)."
+        },
+        {
+          "id": "Atlas::Net::Client::SetOnReceive(std::function<void(const Packet&)>)",
+          "kind": "method",
+          "name": "SetOnReceive",
+          "qualified_name": "Atlas::Net::Client::SetOnReceive",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 32
+          },
+          "signature": "void SetOnReceive(std::function<void(const Packet& packet)> callback);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "std::function<void(const Packet&)>"
+            }
+          ],
+          "return_type": "void"
+        },
+        {
+          "id": "Atlas::Net::Client::OnClosed(ErrorCode)",
+          "kind": "method",
+          "name": "OnClosed",
+          "qualified_name": "Atlas::Net::Client::OnClosed",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 35
+          },
+          "signature": "virtual void OnClosed(ErrorCode reason);",
+          "comment": "Override it to react to a closed connection.",
+          "audience": "public",
+          "access": "protected",
+          "parameters": [
+            {
+              "name": "reason",
+              "type": "ErrorCode"
+            }
+          ],
+          "return_type": "void"
+        },
+        {
+          "id": "Atlas::Net::Client::InjectLoss(float)",
+          "kind": "method",
+          "name": "InjectLoss",
+          "qualified_name": "Atlas::Net::Client::InjectLoss",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 39
+          },
+          "signature": "void InjectLoss(float ratio);",
+          "comment": "Drops packets for a test.",
+          "audience": "internal",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "ratio",
+              "type": "float"
+            }
+          ],
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Net::Client::Stats",
+      "kind": "struct",
+      "name": "Stats",
+      "qualified_name": "Atlas::Net::Client::Stats",
+      "language": "cpp",
+      "module": "Net",
+      "header": "atlas/net/Client.h",
+      "source": {
+        "file": "source/Net/include/atlas/net/Client.h",
+        "line": 43
+      },
+      "signature": "struct Stats",
+      "comment": "Counters since the last connect.",
+      "audience": "public",
+      "access": "public",
+      "enclosing_type": "Atlas::Net::Client",
+      "members": [
+        {
+          "id": "Atlas::Net::Client::Stats::sent",
+          "kind": "field",
+          "name": "sent",
+          "qualified_name": "Atlas::Net::Client::Stats::sent",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 47
+          },
+          "signature": "uint64_t sent = 0;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "uint64_t"
+        },
+        {
+          "id": "Atlas::Net::Client::Stats::received",
+          "kind": "field",
+          "name": "received",
+          "qualified_name": "Atlas::Net::Client::Stats::received",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 50
+          },
+          "signature": "uint64_t received = 0;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "uint64_t"
+        },
+        {
+          "id": "Atlas::Net::Client::Stats::Reset()",
+          "kind": "method",
+          "name": "Reset",
+          "qualified_name": "Atlas::Net::Client::Stats::Reset",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 53
+          },
+          "signature": "void Reset();",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Net::ClientOptions",
+      "kind": "struct",
+      "name": "ClientOptions",
+      "qualified_name": "Atlas::Net::ClientOptions",
+      "language": "cpp",
+      "module": "Net",
+      "header": "atlas/net/Client.h",
+      "source": {
+        "file": "source/Net/include/atlas/net/Client.h",
+        "line": 56
+      },
+      "signature": "struct ClientOptions",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Net::ClientOptions::name",
+          "kind": "field",
+          "name": "name",
+          "qualified_name": "Atlas::Net::ClientOptions::name",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 59
+          },
+          "signature": "std::string name;",
+          "comment": "Shown in the server log.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "std::string"
+        },
+        {
+          "id": "Atlas::Net::ClientOptions::sendQueue",
+          "kind": "field",
+          "name": "sendQueue",
+          "qualified_name": "Atlas::Net::ClientOptions::sendQueue",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 63
+          },
+          "signature": "size_t sendQueue = 256;",
+          "comment": "Packets that can wait.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "size_t"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Net::Endpoint",
+      "kind": "class",
+      "name": "Endpoint",
+      "qualified_name": "Atlas::Net::Endpoint",
+      "language": "cpp",
+      "module": "Net",
+      "header": "atlas/net/Client.h",
+      "source": {
+        "file": "source/Net/include/atlas/net/Client.h",
+        "line": 67
+      },
+      "signature": "class Endpoint",
+      "comment": "The base of a client and a server.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Net::Endpoint::~Endpoint()",
+          "kind": "method",
+          "name": "~Endpoint",
+          "qualified_name": "Atlas::Net::Endpoint::~Endpoint",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 71
+          },
+          "signature": "virtual ~Endpoint() = default;",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Atlas::Net::Endpoint::Close()",
+          "kind": "method",
+          "name": "Close",
+          "qualified_name": "Atlas::Net::Endpoint::Close",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Client.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Client.h",
+            "line": 74
+          },
+          "signature": "void Close();",
+          "comment": "Closes the connection. A second call does nothing.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "void"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Net::Packet",
+      "kind": "class",
+      "name": "Packet",
+      "qualified_name": "Atlas::Net::Packet",
+      "language": "cpp",
+      "module": "Net",
+      "header": "atlas/net/Packet.h",
+      "source": {
+        "file": "source/Net/include/atlas/net/Packet.h",
+        "line": 11
+      },
+      "signature": "class Packet",
+      "comment": "A block of bytes with a type.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Net::Packet::Write(const T&)",
+          "kind": "method",
+          "name": "Write",
+          "qualified_name": "Atlas::Net::Packet::Write",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Packet.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Packet.h",
+            "line": 15
+          },
+          "signature": "template <typename T> void Write(const T& value);",
+          "audience": "public",
+          "access": "public",
+          "template_parameters": [
+            "typename T"
+          ],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const T&"
+            }
+          ],
+          "return_type": "void"
+        },
+        {
+          "id": "Atlas::Net::Packet::Data()",
+          "kind": "method",
+          "name": "Data",
+          "qualified_name": "Atlas::Net::Packet::Data",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Packet.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Packet.h",
+            "line": 18
+          },
+          "signature": "const uint8_t* Data() const;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "const uint8_t*"
+        },
+        {
+          "id": "Atlas::Net::Packet::Size()",
+          "kind": "method",
+          "name": "Size",
+          "qualified_name": "Atlas::Net::Packet::Size",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Packet.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Packet.h",
+            "line": 21
+          },
+          "signature": "size_t Size() const;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "size_t"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Net::PacketHeader",
+      "kind": "struct",
+      "name": "PacketHeader",
+      "qualified_name": "Atlas::Net::PacketHeader",
+      "language": "cpp",
+      "module": "Net",
+      "header": "atlas/net/Packet.h",
+      "source": {
+        "file": "source/Net/include/atlas/net/Packet.h",
+        "line": 36
+      },
+      "signature": "struct PacketHeader",
+      "comment": "The wire format of a header. It can change in each release.",
+      "audience": "internal",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Net::PacketHeader::checksum",
+          "kind": "field",
+          "name": "checksum",
+          "qualified_name": "Atlas::Net::PacketHeader::checksum",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Packet.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Packet.h",
+            "line": 40
+          },
+          "signature": "uint32_t checksum = 0;",
+          "audience": "internal",
+          "access": "public",
+          "return_type": "uint32_t"
+        },
+        {
+          "id": "Atlas::Net::PacketHeader::flags",
+          "kind": "field",
+          "name": "flags",
+          "qualified_name": "Atlas::Net::PacketHeader::flags",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Packet.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Packet.h",
+            "line": 43
+          },
+          "signature": "uint8_t flags : 4;",
+          "audience": "internal",
+          "access": "public",
+          "return_type": "uint8_t"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Net::PacketType",
+      "kind": "enum",
+      "name": "PacketType",
+      "qualified_name": "Atlas::Net::PacketType",
+      "language": "cpp",
+      "module": "Net",
+      "header": "atlas/net/Packet.h",
+      "source": {
+        "file": "source/Net/include/atlas/net/Packet.h",
+        "line": 24
+      },
+      "signature": "enum class PacketType : uint8_t",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Net::PacketType::Data",
+          "kind": "enumerator",
+          "name": "Data",
+          "qualified_name": "Atlas::Net::PacketType::Data",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Packet.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Packet.h",
+            "line": 27
+          },
+          "signature": "Data",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Atlas::Net::PacketType::Ping",
+          "kind": "enumerator",
+          "name": "Ping",
+          "qualified_name": "Atlas::Net::PacketType::Ping",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Packet.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Packet.h",
+            "line": 30
+          },
+          "signature": "Ping",
+          "audience": "public",
+          "access": "public"
+        },
+        {
+          "id": "Atlas::Net::PacketType::Ack",
+          "kind": "enumerator",
+          "name": "Ack",
+          "qualified_name": "Atlas::Net::PacketType::Ack",
+          "language": "cpp",
+          "module": "Net",
+          "header": "atlas/net/Packet.h",
+          "source": {
+            "file": "source/Net/include/atlas/net/Packet.h",
+            "line": 33
+          },
+          "signature": "Ack",
+          "audience": "public",
+          "access": "public"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Result",
+      "kind": "class",
+      "name": "Result",
+      "qualified_name": "Atlas::Result",
+      "language": "cpp",
+      "module": "Core",
+      "header": "atlas/core/Result.h",
+      "source": {
+        "file": "source/Core/include/atlas/core/Result.h",
+        "line": 29
+      },
+      "signature": "template <typename T> class Result",
+      "comment": "Holds a value or an error. Use Result<void> for a call without a value:\n - test it with `IsOk`\n - then read `Value`",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": [
+        "typename T"
+      ],
+      "members": [
+        {
+          "id": "Atlas::Result::Result(T)",
+          "kind": "method",
+          "name": "Result",
+          "qualified_name": "Atlas::Result::Result",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 33
+          },
+          "signature": "Result(T value);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "T"
+            }
+          ]
+        },
+        {
+          "id": "Atlas::Result::Result(ErrorCode)",
+          "kind": "method",
+          "name": "Result",
+          "qualified_name": "Atlas::Result::Result",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 36
+          },
+          "signature": "Result(ErrorCode error);",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "ErrorCode"
+            }
+          ]
+        },
+        {
+          "id": "Atlas::Result::IsOk()",
+          "kind": "method",
+          "name": "IsOk",
+          "qualified_name": "Atlas::Result::IsOk",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 39
+          },
+          "signature": "[[nodiscard]] bool IsOk() const noexcept;",
+          "comment": "True when the call gave a value.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "bool"
+        },
+        {
+          "id": "Atlas::Result::Value()",
+          "kind": "method",
+          "name": "Value",
+          "qualified_name": "Atlas::Result::Value",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 43
+          },
+          "signature": "T& Value();\nconst T& Value() const;",
+          "comment": "The value. The call must have succeeded.",
+          "audience": "public",
+          "access": "public",
+          "return_type": "T&"
+        },
+        {
+          "id": "Atlas::Result::operator bool()",
+          "kind": "method",
+          "name": "operator bool",
+          "qualified_name": "Atlas::Result::operator bool",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 47
+          },
+          "signature": "explicit operator bool() const;",
+          "audience": "public",
+          "access": "public"
+        }
+      ]
+    },
+    {
+      "id": "Atlas::Result<void>",
+      "kind": "struct",
+      "name": "Result<void>",
+      "qualified_name": "Atlas::Result<void>",
+      "language": "cpp",
+      "module": "Core",
+      "header": "atlas/core/Result.h",
+      "source": {
+        "file": "source/Core/include/atlas/core/Result.h",
+        "line": 50
+      },
+      "signature": "template <> struct Result<void>",
+      "comment": "A result without a value.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "Atlas::Result<void>::error",
+          "kind": "field",
+          "name": "error",
+          "qualified_name": "Atlas::Result<void>::error",
+          "language": "cpp",
+          "module": "Core",
+          "header": "atlas/core/Result.h",
+          "source": {
+            "file": "source/Core/include/atlas/core/Result.h",
+            "line": 54
+          },
+          "signature": "ErrorCode error = ErrorCode::None;",
+          "audience": "public",
+          "access": "public",
+          "return_type": "ErrorCode"
+        }
+      ]
+    },
+    {
+      "id": "atlas_tools.packer.Packer",
+      "kind": "class",
+      "name": "Packer",
+      "qualified_name": "atlas_tools.packer.Packer",
+      "language": "python",
+      "module": "tools",
+      "header": "atlas_tools/packer.py",
+      "source": {
+        "file": "tools/atlas_tools/packer.py",
+        "line": 11
+      },
+      "signature": "class Packer",
+      "comment": "Writes asset files into one archive.",
+      "audience": "public",
+      "access": "public",
+      "members": [
+        {
+          "id": "atlas_tools.packer.Packer.add(str, _)",
+          "kind": "method",
+          "name": "add",
+          "qualified_name": "atlas_tools.packer.Packer.add",
+          "language": "python",
+          "module": "tools",
+          "header": "atlas_tools/packer.py",
+          "source": {
+            "file": "tools/atlas_tools/packer.py",
+            "line": 15
+          },
+          "signature": "def add(self, path: str, compress=True) -> int:",
+          "comment": "Adds one file and returns its index.",
+          "audience": "public",
+          "access": "public",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "str"
+            },
+            {
+              "name": "compress",
+              "type": "_",
+              "default": "True"
+            }
+          ],
+          "return_type": "int"
+        }
+      ]
+    }
+  ]
+}

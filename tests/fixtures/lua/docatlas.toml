@@ -1,0 +1,22 @@
+[[source]]
+language = "lua"
+root = "stubs"
+module = "Stubs"
+
+[[source]]
+language = "lua"
+root = "games/{module}/scripts"
+
+[[source]]
+language = "lua"
+root = "extras"
+module = "Extras"
+
+[lua]
+access = ["public", "protected"]
+comment_skip = ["Copyright (c)", "SPDX-"]
+
+[lua.require_roots]
+"/Shared/" = "games/Shared/scripts/"
+"/Game/" = "games/{module}/scripts/"
+"/Game/Overrides/" = "extras/"

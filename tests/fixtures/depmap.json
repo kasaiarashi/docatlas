@@ -1,0 +1,618 @@
+{
+  "v": 1,
+  "nodes": [
+    {
+      "id": "README",
+      "type": "doc",
+      "title": "Atlas documentation",
+      "group": ""
+    },
+    {
+      "id": "architecture/overview",
+      "type": "doc",
+      "title": "Architecture overview",
+      "group": ""
+    },
+    {
+      "id": "architecture/systems/protocol",
+      "type": "doc",
+      "title": "Wire protocol",
+      "group": ""
+    },
+    {
+      "id": "architecture/threading",
+      "type": "doc",
+      "title": "Threading",
+      "group": ""
+    },
+    {
+      "id": "guides/connect",
+      "type": "doc",
+      "title": "Connect to a server",
+      "group": "Guides"
+    },
+    {
+      "id": "guides/debug-network",
+      "type": "doc",
+      "title": "Debug the network",
+      "group": "Guides"
+    },
+    {
+      "id": "guides/install",
+      "type": "doc",
+      "title": "Install Atlas",
+      "group": "Guides"
+    },
+    {
+      "id": "guides/math",
+      "type": "doc",
+      "title": "Vectors and interpolation",
+      "group": "Guides"
+    },
+    {
+      "id": "guides/pack-assets",
+      "type": "doc",
+      "title": "Pack asset files",
+      "group": "Guides"
+    },
+    {
+      "id": "guides/packets",
+      "type": "doc",
+      "title": "Write and read packets",
+      "group": "Guides"
+    },
+    {
+      "id": "reference/error-codes",
+      "type": "doc",
+      "title": "Error codes",
+      "group": ""
+    },
+    {
+      "id": "reference/glossary",
+      "type": "doc",
+      "title": "Glossary",
+      "group": ""
+    },
+    {
+      "id": "file:source/Core/include/atlas/core/Assert.h",
+      "type": "file",
+      "title": "atlas/core/Assert.h",
+      "group": "Core",
+      "covered": 6,
+      "total": 8
+    },
+    {
+      "id": "file:source/Core/include/atlas/core/Result.h",
+      "type": "file",
+      "title": "atlas/core/Result.h",
+      "group": "Core",
+      "covered": 7,
+      "total": 13
+    },
+    {
+      "id": "file:source/Math/include/atlas/math/Vector.h",
+      "type": "file",
+      "title": "atlas/math/Vector.h",
+      "group": "Math",
+      "covered": 7,
+      "total": 14
+    },
+    {
+      "id": "file:source/Net/include/atlas/net/Client.h",
+      "type": "file",
+      "title": "atlas/net/Client.h",
+      "group": "Net",
+      "covered": 10,
+      "total": 19
+    },
+    {
+      "id": "file:source/Net/include/atlas/net/Packet.h",
+      "type": "file",
+      "title": "atlas/net/Packet.h",
+      "group": "Net",
+      "covered": 2,
+      "total": 11
+    },
+    {
+      "id": "file:tools/atlas_tools/packer.py",
+      "type": "file",
+      "title": "atlas_tools/packer.py",
+      "group": "tools",
+      "covered": 2,
+      "total": 2
+    },
+    {
+      "id": "api/ATLAS_CHECK",
+      "type": "symbol",
+      "title": "ATLAS_CHECK",
+      "group": "Core",
+      "covered": 1,
+      "total": 1
+    },
+    {
+      "id": "api/ATLAS_VERSION_MAJOR",
+      "type": "symbol",
+      "title": "ATLAS_VERSION_MAJOR",
+      "group": "Core",
+      "covered": 0,
+      "total": 1
+    },
+    {
+      "id": "api/Atlas.Assert.Context",
+      "type": "symbol",
+      "title": "Atlas::Assert::Context",
+      "group": "Core",
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "id": "api/Atlas.Assert.Handler",
+      "type": "symbol",
+      "title": "Atlas::Assert::Handler",
+      "group": "Core",
+      "covered": 1,
+      "total": 1
+    },
+    {
+      "id": "api/Atlas.Assert.SetHandler",
+      "type": "symbol",
+      "title": "Atlas::Assert::SetHandler",
+      "group": "Core",
+      "covered": 2,
+      "total": 2
+    },
+    {
+      "id": "api/Atlas.ErrorCode",
+      "type": "symbol",
+      "title": "Atlas::ErrorCode",
+      "group": "Core",
+      "covered": 3,
+      "total": 5
+    },
+    {
+      "id": "api/Atlas.Math.Dot",
+      "type": "symbol",
+      "title": "Atlas::Math::Dot",
+      "group": "Math",
+      "covered": 2,
+      "total": 2
+    },
+    {
+      "id": "api/Atlas.Math.Lerp",
+      "type": "symbol",
+      "title": "Atlas::Math::Lerp",
+      "group": "Math",
+      "covered": 2,
+      "total": 4
+    },
+    {
+      "id": "api/Atlas.Math.Scalar",
+      "type": "symbol",
+      "title": "Atlas::Math::Scalar",
+      "group": "Math",
+      "covered": 1,
+      "total": 1
+    },
+    {
+      "id": "api/Atlas.Math.Vector3",
+      "type": "symbol",
+      "title": "Atlas::Math::Vector3",
+      "group": "Math",
+      "covered": 2,
+      "total": 4
+    },
+    {
+      "id": "api/Atlas.Math.kPi",
+      "type": "symbol",
+      "title": "Atlas::Math::kPi",
+      "group": "Math",
+      "covered": 0,
+      "total": 1
+    },
+    {
+      "id": "api/Atlas.Math.operator-0e2da59c",
+      "type": "symbol",
+      "title": "Atlas::Math::operator+",
+      "group": "Math",
+      "covered": 0,
+      "total": 2
+    },
+    {
+      "id": "api/Atlas.Net.Client",
+      "type": "symbol",
+      "title": "Atlas::Net::Client",
+      "group": "Net",
+      "covered": 5,
+      "total": 9
+    },
+    {
+      "id": "api/Atlas.Net.Client.Stats",
+      "type": "symbol",
+      "title": "Atlas::Net::Client::Stats",
+      "group": "Net",
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "id": "api/Atlas.Net.ClientOptions",
+      "type": "symbol",
+      "title": "Atlas::Net::ClientOptions",
+      "group": "Net",
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "id": "api/Atlas.Net.Endpoint",
+      "type": "symbol",
+      "title": "Atlas::Net::Endpoint",
+      "group": "Net",
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "id": "api/Atlas.Net.Packet",
+      "type": "symbol",
+      "title": "Atlas::Net::Packet",
+      "group": "Net",
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "id": "api/Atlas.Net.PacketHeader",
+      "type": "symbol",
+      "title": "Atlas::Net::PacketHeader",
+      "group": "Net",
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "id": "api/Atlas.Net.PacketType",
+      "type": "symbol",
+      "title": "Atlas::Net::PacketType",
+      "group": "Net",
+      "covered": 0,
+      "total": 4
+    },
+    {
+      "id": "api/Atlas.Result",
+      "type": "symbol",
+      "title": "Atlas::Result",
+      "group": "Core",
+      "covered": 3,
+      "total": 6
+    },
+    {
+      "id": "api/Atlas.Result-void-d74c700e",
+      "type": "symbol",
+      "title": "Atlas::Result<void>",
+      "group": "Core",
+      "covered": 1,
+      "total": 2
+    },
+    {
+      "id": "api/atlas_tools.packer.Packer",
+      "type": "symbol",
+      "title": "atlas_tools.packer.Packer",
+      "group": "tools",
+      "covered": 2,
+      "total": 2
+    }
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      "link"
+    ],
+    [
+      0,
+      4,
+      "link"
+    ],
+    [
+      0,
+      6,
+      "link"
+    ],
+    [
+      0,
+      10,
+      "link"
+    ],
+    [
+      0,
+      30,
+      "mentions"
+    ],
+    [
+      1,
+      3,
+      "link"
+    ],
+    [
+      1,
+      23,
+      "mentions"
+    ],
+    [
+      1,
+      27,
+      "mentions"
+    ],
+    [
+      1,
+      30,
+      "mentions"
+    ],
+    [
+      1,
+      34,
+      "mentions"
+    ],
+    [
+      1,
+      37,
+      "mentions"
+    ],
+    [
+      2,
+      23,
+      "mentions"
+    ],
+    [
+      2,
+      35,
+      "mentions"
+    ],
+    [
+      3,
+      30,
+      "mentions"
+    ],
+    [
+      4,
+      10,
+      "link"
+    ],
+    [
+      4,
+      30,
+      "mentions"
+    ],
+    [
+      4,
+      32,
+      "mentions"
+    ],
+    [
+      4,
+      33,
+      "mentions"
+    ],
+    [
+      4,
+      37,
+      "mentions"
+    ],
+    [
+      5,
+      30,
+      "mentions"
+    ],
+    [
+      5,
+      31,
+      "mentions"
+    ],
+    [
+      5,
+      35,
+      "mentions"
+    ],
+    [
+      6,
+      4,
+      "link"
+    ],
+    [
+      6,
+      18,
+      "mentions"
+    ],
+    [
+      6,
+      19,
+      "mentions"
+    ],
+    [
+      7,
+      25,
+      "mentions"
+    ],
+    [
+      7,
+      27,
+      "mentions"
+    ],
+    [
+      8,
+      39,
+      "mentions"
+    ],
+    [
+      9,
+      2,
+      "link"
+    ],
+    [
+      9,
+      34,
+      "mentions"
+    ],
+    [
+      9,
+      36,
+      "mentions"
+    ],
+    [
+      10,
+      4,
+      "link"
+    ],
+    [
+      10,
+      23,
+      "mentions"
+    ],
+    [
+      11,
+      9,
+      "link"
+    ],
+    [
+      11,
+      33,
+      "mentions"
+    ],
+    [
+      13,
+      12,
+      "import"
+    ],
+    [
+      14,
+      12,
+      "import"
+    ],
+    [
+      15,
+      13,
+      "import"
+    ],
+    [
+      15,
+      16,
+      "import"
+    ],
+    [
+      16,
+      12,
+      "import"
+    ],
+    [
+      18,
+      12,
+      "declared"
+    ],
+    [
+      19,
+      12,
+      "declared"
+    ],
+    [
+      20,
+      12,
+      "declared"
+    ],
+    [
+      21,
+      12,
+      "declared"
+    ],
+    [
+      22,
+      12,
+      "declared"
+    ],
+    [
+      23,
+      13,
+      "declared"
+    ],
+    [
+      24,
+      14,
+      "declared"
+    ],
+    [
+      25,
+      14,
+      "declared"
+    ],
+    [
+      26,
+      14,
+      "declared"
+    ],
+    [
+      27,
+      14,
+      "declared"
+    ],
+    [
+      28,
+      14,
+      "declared"
+    ],
+    [
+      29,
+      14,
+      "declared"
+    ],
+    [
+      30,
+      4,
+      "mentions"
+    ],
+    [
+      30,
+      15,
+      "declared"
+    ],
+    [
+      31,
+      15,
+      "declared"
+    ],
+    [
+      32,
+      15,
+      "declared"
+    ],
+    [
+      33,
+      15,
+      "declared"
+    ],
+    [
+      34,
+      16,
+      "declared"
+    ],
+    [
+      35,
+      16,
+      "declared"
+    ],
+    [
+      36,
+      16,
+      "declared"
+    ],
+    [
+      37,
+      13,
+      "declared"
+    ],
+    [
+      38,
+      13,
+      "declared"
+    ],
+    [
+      39,
+      17,
+      "declared"
+    ]
+  ]
+}

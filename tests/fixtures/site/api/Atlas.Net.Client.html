@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas::Net::Client | Atlas</title>
+<meta name="description" content="Documentation of the Atlas library">
+<script src="../_docatlas/theme.js"></script>
+<link rel="stylesheet" href="../_docatlas/style.css">
+</head>
+<body class="da-page da-api" data-section="api">
+<div class="da-layout">
+<header class="da-topbar"><div class="da-topbar-left"><button type="button" class="da-menu-btn" id="da-menu-btn" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a href="../index.html" class="da-brand"><span class="da-brand-title">Atlas</span></a><span class="da-audience da-badge da-badge-restricted">internal</span><span class="da-version">1.2.0</span></div><div class="da-topbar-right"><nav class="da-tabs" aria-label="Sections"><a class="da-tab da-tab-active" href="../guides/index.html">Guides</a><a class="da-tab da-tab-active" href="../architecture/index.html">Architecture</a><a class="da-tab da-tab-active" href="../api/index.html">API Reference</a></nav><a class="da-map-link" href="../_docatlas/map.html">Map</a><button type="button" class="da-search-open" id="da-search-open" aria-haspopup="dialog">Search <kbd>Ctrl K</kbd></button><button type="button" class="da-theme-toggle" id="da-theme-toggle" aria-label="Toggle theme"><svg class="da-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="da-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div></header>
+<div class="da-body">
+<a class="da-skip-link" href="#da-content">Skip to content</a><aside class="da-sidebar"><nav class="da-sidebar-nav" aria-label="Documentation">
+<label class="da-sidebar-filter"><span class="da-sr-only">Filter</span><input type="search" id="da-nav-filter" placeholder="Filter" autocomplete="off"></label>
+<details class="da-nav-group" data-section="guides" data-collapsed="false" open><summary><span class="da-nav-group-title">Guides</span></summary>
+<ul class="da-nav-list">
+<li class="da-nav-item"><a href="../guides/install.html">Install Atlas</a></li>
+<li class="da-nav-item"><a href="../guides/connect.html">Connect to a server</a></li>
+<li class="da-nav-item"><a href="../guides/packets.html">Write and read packets</a></li>
+<li class="da-nav-item"><a href="../guides/math.html">Vectors and interpolation</a></li>
+<li class="da-nav-item"><a href="../guides/pack-assets.html">Pack asset files</a></li>
+<li class="da-nav-item"><a href="../guides/debug-network.html">Debug the network</a></li>
+</ul></details>
+<details class="da-nav-group" data-section="architecture" data-collapsed="false" open><summary><span class="da-nav-group-title">Architecture</span></summary>
+<ul class="da-nav-list">
+<li class="da-nav-item"><a href="../architecture/overview.html">Architecture overview</a></li>
+<li class="da-nav-item"><a href="../architecture/threading.html">Threading</a></li>
+<li class="da-nav-item"><a href="../architecture/systems/index.html">Systems</a></li>
+<li class="da-nav-item"><a href="../architecture/systems/protocol.html">Wire protocol</a></li>
+</ul></details>
+<details class="da-nav-group" data-section="reference" data-collapsed="false" open><summary><span class="da-nav-group-title">Reference</span></summary>
+<ul class="da-nav-list">
+<li class="da-nav-item"><a href="../reference/error-codes.html">Error codes</a></li>
+<li class="da-nav-item"><a href="../reference/glossary.html">Glossary</a></li>
+</ul></details>
+<details class="da-nav-group" data-section="api" data-collapsed="false" open><summary><span class="da-nav-group-title">API Reference</span></summary>
+<ul class="da-nav-list">
+<li class="da-nav-item"><a href="index.html">API Overview</a></li>
+<li class="da-nav-item"><a href="_module/Core.html">Core</a></li>
+<li class="da-nav-item"><a href="_module/Math.html">Math</a></li>
+<li class="da-nav-module"><details open><summary><a href="_module/Net.html">Net</a></summary><ul class="da-nav-nested">
+<li class="da-nav-item da-nav-item-active"><a href="Atlas.Net.Client.html" aria-current="page">Atlas::Net::Client</a></li>
+<li class="da-nav-item"><a href="Atlas.Net.Client.Stats.html">Atlas::Net::Client::Stats</a></li>
+<li class="da-nav-item"><a href="Atlas.Net.ClientOptions.html">Atlas::Net::ClientOptions</a></li>
+<li class="da-nav-item"><a href="Atlas.Net.Endpoint.html">Atlas::Net::Endpoint</a></li>
+<li class="da-nav-item"><a href="Atlas.Net.Packet.html">Atlas::Net::Packet</a></li>
+<li class="da-nav-item"><a href="Atlas.Net.PacketHeader.html">Atlas::Net::PacketHeader</a></li>
+<li class="da-nav-item"><a href="Atlas.Net.PacketType.html">Atlas::Net::PacketType</a></li>
+</ul></details></li>
+<li class="da-nav-item"><a href="_module/tools.html">tools</a></li>
+</ul></details>
+</nav>
+</aside>
+<main id="da-content" class="da-main" tabindex="-1">
+<article class="da-api"><nav class="da-breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Atlas</a> <span class="da-bc-sep">/</span> <a href="index.html">API Reference</a> <span class="da-bc-sep">/</span> <a href="_module/Net.html">Net</a> <span class="da-bc-sep">/</span> Atlas::Net::Client</nav>
+<div class="da-badge-row"><span class="da-badge da-badge-public">public</span></div>
+<header class="da-doc-header">
+<h1 class="da-doc-title">Atlas::Net::Client <span class="da-kind">class</span></h1>
+</header>
+<div class="da-meta"><div class="da-meta-box"><div class="da-meta-grid"><div class="da-meta-item"><span class="da-meta-label">Module</span><span class="da-meta-value">Net</span></div><div class="da-meta-item"><span class="da-meta-label">Header</span><span class="da-meta-value">#include &lt;atlas/net/Client.h&gt;</span></div><div class="da-meta-item"><span class="da-meta-label">Audience</span><span class="da-meta-value">public</span></div><div class="da-meta-item"><span class="da-meta-label">Defined in</span><span class="da-meta-value"><code>source/Net/include/atlas/net/Client.h</code> line 11</span></div><div class="da-meta-item"><span class="da-meta-label">Inheritance</span><span class="da-meta-value"><a href="Atlas.Net.Endpoint.html">Endpoint</a></span></div></div></div></div>
+<div class="da-doc-content da-api-content">
+<div class="da-signature"><pre class="da-code da-signature-code" data-lang="cpp"><code><span class="hl-kw">class</span> <span class="hl-ty">Client</span> : <span class="hl-kw">public</span> <a href="Atlas.Net.Endpoint.html" class="da-type-link hl-ty">Endpoint</a></code></pre></div><section class="da-api-section" id="description"><h2>Description</h2><p>A connection to one server. Create it on the main thread.</p>
+</section>
+<section class="da-api-notes"><p>One client owns one socket. See the <a href="../guides/connect.html">connection guide</a> for the whole flow.</p>
+</section>
+<section class="da-api-section"><h2>Nested types</h2><ul>
+<li><a href="Atlas.Net.Client.Stats.html"><code>Stats</code></a></li>
+</ul>
+</section>
+<section class="da-api-section" id="members"><h2>Members</h2>
+<table class="da-members-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="#atlas-net-client-client-const-clientoptions">Client(const ClientOptions&amp;)</a></td><td></td></tr><tr><td><a href="#atlas-net-client-client">~Client()</a></td><td></td></tr><tr><td><a href="#atlas-net-client-connect-std-string-view-uint16-t-int">Connect(std::string_view, uint16_t, int)</a></td><td>Connects and waits for the handshake.</td></tr><tr><td><a href="#atlas-net-client-send-const-packet">Send(const Packet&amp;)</a></td><td>Sends one packet.</td></tr><tr><td><a href="#atlas-net-client-send-const-uint8-t-size-t">Send(const uint8_t*, size_t)</a></td><td></td></tr><tr><td><a href="#atlas-net-client-setonreceive-std-function-void-const-packet">SetOnReceive(std::function&lt;void(const Packet&amp;)&gt;)</a></td><td></td></tr><tr><td><a href="#atlas-net-client-onclosed-errorcode">OnClosed(ErrorCode)</a></td><td>Override it to react to a closed connection.</td></tr><tr><td><a href="#atlas-net-client-injectloss-float">InjectLoss(float)</a></td><td>Drops packets for a test.</td></tr></tbody></table>
+<article class="da-member"><h3><a id="atlas-net-client-client-const-clientoptions" class="da-anchor" href="#atlas-net-client-client-const-clientoptions"></a>Client(const ClientOptions&amp;)</h3><pre class="da-code" data-lang="cpp"><code><span class="hl-kw">explicit</span> <span class="hl-ty">Client</span>(<span class="hl-kw">const</span> <a href="Atlas.Net.ClientOptions.html" class="da-type-link hl-ty">ClientOptions</a>&amp; options);</code></pre><div class="da-member-docs"></div></article>
+<article class="da-member"><h3><a id="atlas-net-client-client" class="da-anchor" href="#atlas-net-client-client"></a>~Client()</h3><pre class="da-code" data-lang="cpp"><code>~<span class="hl-ty">Client</span>() override;</code></pre><div class="da-member-docs"></div></article>
+<article class="da-member"><h3><a id="atlas-net-client-connect-std-string-view-uint16-t-int" class="da-anchor" href="#atlas-net-client-connect-std-string-view-uint16-t-int"></a>Connect(std::string_view, uint16_t, int)</h3><pre class="da-code" data-lang="cpp"><code><a href="Atlas.Result.html" class="da-type-link hl-ty">Result</a>&lt;<span class="hl-kw">void</span>&gt; <span class="hl-ty">Connect</span>(std::string_view host, uint16_t port, <span class="hl-kw">int</span> timeoutMs = <span class="hl-nu">5000</span>);</code></pre><p>Connects and waits for the handshake.</p>
+<p class="da-api-return"><strong>Returns</strong> <code>Result&lt;void&gt;</code></p><div class="da-member-docs"><p>Blocks the calling thread for at most <code>timeoutMs</code>.</p>
+<div class="da-table-wrap" role="region" aria-label="Table" tabindex="0">
+<table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>host</code></td><td>A name or an address.</td></tr>
+<tr><td><code>port</code></td><td>The UDP port of the server.</td></tr>
+<tr><td><code>timeoutMs</code></td><td></td></tr>
+</tbody></table>
+</div>
+</div></article>
+<article class="da-member"><h3><a id="atlas-net-client-send-const-packet" class="da-anchor" href="#atlas-net-client-send-const-packet"></a>Send(const Packet&amp;)</h3><pre class="da-code" data-lang="cpp"><code><span class="hl-kw">bool</span> <span class="hl-ty">Send</span>(<span class="hl-kw">const</span> <a href="Atlas.Net.Packet.html" class="da-type-link hl-ty">Packet</a>&amp; packet);</code></pre><p>Sends one packet. Returns false when the queue is full.</p>
+<p class="da-api-return"><strong>Returns</strong> <code>bool</code></p><div class="da-member-docs"></div></article>
+<article class="da-member"><h3><a id="atlas-net-client-send-const-uint8-t-size-t" class="da-anchor" href="#atlas-net-client-send-const-uint8-t-size-t"></a>Send(const uint8_t*, size_t)</h3><pre class="da-code" data-lang="cpp"><code><span class="hl-kw">bool</span> <span class="hl-ty">Send</span>(<span class="hl-kw">const</span> uint8_t* bytes, size_t size);</code></pre><p class="da-api-return"><strong>Returns</strong> <code>bool</code></p><div class="da-member-docs"></div></article>
+<article class="da-member"><h3><a id="atlas-net-client-setonreceive-std-function-void-const-packet" class="da-anchor" href="#atlas-net-client-setonreceive-std-function-void-const-packet"></a>SetOnReceive(std::function&lt;void(const Packet&amp;)&gt;)</h3><pre class="da-code" data-lang="cpp"><code><span class="hl-kw">void</span> <span class="hl-ty">SetOnReceive</span>(std::function&lt;<span class="hl-kw">void</span>(<span class="hl-kw">const</span> <a href="Atlas.Net.Packet.html" class="da-type-link hl-ty">Packet</a>&amp; packet)&gt; callback);</code></pre><p class="da-api-return"><strong>Returns</strong> <code>void</code></p><div class="da-member-docs"></div></article>
+<article class="da-member"><h3><a id="atlas-net-client-onclosed-errorcode" class="da-anchor" href="#atlas-net-client-onclosed-errorcode"></a>OnClosed(ErrorCode)</h3><pre class="da-code" data-lang="cpp"><code><span class="hl-kw">virtual</span> <span class="hl-kw">void</span> <span class="hl-ty">OnClosed</span>(<a href="Atlas.ErrorCode.html" class="da-type-link hl-ty">ErrorCode</a> reason);</code></pre><p>Override it to react to a closed connection.</p>
+<p class="da-api-return"><strong>Returns</strong> <code>void</code></p><div class="da-member-docs"></div></article>
+<article class="da-member"><h3><a id="atlas-net-client-injectloss-float" class="da-anchor" href="#atlas-net-client-injectloss-float"></a>InjectLoss(float) <span class="da-badge da-badge-restricted">internal</span></h3><pre class="da-code" data-lang="cpp"><code><span class="hl-kw">void</span> <span class="hl-ty">InjectLoss</span>(<span class="hl-kw">float</span> ratio);</code></pre><p>Drops packets for a test.</p>
+<p class="da-api-return"><strong>Returns</strong> <code>void</code></p><div class="da-member-docs"></div></article>
+</section>
+
+</div>
+<aside class="da-related" data-search="exclude"><section class="da-related-section"><h2 class="da-related-title">Guides that mention it</h2><ul class="da-related-list"><li><a href="../architecture/overview.html">Architecture overview</a></li><li><a href="../README.html">Atlas documentation</a></li><li><a href="../guides/connect.html">Connect to a server</a></li><li><a href="../guides/debug-network.html">Debug the network</a></li><li><a href="../architecture/threading.html">Threading</a></li></ul></section></aside>
+<nav class="da-prev-next" aria-label="Previous and next"><a class="da-prev" href="Atlas.Math.operator-0e2da59c.html">← Atlas::Math::operator+</a><a class="da-next" href="Atlas.Net.Client.Stats.html">Atlas::Net::Client::Stats →</a></nav></article>
+</main>
+<aside class="da-toc-wrap"><nav class="da-toc" aria-label="On this page"><p class="da-toc-title">On this page</p><ul><li class="da-toc-item" style="padding-left:0rem"><a href="#members">Members</a></li><li class="da-toc-item" style="padding-left:0.75rem"><a href="#atlas-net-client-client-const-clientoptions">Atlas::Net::Client::Client(const ClientOptions&amp;)</a></li><li class="da-toc-item" style="padding-left:0.75rem"><a href="#atlas-net-client-client">Atlas::Net::Client::~Client()</a></li><li class="da-toc-item" style="padding-left:0.75rem"><a href="#atlas-net-client-connect-std-string-view-uint16-t-int">Atlas::Net::Client::Connect(std::string_view, uint16_t, int)</a></li><li class="da-toc-item" style="padding-left:0.75rem"><a href="#atlas-net-client-send-const-packet">Atlas::Net::Client::Send(const Packet&amp;)</a></li><li class="da-toc-item" style="padding-left:0.75rem"><a href="#atlas-net-client-send-const-uint8-t-size-t">Atlas::Net::Client::Send(const uint8_t*, size_t)</a></li><li class="da-toc-item" style="padding-left:0.75rem"><a href="#atlas-net-client-setonreceive-std-function-void-const-packet">Atlas::Net::Client::SetOnReceive(std::function&lt;void(const Packet&amp;)&gt;)</a></li><li class="da-toc-item" style="padding-left:0.75rem"><a href="#atlas-net-client-onclosed-errorcode">Atlas::Net::Client::OnClosed(ErrorCode)</a></li><li class="da-toc-item" style="padding-left:0.75rem"><a href="#atlas-net-client-injectloss-float">Atlas::Net::Client::InjectLoss(float)</a></li></ul></nav></aside>
+</div>
+</div>
+<div class="da-search-backdrop" id="da-search-backdrop" hidden></div>
+<div class="da-search-dlg" id="da-search-dlg" role="dialog" aria-modal="true" aria-labelledby="da-search-label" aria-hidden="true" hidden>
+<p class="da-sr-only" id="da-search-label">Search documentation</p>
+<noscript><p class="da-search-noscript">Search needs JavaScript. Use the sidebar filter or browse the site map.</p></noscript>
+<div class="da-search-panel">
+<div class="da-search-header">
+<input type="search" id="da-search-input" placeholder="Search…" autocomplete="off" spellcheck="false" />
+</div>
+<div class="da-search-filters" id="da-search-filters" role="toolbar" aria-label="Filter by section"></div>
+<div class="da-search-results" id="da-search-results" role="listbox"></div>
+<p class="da-search-hint" id="da-search-hint">Type to search. <kbd>/</kbd> or <kbd>Ctrl K</kbd> opens search.</p>
+</div>
+</div>
+<script src="../_docatlas/site.js"></script>
+<script src="../_docatlas/search.js"></script>
+<script src="../_docatlas/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "generator": "docatlas",
+  "files": [
+    {
+      "path": "assets/graphs/Level01.flow",
+      "language": "flow-graph",
+      "module": "Logic"
+    },
+    {
+      "path": "scripts/shared/npc.lua",
+      "language": "lua",
+      "module": "Shared",
+      "imports": [
+        { "target": "Shared.Ai.NpcMemory" }
+      ]
+    },
+    {
+      "path": "source/Demo/Types.cs",
+      "language": "csharp",
+      "module": "Demo"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "Atlas.Demo.PagedList`1",
+      "kind": "class",
+      "name": "PagedList`1",
+      "qualified_name": "Atlas.Demo.PagedList`1",
+      "language": "csharp",
+      "module": "Demo",
+      "header": "Atlas/Demo/Types.cs",
+      "source": { "file": "source/Demo/Types.cs", "line": 4 },
+      "signature": "public class PagedList<T> : List<T>\n    where T : class",
+      "comment": "A list with paging helpers.",
+      "audience": "public",
+      "access": "public",
+      "template_parameters": ["T"],
+      "bases": ["List<T>"]
+    },
+    {
+      "id": "Atlas.Demo.Point",
+      "kind": "struct",
+      "kind_label": "record",
+      "name": "Point",
+      "qualified_name": "Atlas.Demo.Point",
+      "language": "csharp",
+      "module": "Demo",
+      "header": "Atlas/Demo/Types.cs",
+      "source": { "file": "source/Demo/Types.cs", "line": 8 },
+      "signature": "public readonly record struct Point(int X, int Y);",
+      "comment": "A grid point.",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Logic.Level01",
+      "kind": "other",
+      "kind_label": "flow graph",
+      "name": "Level01",
+      "qualified_name": "Logic.Level01",
+      "language": "flow-graph",
+      "module": "Logic",
+      "header": "graphs/Level01.flow",
+      "source": { "file": "assets/graphs/Level01.flow", "line": 1 },
+      "signature": "@graph Level01",
+      "comment": "Main level flow.",
+      "audience": "public",
+      "access": "public"
+    },
+    {
+      "id": "Shared.Ai.NpcMemory",
+      "kind": "module",
+      "name": "NpcMemory",
+      "qualified_name": "Shared.Ai.NpcMemory",
+      "language": "lua",
+      "module": "Shared",
+      "header": "shared/npc.lua",
+      "source": { "file": "scripts/shared/npc.lua", "line": 1 },
+      "signature": "local M = {}\nreturn M",
+      "comment": "NPC memory helpers.",
+      "audience": "public",
+      "access": "public"
+    }
+  ]
+}

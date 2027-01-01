@@ -1,0 +1,12 @@
+# word<TAB>stem — shared by Rust and search.js
+clients	client
+queries	query
+boxes	box
+classes	class
+buses	bus
+addresses	address
+mesh	mesh
+status	status
+churches	church
+options	option
+connecting	connecting
