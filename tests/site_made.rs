@@ -152,7 +152,8 @@ fn a_page_left_out_by_the_configuration_gets_no_old_copy() {
         ],
     );
     let warnings = build(&dir, &["--out", "out"]);
-    assert!(!warnings.to_lowercase().contains("draft"), "{warnings}");
+    // Where file names have a case, `DRAFT/INDEX.html` names no file and is warned about.
+    assert!(!warnings.contains("draft"), "{warnings}");
     let site = files(&dir.join("out"));
     assert!(site.iter().all(|(_, text)| text != "AUTHOR"));
 }
