@@ -191,8 +191,6 @@ fn content_type(path: &Path) -> &'static str {
 
 /// Ends this process when another one ends.
 mod parent {
-    use std::time::Duration;
-
     #[cfg(unix)]
     pub fn watch(pid: u32) -> Result<(), String> {
         extern "C" {
@@ -214,7 +212,7 @@ mod parent {
         }
         std::thread::spawn(move || {
             while alive() {
-                std::thread::sleep(Duration::from_millis(500));
+                std::thread::sleep(std::time::Duration::from_millis(500));
             }
             std::process::exit(0);
         });
@@ -248,7 +246,6 @@ mod parent {
 
     #[cfg(not(any(unix, windows)))]
     pub fn watch(_pid: u32) -> Result<(), String> {
-        let _ = Duration::ZERO;
         Err("--parent-pid is not supported on this system".into())
     }
 }
